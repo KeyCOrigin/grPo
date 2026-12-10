@@ -1,0 +1,81 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gpt-5.jsonl",
+  "line": 1,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_0",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I'd like to cancel my reservation, please."
+    },
+    {
+      "role": "assistant",
+      "content": "I can help cancel your reservation. Please provide:\n1) Your user id\n2) Your reservation id (if you don’t know it, say “I don’t know” and I can look it up after verifying your user id)\n3) Your reason for cancellation (change of plan, airline cancelled flight, or other reasons)\n4) Have you flown any part of this trip yet? (yes/no)\n\nOnce I confirm eligibility, I’ll summarize the action details and ask for your confirmation to proceed."
+    },
+    {
+      "role": "user",
+      "content": "Sure! My user id is emma_kim_9957, and the reservation id is EHGLP3. The reason for cancellation is a change of plans, and I haven't flown any part of this trip yet."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_oQZkDADSTD4n3JD4nCK6hOqE",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "EHGLP3"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"EHGLP3\", \"user_id\": \"emma_kim_9957\", \"origin\": \"PHX\", \"destination\": \"JFK\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT156\", \"origin\": \"PHX\", \"destination\": \"SEA\", \"date\": \"2024-05-17\", \"price\": 50}, {\"flight_number\": \"HAT021\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"date\": \"2024-05-17\", \"price\": 54}], \"passengers\": [{\"first_name\": \"Evelyn\", \"last_name\": \"Taylor\", \"dob\": \"1965-01-16\"}, {\"first_name\": \"Anya\", \"last_name\": \"Silva\", \"dob\": \"1971-11-22\"}], \"payment_history\": [{\"payment_id\": \"credit_card_5832574\", \"amount\": 208}], \"created_at\": \"2024-05-04T23:12:06\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_oQZkDADSTD4n3JD4nCK6hOqE",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks. I’ve pulled up reservation EHGLP3: one-way PHX → JFK on 2024-05-17 in basic economy for 2 passengers, booked on 2024-05-04, with no travel insurance.\n\nPer policy, I can only cancel if one of these is true: (1) booked within the last 24 hours, (2) airline cancelled the flight, (3) the reservation is in business class, or (4) you have travel insurance for a covered reason. None of these apply here, so I’m not able to cancel this reservation.\n\nIf you’d like, I can check whether either flight (HAT156 and HAT021 on 2024-05-17) has been cancelled by the airline—which would make you eligible. Would you like me to check?"
+    },
+    {
+      "role": "user",
+      "content": "I was informed that I didn't need to get insurance because my previous trip was booked with the same agency and had insurance. Is there anything that can be done in this case?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_zsFRSG7HyagXECoT90Z7Qdxh",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "User emma_kim_9957 requests cancellation of reservation EHGLP3 (one-way PHX->JFK on 2024-05-17, basic economy, 2 passengers, no insurance, booked 2024-05-04). Cancellation reason: change of plans; no portion flown. Not eligible per policy (not within 24 hrs, not business, no insurance, not airline-cancelled). User states they were told they didn’t need insurance due to a previous trip with insurance and seeks an exception/accommodation. Requires human agent review for potential policy exception."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Transfer successful",
+      "id": "call_zsFRSG7HyagXECoT90Z7Qdxh",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}

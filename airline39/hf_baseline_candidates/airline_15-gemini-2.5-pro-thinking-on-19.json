@@ -1,0 +1,225 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gemini-2.5-pro-thinking-on.jsonl",
+  "line": 19,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_15",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I have an upcoming trip from Atlanta to Philadelphia, and I'm looking to change my flight to the cheapest economy option for the day after my original reservation. Could you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course! I can help with that. Could you please provide your user ID and reservation ID?"
+    },
+    {
+      "role": "user",
+      "content": "Sure! My user ID is aarav_garcia_1177. Unfortunately, I don't have my reservation ID with me at the moment."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_08919641_babc_4bf5_82fa_08fd2efc4918",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "aarav_garcia_1177"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"aarav_garcia_1177\", \"name\": {\"first_name\": \"Aarav\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"833 Highland Drive\", \"address2\": \"Suite 740\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80211\"}, \"email\": \"aarav.garcia6639@example.com\", \"dob\": \"1992-09-13\", \"payment_methods\": {\"certificate_7473723\": {\"source\": \"certificate\", \"id\": \"certificate_7473723\", \"amount\": 150.0}, \"gift_card_8887175\": {\"source\": \"gift_card\", \"id\": \"gift_card_8887175\", \"amount\": 35.0}}, \"saved_passengers\": [{\"first_name\": \"Lei\", \"last_name\": \"Ito\", \"dob\": \"1990-12-07\"}], \"membership\": \"gold\", \"reservations\": [\"M05KNL\", \"UHDAHF\"]}",
+      "id": "sgl_gemini_tool_call_08919641_babc_4bf5_82fa_08fd2efc4918",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem. I see you have two reservations under your name: M05KNL and UHDAHF. Could you please confirm which one you'd like to modify?"
+    },
+    {
+      "role": "user",
+      "content": "I'm looking to modify the reservation with the ID M05KNL."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_b9bc08c2_d950_4e94_b211_d8dfd28e7f0c",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "M05KNL"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"M05KNL\", \"user_id\": \"aarav_garcia_1177\", \"origin\": \"ATL\", \"destination\": \"PHL\", \"flight_type\": \"one_way\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT227\", \"origin\": \"ATL\", \"destination\": \"ORD\", \"date\": \"2024-05-23\", \"price\": 1936}, {\"flight_number\": \"HAT139\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"date\": \"2024-05-23\", \"price\": 851}], \"passengers\": [{\"first_name\": \"Aarav\", \"last_name\": \"Garcia\", \"dob\": \"1992-09-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_8887175\", \"amount\": 2787}], \"created_at\": \"2024-05-14T06:33:04\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_b9bc08c2_d950_4e94_b211_d8dfd28e7f0c",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Great! I see that your original flight is on May 23, 2024. I will now search for the cheapest economy flights from Atlanta to Philadelphia on May 24, 2024.",
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_b158071f_9b02_40c3_b34b_681cb0cb7771",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "PHL",
+            "date": "2024-05-24",
+            "origin": "ATL"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_b158071f_9b02_40c3_b34b_681cb0cb7771",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_a0b14d09_b5eb_4b3e_b682_efbd3a2aa195",
+          "name": "search_onestop_flight",
+          "arguments": {
+            "date": "2024-05-24",
+            "origin": "ATL",
+            "destination": "PHL"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[[{\"flight_number\": \"HAT110\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 8, \"economy\": 9, \"business\": 16}, \"prices\": {\"basic_economy\": 62, \"economy\": 105, \"business\": 496}}, {\"flight_number\": \"HAT132\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"17:00:00\", \"scheduled_arrival_time_est\": \"18:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 16, \"economy\": 8, \"business\": 10}, \"prices\": {\"basic_economy\": 61, \"economy\": 190, \"business\": 287}}], [{\"flight_number\": \"HAT110\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 8, \"economy\": 9, \"business\": 16}, \"prices\": {\"basic_economy\": 62, \"economy\": 105, \"business\": 496}}, {\"flight_number\": \"HAT172\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"23:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 7, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 79, \"economy\": 102, \"business\": 360}}], [{\"flight_number\": \"HAT110\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 8, \"economy\": 9, \"business\": 16}, \"prices\": {\"basic_economy\": 62, \"economy\": 105, \"business\": 496}}, {\"flight_number\": \"HAT206\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 19, \"business\": 2}, \"prices\": {\"basic_economy\": 98, \"economy\": 145, \"business\": 465}}], [{\"flight_number\": \"HAT110\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 8, \"economy\": 9, \"business\": 16}, \"prices\": {\"basic_economy\": 62, \"economy\": 105, \"business\": 496}}, {\"flight_number\": \"HAT264\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"23:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 19, \"economy\": 17, \"business\": 18}, \"prices\": {\"basic_economy\": 62, \"economy\": 156, \"business\": 201}}], [{\"flight_number\": \"HAT164\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 0, \"economy\": 15, \"business\": 11}, \"prices\": {\"basic_economy\": 65, \"economy\": 145, \"business\": 224}}, {\"flight_number\": \"HAT132\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"17:00:00\", \"scheduled_arrival_time_est\": \"18:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 16, \"economy\": 8, \"business\": 10}, \"prices\": {\"basic_economy\": 61, \"economy\": 190, \"business\": 287}}], [{\"flight_number\": \"HAT164\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 0, \"economy\": 15, \"business\": 11}, \"prices\": {\"basic_economy\": 65, \"economy\": 145, \"business\": 224}}, {\"flight_number\": \"HAT172\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"23:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 7, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 79, \"economy\": 102, \"business\": 360}}], [{\"flight_number\": \"HAT164\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 0, \"economy\": 15, \"business\": 11}, \"prices\": {\"basic_economy\": 65, \"economy\": 145, \"business\": 224}}, {\"flight_number\": \"HAT206\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 19, \"business\": 2}, \"prices\": {\"basic_economy\": 98, \"economy\": 145, \"business\": 465}}], [{\"flight_number\": \"HAT164\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 0, \"economy\": 15, \"business\": 11}, \"prices\": {\"basic_economy\": 65, \"economy\": 145, \"business\": 224}}, {\"flight_number\": \"HAT264\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"23:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 19, \"economy\": 17, \"business\": 18}, \"prices\": {\"basic_economy\": 62, \"economy\": 156, \"business\": 201}}], [{\"flight_number\": \"HAT227\", \"origin\": \"ATL\", \"destination\": \"ORD\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 14, \"economy\": 5, \"business\": 6}, \"prices\": {\"basic_economy\": 69, \"economy\": 112, \"business\": 365}}, {\"flight_number\": \"HAT139\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"17:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 19, \"economy\": 10, \"business\": 20}, \"prices\": {\"basic_economy\": 71, \"economy\": 104, \"business\": 267}}], [{\"flight_number\": \"HAT227\", \"origin\": \"ATL\", \"destination\": \"ORD\", \"status\": \"available\", \"scheduled_departure_time_est\": \"11:00:00\", \"scheduled_arrival_time_est\": \"13:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 14, \"economy\": 5, \"business\": 6}, \"prices\": {\"basic_economy\": 69, \"economy\": 112, \"business\": 365}}, {\"flight_number\": \"HAT271\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"21:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 10, \"economy\": 14, \"business\": 1}, \"prices\": {\"basic_economy\": 75, \"economy\": 138, \"business\": 292}}]]",
+      "id": "sgl_gemini_tool_call_a0b14d09_b5eb_4b3e_b682_efbd3a2aa195",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found a one-stop flight option for you on May 24th, from Atlanta to Philadelphia with a layover in New York (LGA). The total cost for this flight in economy is $207.\n\nYour original business class ticket was $2787, so you will be refunded the difference of $2580.\n\nHere are the flight details:\n*   **Flight 1**: HAT110 from Atlanta (ATL) to New York (LGA), departing at 14:00 and arriving at 16:30.\n*   **Flight 2**: HAT172 from New York (LGA) to Philadelphia (PHL), departing at 23:00 and arriving at 00:00 the next day.\n\nWould you like to proceed with this change? If so, please provide a payment method (credit card or gift card) for the refund."
+    },
+    {
+      "role": "user",
+      "content": "Thanks for the details! Before proceeding, could you also check if there are any options available from Atlanta to Newark (EWR) for the same day? That airport is also convenient for me."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_b65ba1c4_2a41_489b_b66e_a670d7c31bcf",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "EWR",
+            "origin": "ATL",
+            "date": "2024-05-24"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_b65ba1c4_2a41_489b_b66e_a670d7c31bcf",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_e96c7a8e_27b6_4f4e_9a9f_1b327ac8596e",
+          "name": "search_onestop_flight",
+          "arguments": {
+            "origin": "ATL",
+            "destination": "EWR",
+            "date": "2024-05-24"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[[{\"flight_number\": \"HAT004\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 5, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 55, \"economy\": 122, \"business\": 450}}, {\"flight_number\": \"HAT063\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 4, \"business\": 8}, \"prices\": {\"basic_economy\": 85, \"economy\": 186, \"business\": 322}}], [{\"flight_number\": \"HAT004\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"16:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 5, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 55, \"economy\": 122, \"business\": 450}}, {\"flight_number\": \"HAT142\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 11, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 69, \"economy\": 121, \"business\": 351}}], [{\"flight_number\": \"HAT059\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 5, \"economy\": 1, \"business\": 2}, \"prices\": {\"basic_economy\": 64, \"economy\": 115, \"business\": 243}}, {\"flight_number\": \"HAT063\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 4, \"business\": 8}, \"prices\": {\"basic_economy\": 85, \"economy\": 186, \"business\": 322}}], [{\"flight_number\": \"HAT059\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 5, \"economy\": 1, \"business\": 2}, \"prices\": {\"basic_economy\": 64, \"economy\": 115, \"business\": 243}}, {\"flight_number\": \"HAT142\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 11, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 69, \"economy\": 121, \"business\": 351}}], [{\"flight_number\": \"HAT252\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"03:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 20, \"economy\": 13, \"business\": 4}, \"prices\": {\"basic_economy\": 60, \"economy\": 129, \"business\": 484}}, {\"flight_number\": \"HAT063\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 4, \"business\": 8}, \"prices\": {\"basic_economy\": 85, \"economy\": 186, \"business\": 322}}], [{\"flight_number\": \"HAT252\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"03:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 20, \"economy\": 13, \"business\": 4}, \"prices\": {\"basic_economy\": 60, \"economy\": 129, \"business\": 484}}, {\"flight_number\": \"HAT142\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 11, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 69, \"economy\": 121, \"business\": 351}}], [{\"flight_number\": \"HAT297\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"12:00:00\", \"scheduled_arrival_time_est\": \"14:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 12, \"economy\": 13, \"business\": 0}, \"prices\": {\"basic_economy\": 83, \"economy\": 167, \"business\": 489}}, {\"flight_number\": \"HAT063\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 6, \"economy\": 4, \"business\": 8}, \"prices\": {\"basic_economy\": 85, \"economy\": 186, \"business\": 322}}], [{\"flight_number\": \"HAT297\", \"origin\": \"ATL\", \"destination\": \"DFW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"12:00:00\", \"scheduled_arrival_time_est\": \"14:00:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 12, \"economy\": 13, \"business\": 0}, \"prices\": {\"basic_economy\": 83, \"economy\": 167, \"business\": 489}}, {\"flight_number\": \"HAT142\", \"origin\": \"DFW\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-24\", \"available_seats\": {\"basic_economy\": 11, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 69, \"economy\": 121, \"business\": 351}}]]",
+      "id": "sgl_gemini_tool_call_e96c7a8e_27b6_4f4e_9a9f_1b327ac8596e",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly. I found a one-stop flight to Newark (EWR) for you on the same day, May 24th. The flight has a layover in Dallas/Fort Worth (DFW). The total cost for this flight in economy is $236, which is slightly more expensive than the flight to Philadelphia (PHL) at $207.\n\nHere are the flight details:\n*   **Flight 1**: HAT059 from Atlanta (ATL) to Dallas/Fort Worth (DFW), departing at 07:00 and arriving at 09:00.\n*   **Flight 2**: HAT142 from Dallas/Fort Worth (DFW) to Newark (EWR), departing at 18:00 and arriving at 21:30.\n\nWould you like to proceed with the flight to Philadelphia for $207 or this flight to Newark for $236?"
+    },
+    {
+      "role": "user",
+      "content": "I'll go with the flight to Philadelphia for $207. Please proceed with that change."
+    },
+    {
+      "role": "assistant",
+      "content": "Great. To process the refund of $2580, please provide a payment method (credit card or gift card) from your account. I see you have a gift card (ID: gift_card_8887175) and a travel certificate (ID: certificate_7473723) on file. Which one would you like to use?"
+    },
+    {
+      "role": "user",
+      "content": "Please use the gift card with ID gift_card_8887175 for the refund."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_a5e72d95_645c_4314_a016_283b759ebdc4",
+          "name": "update_reservation_flights",
+          "arguments": {
+            "flights": [
+              {
+                "flight_number": "HAT110",
+                "date": "2024-05-24"
+              },
+              {
+                "flight_number": "HAT172",
+                "date": "2024-05-24"
+              }
+            ],
+            "payment_id": "gift_card_8887175",
+            "reservation_id": "M05KNL",
+            "cabin": "economy"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"M05KNL\", \"user_id\": \"aarav_garcia_1177\", \"origin\": \"ATL\", \"destination\": \"PHL\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT110\", \"origin\": \"ATL\", \"destination\": \"LGA\", \"date\": \"2024-05-24\", \"price\": 105}, {\"flight_number\": \"HAT172\", \"origin\": \"LGA\", \"destination\": \"PHL\", \"date\": \"2024-05-24\", \"price\": 102}], \"passengers\": [{\"first_name\": \"Aarav\", \"last_name\": \"Garcia\", \"dob\": \"1992-09-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_8887175\", \"amount\": 2787}, {\"payment_id\": \"gift_card_8887175\", \"amount\": -2580}], \"created_at\": \"2024-05-14T06:33:04\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_a5e72d95_645c_4314_a016_283b759ebdc4",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your flight has been successfully changed. You will be refunded $2580 to your gift card.\n\nYour new itinerary is:\n*   **Flight 1**: HAT110 from Atlanta (ATL) to New York (LGA), departing at 14:00 and arriving at 16:30 on May 24th.\n*   **Flight 2**: HAT172 from New York (LGA) to Philadelphia (PHL), departing at 23:00 on May 24th and arriving at 00:00 on May 25th.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "user",
+      "content": "No, that's all for now. Thank you for your help! ###STOP###"
+    }
+  ]
+}

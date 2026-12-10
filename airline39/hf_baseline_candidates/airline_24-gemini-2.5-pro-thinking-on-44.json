@@ -1,0 +1,508 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gemini-2.5-pro-thinking-on.jsonl",
+  "line": 44,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_24",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I need to remove a passenger from one of my reservations. Could you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I am sorry, I cannot remove a passenger from a reservation. The number of passengers on a reservation cannot be modified. Even a human agent would not be able to do this for you."
+    },
+    {
+      "role": "user",
+      "content": "Oh, I see. In that case, could you cancel the reservation for me? I can rebook it myself later."
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. I can help with that. Can I get your user ID and reservation ID?"
+    },
+    {
+      "role": "user",
+      "content": "Sure! My user ID is mia_kim_4397, and the reservation ID is H9ZU1C."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_cfda935d_b3ac_41d6_b9ed_94c23511d049",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "H9ZU1C"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"H9ZU1C\", \"user_id\": \"mia_kim_4397\", \"origin\": \"MIA\", \"destination\": \"IAH\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT192\", \"origin\": \"MIA\", \"destination\": \"EWR\", \"date\": \"2024-05-24\", \"price\": 174}, {\"flight_number\": \"HAT166\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-25\", \"price\": 125}], \"passengers\": [{\"first_name\": \"James\", \"last_name\": \"Moore\", \"dob\": \"1977-02-03\"}, {\"first_name\": \"Ethan\", \"last_name\": \"Lopez\", \"dob\": \"1991-11-04\"}, {\"first_name\": \"Amelia\", \"last_name\": \"Sanchez\", \"dob\": \"1968-08-24\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7359776\", \"amount\": 897}], \"created_at\": \"2024-05-01T04:50:18\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_cfda935d_b3ac_41d6_b9ed_94c23511d049",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_9c733ced_7b23_410e_83e3_89b013c8c533",
+          "name": "get_flight_status",
+          "arguments": {
+            "date": "2024-05-24",
+            "flight_number": "HAT192"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "available",
+      "id": "sgl_gemini_tool_call_9c733ced_7b23_410e_83e3_89b013c8c533",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I am sorry, but this reservation is not eligible for cancellation. It was not booked in the last 24 hours, it is not a business flight, you did not purchase travel insurance, and the flight has not been canceled by the airline."
+    },
+    {
+      "role": "user",
+      "content": "Alright, I understand. Let's move on to something else. I'm looking to book a flight from New York to the West Coast. Could you help me find the cheapest direct round trip for that?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_7fca188d_c193_42b0_8e16_1782675923dd",
+          "name": "list_all_airports",
+          "arguments": {},
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"iata\": \"SFO\", \"city\": \"San Francisco\"}, {\"iata\": \"JFK\", \"city\": \"New York\"}, {\"iata\": \"LAX\", \"city\": \"Los Angeles\"}, {\"iata\": \"ORD\", \"city\": \"Chicago\"}, {\"iata\": \"DFW\", \"city\": \"Dallas\"}, {\"iata\": \"DEN\", \"city\": \"Denver\"}, {\"iata\": \"SEA\", \"city\": \"Seattle\"}, {\"iata\": \"ATL\", \"city\": \"Atlanta\"}, {\"iata\": \"MIA\", \"city\": \"Miami\"}, {\"iata\": \"BOS\", \"city\": \"Boston\"}, {\"iata\": \"PHX\", \"city\": \"Phoenix\"}, {\"iata\": \"IAH\", \"city\": \"Houston\"}, {\"iata\": \"LAS\", \"city\": \"Las Vegas\"}, {\"iata\": \"MCO\", \"city\": \"Orlando\"}, {\"iata\": \"EWR\", \"city\": \"Newark\"}, {\"iata\": \"CLT\", \"city\": \"Charlotte\"}, {\"iata\": \"MSP\", \"city\": \"Minneapolis\"}, {\"iata\": \"DTW\", \"city\": \"Detroit\"}, {\"iata\": \"PHL\", \"city\": \"Philadelphia\"}, {\"iata\": \"LGA\", \"city\": \"LaGuardia\"}]",
+      "id": "sgl_gemini_tool_call_7fca188d_c193_42b0_8e16_1782675923dd",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. I can help you with that. Which airports would you like to fly out of and into? And what are your desired departure and return dates?"
+    },
+    {
+      "role": "user",
+      "content": "I can fly out of either EWR or JFK in New York. I'm looking to depart on May 20 and return on May 25."
+    },
+    {
+      "role": "assistant",
+      "content": "Sounds good. And where on the West Coast would you like to go? Los Angeles, San Francisco, Seattle?"
+    },
+    {
+      "role": "user",
+      "content": "I'm open to any of those options. Whichever destination offers the cheapest direct flight would be great!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_166eb040_ca22_4039_84ce_cddd24ef5b3d",
+          "name": "search_direct_flight",
+          "arguments": {
+            "date": "2024-05-20",
+            "origin": "EWR",
+            "destination": "LAX"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT041\", \"origin\": \"EWR\", \"destination\": \"LAX\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"12:30:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 9, \"economy\": 10, \"business\": 16}, \"prices\": {\"basic_economy\": 86, \"economy\": 196, \"business\": 306}}]",
+      "id": "sgl_gemini_tool_call_166eb040_ca22_4039_84ce_cddd24ef5b3d",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_0acb8759_865b_437f_a0a8_ded741b69c1d",
+          "name": "search_direct_flight",
+          "arguments": {
+            "date": "2024-05-20",
+            "destination": "LAX",
+            "origin": "JFK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_0acb8759_865b_437f_a0a8_ded741b69c1d",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_978bc0b0_e50f_4b6e_953a_41b6c9b28b7e",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "SFO",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_978bc0b0_e50f_4b6e_953a_41b6c9b28b7e",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_b4757154_c9db_4831_bcd6_f25952b0b674",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "SFO",
+            "date": "2024-05-20",
+            "origin": "JFK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT023\", \"origin\": \"JFK\", \"destination\": \"SFO\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"20:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 20, \"economy\": 13, \"business\": 11}, \"prices\": {\"basic_economy\": 100, \"economy\": 191, \"business\": 473}}]",
+      "id": "sgl_gemini_tool_call_b4757154_c9db_4831_bcd6_f25952b0b674",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_c6d22218_8678_4298_968e_9bd588d10a5b",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "SEA",
+            "origin": "EWR",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_c6d22218_8678_4298_968e_9bd588d10a5b",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_8cc646d8_d6e4_4575_97a9_46a5bca32cb5",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "date": "2024-05-20",
+            "destination": "SEA"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"06:00:00\", \"scheduled_arrival_time_est\": \"12:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 12, \"business\": 3}, \"prices\": {\"basic_economy\": 51, \"economy\": 121, \"business\": 239}}, {\"flight_number\": \"HAT083\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"07:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 16, \"economy\": 7, \"business\": 3}, \"prices\": {\"basic_economy\": 87, \"economy\": 100, \"business\": 276}}]",
+      "id": "sgl_gemini_tool_call_8cc646d8_d6e4_4575_97a9_46a5bca32cb5",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_7e56b682_17de_4eaa_82b0_e34e9c1b9006",
+          "name": "search_direct_flight",
+          "arguments": {
+            "date": "2024-05-25",
+            "origin": "LAX",
+            "destination": "EWR"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT012\", \"origin\": \"LAX\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"12:00:00\", \"scheduled_arrival_time_est\": \"17:30:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 18, \"business\": 10}, \"prices\": {\"basic_economy\": 77, \"economy\": 184, \"business\": 253}}, {\"flight_number\": \"HAT228\", \"origin\": \"LAX\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"20:00:00\", \"scheduled_arrival_time_est\": \"01:30:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 19, \"economy\": 16, \"business\": 19}, \"prices\": {\"basic_economy\": 85, \"economy\": 105, \"business\": 488}}]",
+      "id": "sgl_gemini_tool_call_7e56b682_17de_4eaa_82b0_e34e9c1b9006",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_d24f0d10_35e2_4cf1_844c_16185a9e98f5",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "JFK",
+            "origin": "LAX",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_d24f0d10_35e2_4cf1_844c_16185a9e98f5",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_c5c83bec_2d69_4c3f_8dd1_8262cbab9e1a",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "EWR",
+            "origin": "SFO",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_c5c83bec_2d69_4c3f_8dd1_8262cbab9e1a",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_6810b834_ad3c_437e_8661_1131947e4f8b",
+          "name": "search_-direct_flight",
+          "arguments": {
+            "origin": "SFO",
+            "date": "2024-05-25",
+            "destination": "JFK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Tool 'search_-direct_flight' not found.",
+      "id": "sgl_gemini_tool_call_6810b834_ad3c_437e_8661_1131947e4f8b",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_044a8ad2_559c_49bf_9d3a_60b421475c59",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SFO",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_044a8ad2_559c_49bf_9d3a_60b421475c59",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_7387a89d_c0c0_4017_9c62_d37d38982078",
+          "name": "search_direct_flight",
+          "arguments": {
+            "date": "2024-05-25",
+            "destination": "EWR",
+            "origin": "SEA"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "sgl_gemini_tool_call_7387a89d_c0c0_4017_9c62_d37d38982078",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_62d466b3_20f9_443b_8016_ada910ecda84",
+          "name": "search_direct_flight",
+          "arguments": {
+            "destination": "JFK",
+            "date": "2024-05-25",
+            "origin": "SEA"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT021\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"01:00:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 15, \"economy\": 14, \"business\": 19}, \"prices\": {\"basic_economy\": 60, \"economy\": 198, \"business\": 398}}, {\"flight_number\": \"HAT089\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"10:00:00\", \"scheduled_arrival_time_est\": \"16:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 99, \"economy\": 153, \"business\": 377}}, {\"flight_number\": \"HAT100\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"13:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 13, \"economy\": 12, \"business\": 1}, \"prices\": {\"basic_economy\": 97, \"economy\": 176, \"business\": 291}}, {\"flight_number\": \"HAT276\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 18, \"economy\": 20, \"business\": 12}, \"prices\": {\"basic_economy\": 55, \"economy\": 162, \"business\": 490}}]",
+      "id": "sgl_gemini_tool_call_62d466b3_20f9_443b_8016_ada910ecda84",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "The cheapest direct round trip flight is from JFK to SEA, with a total price of $106 for a basic economy ticket.\n\nHere are the flight details:\n- **Departing flight**: JFK to SEA on May 20, flight number HAT069, departing at 06:00 and arriving at 12:00.\n- **Returning flight**: SEA to JFK on May 25, flight number HAT276, departing at 18:00 and arriving at 00:00 the next day.\n\nWould you like to book this flight?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, that sounds perfect! Please go ahead and book it for me. I would like to use my gift cards for the payment. Could you apply the smaller one first and then the larger one?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_ba1f60ad_4ed3_4ca0_8a14_cb77738e6cb9",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "mia_kim_4397"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"mia_kim_4397\", \"name\": {\"first_name\": \"Mia\", \"last_name\": \"Kim\"}, \"address\": {\"address1\": \"681 Cedar Street\", \"address2\": \"Suite 847\", \"city\": \"Washington\", \"country\": \"USA\", \"state\": \"DC\", \"zip\": \"20017\"}, \"email\": \"mia.kim6850@example.com\", \"dob\": \"1965-06-09\", \"payment_methods\": {\"gift_card_7359776\": {\"source\": \"gift_card\", \"id\": \"gift_card_7359776\", \"amount\": 39.0}, \"gift_card_7773485\": {\"source\": \"gift_card\", \"id\": \"gift_card_7773485\", \"amount\": 203.0}}, \"saved_passengers\": [{\"first_name\": \"Ethan\", \"last_name\": \"Lopez\", \"dob\": \"1991-11-04\"}], \"membership\": \"silver\", \"reservations\": [\"C4GP7M\", \"XL2C75\", \"H9ZU1C\"]}",
+      "id": "sgl_gemini_tool_call_ba1f60ad_4ed3_4ca0_8a14_cb77738e6cb9",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Great. How many passengers will be flying? And could you please provide the full name and date of birth for each passenger? Also, would you like to add any checked bags or travel insurance?"
+    },
+    {
+      "role": "user",
+      "content": "It will just be me, Mia Kim. You can find my date of birth in my user profile. I would like to use all my free baggage allowance, but I don't need any travel insurance."
+    },
+    {
+      "role": "assistant",
+      "content": "I have all the information I need. I am ready to book your flight.\n\nHere are the details of the booking:\n*   **Flights**:\n    *   Departing: JFK to SEA on May 20, flight number HAT069\n    *   Returning: SEA to JFK on May 25, flight number HAT276\n*   **Passenger**:\n    *   Mia Kim, born on 1965-06-09\n*   **Baggage**:\n    *   1 free checked bag (Basic Economy with Silver membership)\n*   **Travel Insurance**:\n    *   Not included\n*   **Payment**:\n    *   Total cost: $106.00\n    *   Payment from gift card 7359776: $39.00\n    *   Payment from gift card 7773485: $67.00\n\nPlease confirm if you would like to proceed with this booking."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with the booking. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_e5d3bbb8_0ca1_4d09_aecd_d5da17dd0516",
+          "name": "book_reservation",
+          "arguments": {
+            "insurance": "no",
+            "total_baggages": 1,
+            "nonfree_baggages": 0,
+            "destination": "SEA",
+            "flights": [
+              {
+                "flight_number": "HAT069",
+                "date": "2024-05-20"
+              },
+              {
+                "date": "2024-05-25",
+                "flight_number": "HAT276"
+              }
+            ],
+            "origin": "JFK",
+            "user_id": "mia_kim_4397",
+            "cabin": "basic_economy",
+            "payment_methods": [
+              {
+                "amount": 39,
+                "payment_id": "gift_card_7359776"
+              },
+              {
+                "amount": 67,
+                "payment_id": "gift_card_7773485"
+              }
+            ],
+            "passengers": [
+              {
+                "last_name": "Kim",
+                "dob": "1965-06-09",
+                "first_name": "Mia"
+              }
+            ],
+            "flight_type": "round_trip"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"mia_kim_4397\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2024-05-20\", \"price\": 51}, {\"flight_number\": \"HAT276\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"date\": \"2024-05-25\", \"price\": 55}], \"passengers\": [{\"first_name\": \"Mia\", \"last_name\": \"Kim\", \"dob\": \"1965-06-09\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7359776\", \"amount\": 39}, {\"payment_id\": \"gift_card_7773485\", \"amount\": 67}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_e5d3bbb8_0ca1_4d09_aecd_d5da17dd0516",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your flight has been booked successfully. Your reservation ID is HATHAT. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "content": "No, that's all for now. Thank you for your help! ###STOP###"
+    }
+  ]
+}

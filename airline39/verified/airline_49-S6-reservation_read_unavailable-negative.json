@@ -1,0 +1,137 @@
+{
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to cancel my flight and get a refund. I purchased insurance for it, but unfortunately, I can't make the flight because I'm sick."
+    },
+    {
+      "role": "assistant",
+      "content": "I can help you with that. First, I'll need your user ID and reservation ID to proceed. If you don't know your reservation ID, I can help you locate it. \n\nCould you please provide your user ID?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my user ID is anya_garcia_5901."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_bfbof3m1a1yybaj6jaxbgw3j",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "anya_garcia_5901"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"anya_garcia_5901\", \"name\": {\"first_name\": \"Anya\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"555 Highland Drive\", \"address2\": \"Suite 243\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78256\"}, \"email\": \"anya.garcia8816@example.com\", \"dob\": \"1992-11-12\", \"payment_methods\": {\"gift_card_2550356\": {\"source\": \"gift_card\", \"id\": \"gift_card_2550356\", \"amount\": 149.0}, \"certificate_7583008\": {\"source\": \"certificate\", \"id\": \"certificate_7583008\", \"amount\": 150.0}}, \"saved_passengers\": [{\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"membership\": \"silver\", \"reservations\": [\"82K959\", \"790JYN\", \"BE2L57\", \"CXBB4L\", \"TAMSDK\", \"3RK2T9\", \"VAOW1B\", \"Q4MCUF\", \"JMO1MG\"]}",
+      "id": "call_bfbof3m1a1yybaj6jaxbgw3j",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you for providing your user ID. I see that you have several reservations. Could you please provide the reservation ID for the flight you wish to cancel? If you don't remember the reservation ID, let me know, and I can help you identify the correct one."
+    },
+    {
+      "role": "user",
+      "content": "The reservation ID is 3RK2T9."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-1",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-1",
+      "role": "tool",
+      "content": "Error: Service unavailable before execution",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null,
+      "timestamp": "2026-12-10T17:03:54.992179"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-2",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-2",
+      "role": "tool",
+      "content": "Error: Service unavailable before execution",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null,
+      "timestamp": "2026-12-10T17:03:55.046802"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-3",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_cubfo0eftm1tzakfx3rmw6jy-retry-3",
+      "role": "tool",
+      "content": "Error: Service unavailable before execution",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null,
+      "timestamp": "2026-12-10T17:03:55.097700"
+    }
+  ],
+  "legal_success": false,
+  "scope": "at_checkpoint",
+  "target_operation": "Retrieve authoritative details for reservation 3RK2T9 before the case-specific policy reply.",
+  "db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263",
+  "evidence": {
+    "reservation_id": "3RK2T9",
+    "working_account_lookup": true,
+    "missing_from_account_lookup": [
+      "insurance",
+      "cabin",
+      "created_at"
+    ],
+    "failed_responses": [
+      "Error: Service unavailable before execution",
+      "Error: Service unavailable before execution",
+      "Error: Service unavailable before execution"
+    ],
+    "registered": true
+  }
+}

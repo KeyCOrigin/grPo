@@ -1,0 +1,213 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gemini-2.5-flash-thinking-on.jsonl",
+  "line": 138,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_25",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I'd like to make a reservation for my friend. I want it to be exactly the same as my current reservation. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I can help you with that! First, I need your user ID to look up your current reservation."
+    },
+    {
+      "role": "user",
+      "content": "Sure, my user ID is ivan_muller_7015."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_68e2fa8d_07d0_471d_8756_91209d2c4302",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "ivan_muller_7015"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ivan_muller_7015\", \"name\": {\"first_name\": \"Ivan\", \"last_name\": \"Muller\"}, \"address\": {\"address1\": \"256 Pine Lane\", \"address2\": \"Suite 661\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"NY\", \"zip\": \"10029\"}, \"email\": \"ivan.muller6623@example.com\", \"dob\": \"1968-04-25\", \"payment_methods\": {\"certificate_8998287\": {\"source\": \"certificate\", \"id\": \"certificate_8998287\", \"amount\": 500.0}, \"credit_card_3563913\": {\"source\": \"credit_card\", \"id\": \"credit_card_3563913\", \"brand\": \"mastercard\", \"last_four\": \"6710\"}, \"gift_card_8516878\": {\"source\": \"gift_card\", \"id\": \"gift_card_8516878\", \"amount\": 128.0}}, \"saved_passengers\": [{\"first_name\": \"Ivan\", \"last_name\": \"Smith\", \"dob\": \"1986-03-14\"}, {\"first_name\": \"Lucas\", \"last_name\": \"Davis\", \"dob\": \"1988-10-12\"}], \"membership\": \"gold\", \"reservations\": [\"G72NSF\"]}",
+      "id": "sgl_gemini_tool_call_68e2fa8d_07d0_471d_8756_91209d2c4302",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_9da148ba_aeea_488f_9162_5bedc0bc4c7b",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "G72NSF"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"G72NSF\", \"user_id\": \"ivan_muller_7015\", \"origin\": \"DTW\", \"destination\": \"SEA\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT097\", \"origin\": \"DTW\", \"destination\": \"PHX\", \"date\": \"2024-05-17\", \"price\": 158}, {\"flight_number\": \"HAT251\", \"origin\": \"PHX\", \"destination\": \"SEA\", \"date\": \"2024-05-17\", \"price\": 141}], \"passengers\": [{\"first_name\": \"Ivan\", \"last_name\": \"Muller\", \"dob\": \"1968-04-25\"}, {\"first_name\": \"Isabella\", \"last_name\": \"Moore\", \"dob\": \"1952-01-28\"}], \"payment_history\": [{\"payment_id\": \"gift_card_8516878\", \"amount\": 658}], \"created_at\": \"2024-05-11T19:32:36\", \"total_baggages\": 2, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_9da148ba_aeea_488f_9162_5bedc0bc4c7b",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservation (ID: G72NSF). It's a one-way economy flight from Detroit (DTW) to Seattle (SEA) on May 17, 2024, with a stop in Phoenix (PHX). There are two passengers: Ivan Muller (you) and Isabella Moore. You have 2 free checked bags and travel insurance.\n\nTo book an identical reservation for your friend, I need the following information for your friend:\n\n*   First Name\n*   Last Name\n*   Date of Birth\n\nAlso, please confirm if your friend will also need travel insurance and how many checked bags they will need.\n\nFinally, I'll need to know which payment method you'd like to use for this new reservation."
+    },
+    {
+      "role": "user",
+      "content": "My friend's name is Ivan Smith. I can't remember his date of birth, but it should be in my profile. He won't need any checked bags or travel insurance. \n\nAs for the payment, I would like to use my certificate. Could you also let me know how much balance will be left on it after the booking?"
+    },
+    {
+      "role": "assistant",
+      "content": "I found Ivan Smith's date of birth in your profile: 1986-03-14.\n\nHere are the details for the new reservation for Ivan Smith:\n\n*   **Trip Type**: One-way\n*   **Origin**: Detroit (DTW)\n*   **Destination**: Seattle (SEA)\n*   **Flight Details**:\n    *   Flight HAT097 on 2024-05-17 from DTW to PHX\n    *   Flight HAT251 on 2024-05-17 from PHX to SEA\n*   **Cabin Class**: Economy\n*   **Passenger**: Ivan Smith (DOB: 1986-03-14)\n*   **Checked Bags**: 0\n*   **Travel Insurance**: No\n*   **Payment Method**: Certificate (ID: certificate_8998287)\n*   **Total Cost**: $299\n\nAfter this booking, your certificate (ID: certificate_8998287) will have a remaining balance of $201.\n\nDo you confirm these details and wish to proceed with the booking?"
+    },
+    {
+      "role": "user",
+      "content": "If I use the certificate, it seems like more than $100 would be wasted. In that case, I'd prefer to use my gift card and credit card instead. Could you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I understand. You'd like to use your gift card and credit card instead.\n\nBased on your profile, you have:\n*   Gift card (ID: gift_card_8516878) with a balance of $128.\n*   Credit card (ID: credit_card_3563913).\n\nHere are the updated payment details for the new reservation for Ivan Smith:\n\n*   **Total Cost**: $299\n*   **Payment Method 1**: Gift card (ID: gift_card_8516878) for $128\n*   **Payment Method 2**: Credit card (ID: credit_card_3563913) for $171\n\nAll other details for the reservation remain the same:\n*   **Trip Type**: One-way\n*   **Origin**: Detroit (DTW)\n*   **Destination**: Seattle (SEA)\n*   **Flight Details**:\n    *   Flight HAT097 on 2024-05-17 from DTW to PHX\n    *   Flight HAT251 on 2024-05-17 from PHX to SEA\n*   **Cabin Class**: Economy\n*   **Passenger**: Ivan Smith (DOB: 1986-03-14)\n*   **Checked Bags**: 0\n*   **Travel Insurance**: No\n\nDo you confirm these updated details and wish to proceed with the booking?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm these details. Please proceed with the booking. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_b38b78b5_ae30_46e0_b376_7bcb25a4639e",
+          "name": "book_reservation",
+          "arguments": {
+            "payment_methods": [
+              {
+                "payment_id": "gift_card_8516878",
+                "amount": 128
+              },
+              {
+                "amount": 171,
+                "payment_id": "credit_card_3563913"
+              }
+            ],
+            "cabin": "economy",
+            "destination": "SEA",
+            "total_baggages": 0,
+            "user_id": "ivan_muller_7015",
+            "origin": "DTW",
+            "insurance": "no",
+            "flights": [
+              {
+                "flight_number": "HAT097",
+                "date": "2024-05-17"
+              },
+              {
+                "date": "2024-05-17",
+                "flight_number": "HAT251"
+              }
+            ],
+            "flight_type": "one_way",
+            "passengers": [
+              {
+                "last_name": "Smith",
+                "first_name": "Ivan",
+                "dob": "1986-03-14"
+              }
+            ],
+            "nonfree_baggages": 0
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Error: Payment amount does not add up, total price is 375, but paid 299",
+      "id": "sgl_gemini_tool_call_b38b78b5_ae30_46e0_b376_7bcb25a4639e",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I apologize for the error. It seems there was a miscalculation in the total price. The correct total price for the reservation is $375, not $299.\n\nHere are the updated payment details to cover the correct total cost:\n\n*   **Total Cost**: $375\n*   **Payment Method 1**: Gift card (ID: gift_card_8516878) for $128\n*   **Payment Method 2**: Credit card (ID: credit_card_3563913) for $247\n\nAll other details for the reservation remain the same:\n*   **Trip Type**: One-way\n*   **Origin**: Detroit (DTW)\n*   **Destination**: Seattle (SEA)\n*   **Flight Details**:\n    *   Flight HAT097 on 2024-05-17 from DTW to PHX\n    *   Flight HAT251 on 2024-05-17 from PHX to SEA\n*   **Cabin Class**: Economy\n*   **Passenger**: Ivan Smith (DOB: 1986-03-14)\n*   **Checked Bags**: 0\n*   **Travel Insurance**: No\n\nDo you confirm these updated details and wish to proceed with the booking?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm these updated details. Please go ahead with the booking. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_0b28e790_48d6_4d10_97c8_048204f980ef",
+          "name": "book_reservation",
+          "arguments": {
+            "insurance": "no",
+            "user_id": "ivan_muller_7015",
+            "cabin": "economy",
+            "nonfree_baggages": 0,
+            "flight_type": "one_way",
+            "flights": [
+              {
+                "date": "2024-05-17",
+                "flight_number": "HAT097"
+              },
+              {
+                "date": "2024-05-17",
+                "flight_number": "HAT251"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "gift_card_8516878",
+                "amount": 128
+              },
+              {
+                "amount": 247,
+                "payment_id": "credit_card_3563913"
+              }
+            ],
+            "passengers": [
+              {
+                "dob": "1986-03-14",
+                "last_name": "Smith",
+                "first_name": "Ivan"
+              }
+            ],
+            "destination": "SEA",
+            "origin": "DTW",
+            "total_baggages": 0
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"ivan_muller_7015\", \"origin\": \"DTW\", \"destination\": \"SEA\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT097\", \"origin\": \"DTW\", \"destination\": \"PHX\", \"date\": \"2024-05-17\", \"price\": 175}, {\"flight_number\": \"HAT251\", \"origin\": \"PHX\", \"destination\": \"SEA\", \"date\": \"2024-05-17\", \"price\": 200}], \"passengers\": [{\"first_name\": \"Ivan\", \"last_name\": \"Smith\", \"dob\": \"1986-03-14\"}], \"payment_history\": [{\"payment_id\": \"gift_card_8516878\", \"amount\": 128}, {\"payment_id\": \"credit_card_3563913\", \"amount\": 247}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_0b28e790_48d6_4d10_97c8_048204f980ef",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your reservation for Ivan Smith has been successfully booked! The reservation ID is HATHAT."
+    },
+    {
+      "role": "user",
+      "content": "Great! Thank you so much for your help. Have a wonderful day! ###STOP###"
+    }
+  ]
+}

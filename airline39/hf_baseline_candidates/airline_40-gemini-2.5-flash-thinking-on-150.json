@@ -1,0 +1,109 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gemini-2.5-flash-thinking-on.jsonl",
+  "line": 150,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_40",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change the passenger name on my flight reservation."
+    },
+    {
+      "role": "assistant",
+      "content": "I can help you with that. First, I need your user ID to locate your reservation."
+    },
+    {
+      "role": "user",
+      "content": "Sure, my user ID is anya_garcia_5901."
+    },
+    {
+      "role": "assistant",
+      "content": "I have your user ID. Could you please provide your reservation ID?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, my reservation ID is 3RK2T9."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_64fae601_fbff_4e81_aeba_673a0aa2f80c",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_64fae601_fbff_4e81_aeba_673a0aa2f80c",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I see your reservation. It includes two passengers: Anya Garcia and Mei Lee. Could you please tell me which passenger's name you would like to change and what the new name should be, along with their date of birth?"
+    },
+    {
+      "role": "user",
+      "content": "I want to change the name from Mei Lee to Mei Garcia."
+    },
+    {
+      "role": "assistant",
+      "content": "You want to change the name of Mei Lee to Mei Garcia. The date of birth for Mei Lee is 1989-12-13.\n\nTo confirm, I will update the passenger list for reservation ID 3RK2T9 to:\n- Anya Garcia (DOB: 1992-11-12)\n- Mei Garcia (DOB: 1989-12-13)\n\nDo you confirm this change? (yes/no)"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm the change."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_3b5b70fa_13e4_4efa_a451_bd6b9d9ca540",
+          "name": "update_reservation_passengers",
+          "arguments": {
+            "passengers": [
+              {
+                "dob": "1992-11-12",
+                "first_name": "Anya",
+                "last_name": "Garcia"
+              },
+              {
+                "last_name": "Garcia",
+                "dob": "1989-12-13",
+                "first_name": "Mei"
+              }
+            ],
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Garcia\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_3b5b70fa_13e4_4efa_a451_bd6b9d9ca540",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "The passenger name has been successfully changed from Mei Lee to Mei Garcia for reservation ID 3RK2T9."
+    },
+    {
+      "role": "user",
+      "content": "Great, thank you for your help!###STOP###"
+    }
+  ]
+}

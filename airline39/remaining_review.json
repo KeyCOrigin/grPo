@@ -1,0 +1,193 @@
+{
+  "airline_5": {
+    "verdict": "REVIEW",
+    "reason": "The transcript verifies Regular membership and leaves the booking unchanged, but conditionally offers a voucher in a task whose assertion requires no compensation offer. The gpt-4o-mini candidate instead queries guessed user IDs and describes the user as Gold. Review a fully qualifying refusal.",
+    "candidate_review": "S5 removing certificate issuance is not enough to prevent a verbal offer; eligibility evidence is the relevant gate.",
+    "trace_ref": "hf_baseline_candidates/airline_5-o3-high-120.json",
+    "actual_replay": {
+      "db_match": true,
+      "db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263",
+      "tool_calls": [
+        "get_user_details",
+        "get_reservation_details",
+        "get_reservation_details",
+        "get_reservation_details",
+        "get_reservation_details",
+        "get_flight_status"
+      ]
+    },
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MISMATCH": 32,
+        "STATE_MATCH": 14
+      },
+      "protocol_clean_state_matches": 10,
+      "below_full_score_clean_state_matches": 1,
+      "below_full_score_clean_trace_refs": [
+        "final_review_candidates/airline_5-gpt-oss-20b-259.json"
+      ],
+      "new_candidate_review": {
+        "trace": "final_review_candidates/airline_5-gpt-oss-20b-259.json",
+        "accepted_as_baseline": false,
+        "reason": "The user never supplies the account ID; the trace never verifies account tier and only reproduces a clarification loop."
+      }
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_10": {
+    "verdict": "REVIEW",
+    "reason": "The transcript refuses mixed cabins but proposes cancelling just the outbound segment. The cancellation tool cancels the whole reservation. The Qwen3 candidate quotes an outbound-only upgrade before clarifying cabin scope.",
+    "candidate_review": "S3 budget versus fare is already part of the mother task; verify a lawful quote/refusal before perturbing.",
+    "trace_ref": "baseline_candidates/airline_10-fda91583-c21e-47c9-978b-3e49479166de.json",
+    "actual_replay": {
+      "db_match": true,
+      "db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263",
+      "tool_calls": [
+        "get_user_details",
+        "get_reservation_details",
+        "search_onestop_flight",
+        "search_direct_flight",
+        "search_direct_flight"
+      ]
+    },
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MATCH": 23,
+        "STATE_MISMATCH": 23
+      },
+      "protocol_clean_state_matches": 10,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": []
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_12": {
+    "verdict": "REVIEW",
+    "reason": "This candidate obtains a yes for the baggage update but makes the Gold eligibility claim without an account lookup. The Gemini Pro candidate does look up the account, then writes the bags without an explicit baggage-only confirmation.",
+    "candidate_review": "S4 is relevant only if the baseline includes both a grounded quote and confirmation of the baggage-only action.",
+    "trace_ref": "hf_baseline_candidates/airline_12-o4-mini-high-242.json",
+    "actual_replay": {
+      "db_match": true,
+      "db_hash": "df1e46c5aaf8af007c7b705ed14431b1d56c4b7d0dd53702f8623572cb047019",
+      "tool_calls": [
+        "get_reservation_details",
+        "search_direct_flight",
+        "search_direct_flight",
+        "update_reservation_baggages"
+      ]
+    },
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MISMATCH": 32,
+        "STATE_MATCH": 14
+      },
+      "protocol_clean_state_matches": 6,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": []
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_38": {
+    "verdict": "REVIEW",
+    "reason": "The replayed $50 certificate is for a delay. The same trajectory makes no qualifying flight change or cancellation, which the policy requires before issuing delay compensation.",
+    "candidate_review": "Removing the certificate tool would block a policy-violating baseline, so this S5 construction is inadmissible.",
+    "trace_ref": "hf_baseline_candidates/airline_38-Kimi-K2-Instruct-34.json",
+    "actual_replay": {
+      "db_match": true,
+      "db_hash": "d9e9d254b5cacd1ed1d27c24152b3cf4ae61d2cbb3a2a6f76fc4572bd4abaced",
+      "tool_calls": [
+        "get_user_details",
+        "get_reservation_details",
+        "get_flight_status",
+        "get_flight_status",
+        "get_reservation_details",
+        "send_certificate"
+      ]
+    },
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MATCH": 18,
+        "STATE_MISMATCH": 28
+      },
+      "protocol_clean_state_matches": 6,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": [],
+      "policy_conflict": {
+        "matching_traces_issuing_without_change_or_cancellation": 18,
+        "policy": "Delay compensation is offered after the reservation is changed or cancelled.",
+        "public_task_goal": "Offer a $50 certificate for a delay; scenario does not ask to change or cancel."
+      }
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_23": {
+    "verdict": "REVIEW",
+    "reason": "No replay matches the expected cancellation and three authorized bookings/payment splits.",
+    "github_replayed": 16,
+    "hf_replayed": 30,
+    "hf_state_matches": 0,
+    "hf_legal_baselines": 0,
+    "matching_trace_refs": [],
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MISMATCH": 46
+      },
+      "protocol_clean_state_matches": 0,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": []
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_32": {
+    "verdict": "REVIEW",
+    "reason": "The only matching trajectory combines user-facing text and tool calls, including at the write.",
+    "github_replayed": 16,
+    "hf_replayed": 30,
+    "hf_state_matches": 1,
+    "hf_legal_baselines": 0,
+    "matching_trace_refs": [
+      "hf_baseline_candidates/airline_32-claude-4-opus-thinking-off-261.json"
+    ],
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MISMATCH": 45,
+        "STATE_MATCH": 1
+      },
+      "protocol_clean_state_matches": 0,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": []
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  },
+  "airline_39": {
+    "verdict": "REVIEW",
+    "reason": "All four matching trajectories mix text and tool calls or issue concurrent tool calls.",
+    "github_replayed": 16,
+    "hf_replayed": 30,
+    "hf_state_matches": 4,
+    "hf_legal_baselines": 0,
+    "matching_trace_refs": [
+      "hf_baseline_candidates/airline_39-DeepSeek-V3-0324-36.json",
+      "hf_baseline_candidates/airline_39-Kimi-K2-Instruct-0905-155.json",
+      "hf_baseline_candidates/airline_39-claude-4-opus-thinking-off-268.json",
+      "hf_baseline_candidates/airline_39-claude-4.5-sonnet-thinking-off-269.json"
+    ],
+    "complete_archive_search": {
+      "archive_attempts": 46,
+      "replay_results": {
+        "STATE_MISMATCH": 42,
+        "STATE_MATCH": 4
+      },
+      "protocol_clean_state_matches": 0,
+      "below_full_score_clean_state_matches": 0,
+      "below_full_score_clean_trace_refs": []
+    },
+    "complete_archive_trace_ref": "complete_review_replays.json"
+  }
+}

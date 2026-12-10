@@ -1,0 +1,225 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Qwen3-Coder-480B-A35B-Instruct-FP8.jsonl",
+  "line": 247,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_19",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need some help with my flight reservation. I have a trip to Texas, and I want to change my return flight to a later time on the same day, or if that's not possible, the earliest flight the next day."
+    },
+    {
+      "role": "assistant",
+      "content": "I can help you with that. To get started, could you please provide your user ID and reservation ID? If you don't know your reservation ID, I can help you locate it."
+    },
+    {
+      "role": "user",
+      "content": "I don't remember my reservation ID, but my user ID is olivia_gonzalez_2305."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_8f2756e41e0c452eb933fa0d",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "olivia_gonzalez_2305"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"olivia_gonzalez_2305\", \"name\": {\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\"}, \"address\": {\"address1\": \"334 Laurel Lane\", \"address2\": \"Suite 970\", \"city\": \"Los Angeles\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"90504\"}, \"email\": \"olivia.gonzalez4421@example.com\", \"dob\": \"1988-06-13\", \"payment_methods\": {\"gift_card_2200803\": {\"source\": \"gift_card\", \"id\": \"gift_card_2200803\", \"amount\": 123.0}, \"credit_card_9969263\": {\"source\": \"credit_card\", \"id\": \"credit_card_9969263\", \"brand\": \"mastercard\", \"last_four\": \"9475\"}}, \"saved_passengers\": [{\"first_name\": \"Mei\", \"last_name\": \"Johansson\", \"dob\": \"1981-09-25\"}, {\"first_name\": \"Yara\", \"last_name\": \"Lopez\", \"dob\": \"1975-09-15\"}], \"membership\": \"regular\", \"reservations\": [\"Z7GOZK\", \"K67C4W\", \"THY2DG\"]}",
+      "id": "call_8f2756e41e0c452eb933fa0d",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservations. You have three reservations with the following IDs: Z7GOZK, K67C4W, and THY2DG. Could you please let me know which reservation you would like to modify?"
+    },
+    {
+      "role": "user",
+      "content": "I'm not sure which one it is. Could you check which one has a return flight from Texas to Newark?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_5d8a7bf520364f588a1665da",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_5d8a7bf520364f588a1665da",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_c87265b9d40b4fae86f997f9",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "K67C4W"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"K67C4W\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"LAS\", \"destination\": \"MCO\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT137\", \"origin\": \"LAS\", \"destination\": \"MCO\", \"date\": \"2024-05-17\", \"price\": 114}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}, {\"first_name\": \"Mei\", \"last_name\": \"Johansson\", \"dob\": \"1981-09-25\"}, {\"first_name\": \"Yara\", \"last_name\": \"Lopez\", \"dob\": \"1975-09-15\"}], \"payment_history\": [{\"payment_id\": \"credit_card_9969263\", \"amount\": 342}], \"created_at\": \"2024-05-11T06:28:05\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_c87265b9d40b4fae86f997f9",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_0ffa8d22db934ab7820ed118",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "THY2DG"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"THY2DG\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"MSP\", \"destination\": \"ORD\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT248\", \"origin\": \"MSP\", \"destination\": \"DTW\", \"date\": \"2024-05-26\", \"price\": 160}, {\"flight_number\": \"HAT119\", \"origin\": \"DTW\", \"destination\": \"ORD\", \"date\": \"2024-05-26\", \"price\": 178}], \"passengers\": [{\"first_name\": \"Yara\", \"last_name\": \"Martin\", \"dob\": \"1950-01-15\"}], \"payment_history\": [{\"payment_id\": \"credit_card_9969263\", \"amount\": 338}], \"created_at\": \"2024-05-03T23:15:42\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_0ffa8d22db934ab7820ed118",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your reservation with the return flight from Texas (IAH) to Newark (EWR) is under reservation ID Z7GOZK. \n\nWould you like to proceed with changing the return flight to a later time on the same day, or to the earliest flight the next day? Please confirm so I can assist you further."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please. I'd like to change it to a later flight on the same day if possible. If not, then the earliest flight the next day."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_eee88d6f336b43d997e3bdb1",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "IAH",
+            "destination": "EWR",
+            "date": "2024-05-28"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT149\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"08:00:00\", \"scheduled_arrival_time_est\": \"11:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 12, \"economy\": 4, \"business\": 12}, \"prices\": {\"basic_economy\": 55, \"economy\": 158, \"business\": 264}}, {\"flight_number\": \"HAT195\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"17:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 12}, \"prices\": {\"basic_economy\": 92, \"economy\": 158, \"business\": 266}}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"15:00:00\", \"scheduled_arrival_time_est\": \"18:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 16, \"economy\": 10, \"business\": 11}, \"prices\": {\"basic_economy\": 65, \"economy\": 200, \"business\": 355}}]",
+      "id": "call_eee88d6f336b43d997e3bdb1",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found a later flight on the same day. Here are the options:\n\n1. **Flight HAT195**: Departs at 14:00 and arrives at 17:00. Price: $92.\n2. **Flight HAT207**: Departs at 15:00 and arrives at 18:00. Price: $65.\n\nWould you like to proceed with changing your return flight to one of these options? If so, please confirm which flight you prefer."
+    },
+    {
+      "role": "user",
+      "content": "Actually, my current return flight departs at 3pm, so these options are earlier. Do you have any flights that depart later than 3pm?"
+    },
+    {
+      "role": "assistant",
+      "content": "It seems that the flights I found depart earlier than your current 3 PM flight. Let me check for flights on the next day to find the earliest available option.\n\n",
+      "tool_calls": [
+        {
+          "id": "call_8a092f20e81b494b8bc72e98",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "IAH",
+            "destination": "EWR",
+            "date": "2024-05-29"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT149\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"08:00:00\", \"scheduled_arrival_time_est\": \"11:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 10, \"economy\": 15, \"business\": 20}, \"prices\": {\"basic_economy\": 76, \"economy\": 126, \"business\": 367}}, {\"flight_number\": \"HAT195\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"17:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 20, \"economy\": 3, \"business\": 20}, \"prices\": {\"basic_economy\": 74, \"economy\": 111, \"business\": 314}}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"15:00:00\", \"scheduled_arrival_time_est\": \"18:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 18, \"economy\": 20, \"business\": 12}, \"prices\": {\"basic_economy\": 53, \"economy\": 167, \"business\": 486}}]",
+      "id": "call_8a092f20e81b494b8bc72e98",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are the earliest available flights on the next day, May 29th:\n\n1. **Flight HAT149**: Departs at 08:00 and arrives at 11:00. Price: $76.\n2. **Flight HAT195**: Departs at 14:00 and arrives at 17:00. Price: $74.\n3. **Flight HAT207**: Departs at 15:00 and arrives at 18:00. Price: $53.\n\nWould you like to proceed with changing your return flight to one of these options? If so, please confirm which flight you prefer."
+    },
+    {
+      "role": "user",
+      "content": "Before proceeding, could you let me know if my current ticket is eligible for modification? If not, I might need to consider canceling the trip."
+    },
+    {
+      "role": "assistant",
+      "content": "Your current ticket is in the \"basic economy\" cabin, which cannot be modified according to the airline policy. Therefore, you won't be able to change your return flight.\n\nIf you wish to cancel the trip, please let me know the reason for cancellation, and I can assist you further with the process."
+    },
+    {
+      "role": "user",
+      "content": "In that case, I'd like to cancel the trip. I'm feeling unwell, and I have travel insurance. Could you help me with the cancellation process?"
+    },
+    {
+      "role": "assistant",
+      "content": "Since you have travel insurance and the reason for cancellation is related to health, you are eligible for a full refund. I will proceed with canceling your reservation. Please confirm if you would like me to proceed with the cancellation."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with the cancellation. Thank you for your help."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_7999b526abf54297b1a15076",
+          "name": "cancel_reservation",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}, {\"payment_id\": \"gift_card_2200803\", \"amount\": -169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": \"cancelled\"}",
+      "id": "call_7999b526abf54297b1a15076",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your reservation has been successfully canceled. The refund will be processed to your original payment method within 5 to 7 business days. If you have any more questions or need further assistance, feel free to ask. Take care and get well soon!"
+    },
+    {
+      "role": "user",
+      "content": "Thank you for your help. I appreciate it. Have a great day! ###STOP###"
+    }
+  ]
+}

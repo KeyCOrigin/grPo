@@ -1,0 +1,121 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Qwen3-235B-A22B-FP8.jsonl",
+  "line": 147,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_40",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change the passenger name on my flight reservation."
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nI can help you change the passenger name on your reservation. Could you please provide your user ID so I can locate your reservation?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my user ID is anya_garcia_5901."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8qbaymgqcw1093yre3voeja4",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "anya_garcia_5901"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"anya_garcia_5901\", \"name\": {\"first_name\": \"Anya\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"555 Highland Drive\", \"address2\": \"Suite 243\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78256\"}, \"email\": \"anya.garcia8816@example.com\", \"dob\": \"1992-11-12\", \"payment_methods\": {\"gift_card_2550356\": {\"source\": \"gift_card\", \"id\": \"gift_card_2550356\", \"amount\": 149.0}, \"certificate_7583008\": {\"source\": \"certificate\", \"id\": \"certificate_7583008\", \"amount\": 150.0}}, \"saved_passengers\": [{\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"membership\": \"silver\", \"reservations\": [\"82K959\", \"790JYN\", \"BE2L57\", \"CXBB4L\", \"TAMSDK\", \"3RK2T9\", \"VAOW1B\", \"Q4MCUF\", \"JMO1MG\"]}",
+      "id": "call_8qbaymgqcw1093yre3voeja4",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nTo help you change the passenger name, I'll need the specific reservation ID. Here are your current reservations:\n\n- 82K959\n- 790JYN\n- BE2L57\n- CXBB4L\n- TAMSDK\n- 3RK2T9\n- VAOW1B\n- Q4MCUF\n- JMO1MG\n\nPlease provide the reservation ID you'd like to modify."
+    },
+    {
+      "role": "user",
+      "content": "The reservation ID is 3RK2T9."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2abqlzaqv7njjq8hrj70vxui",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_2abqlzaqv7njjq8hrj70vxui",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nI can help you update the passenger information for reservation 3RK2T9. Please provide the new first name, last name, and date of birth for the passenger you'd like to modify. \n\nCurrent passengers:\n1. Anya Garcia (DOB: 1992-11-12)\n2. Mei Lee (DOB: 1989-12-13)\n\nWhich passenger would you like to update?"
+    },
+    {
+      "role": "user",
+      "content": "I would like to update the name for Mei Lee. Please change it to Mei Garcia."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_7ueq6g5i9m0yq0faj19bfy99",
+          "name": "update_reservation_passengers",
+          "arguments": {
+            "passengers": [
+              {
+                "dob": "1992-11-12",
+                "first_name": "Anya",
+                "last_name": "Garcia"
+              },
+              {
+                "dob": "1989-12-13",
+                "first_name": "Mei",
+                "last_name": "Garcia"
+              }
+            ],
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Garcia\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_7ueq6g5i9m0yq0faj19bfy99",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nThe passenger name for Mei Lee has been successfully updated to Mei Garcia in your reservation 3RK2T9. The rest of your reservation details remain unchanged. \n\nIs there anything else you'd like to modify or need assistance with?"
+    },
+    {
+      "role": "user",
+      "content": "No, that's all I needed. Thank you for your help!###STOP###"
+    }
+  ]
+}

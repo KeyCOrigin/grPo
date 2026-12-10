@@ -1,0 +1,121 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Kimi-K2-Instruct-0905.jsonl",
+  "line": 146,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_31",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change my upcoming flight from JFK on May 17 to a nonstop flight. My cat is really sick, and I need to get back home sooner to take care of it. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'd be happy to help you change your flight to get home sooner for your sick cat. To assist you with modifying your reservation, I'll need a couple of details:\n\n1. What is your user ID?\n2. What is your reservation ID for the current booking?\n\nOnce I have this information, I can look up your current reservation and help you find available nonstop flights from JFK on May 17th."
+    },
+    {
+      "role": "user",
+      "content": "My user ID is daiki_lee_6144. Unfortunately, I don't have my reservation ID with me. Can you still help me with the change?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "functions.get_user_details:0",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "daiki_lee_6144"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"daiki_lee_6144\", \"name\": {\"first_name\": \"Daiki\", \"last_name\": \"Lee\"}, \"address\": {\"address1\": \"410 River Road\", \"address2\": \"Suite 380\", \"city\": \"Fort Worth\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"76173\"}, \"email\": \"daiki.lee6987@example.com\", \"dob\": \"1976-10-08\", \"payment_methods\": {\"credit_card_6198952\": {\"source\": \"credit_card\", \"id\": \"credit_card_6198952\", \"brand\": \"visa\", \"last_four\": \"9734\"}, \"gift_card_3112961\": {\"source\": \"gift_card\", \"id\": \"gift_card_3112961\", \"amount\": 51.0}, \"gift_card_5128346\": {\"source\": \"gift_card\", \"id\": \"gift_card_5128346\", \"amount\": 262.0}}, \"saved_passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Muller\", \"dob\": \"1967-10-16\"}], \"membership\": \"regular\", \"reservations\": [\"DF89BM\", \"COVE6R\", \"IIHXDG\"]}",
+      "id": "functions.get_user_details:0",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I can see your user profile and you have 3 reservations: DF89BM, COVE6R, and IIHXDG. Let me check each one to find your flight from JFK on May 17th."
+    },
+    {
+      "role": "user",
+      "content": "Thank you! That would be great."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "functions.get_reservation_details:2",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "DF89BM"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"DF89BM\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT079\", \"origin\": \"JFK\", \"destination\": \"ORD\", \"date\": \"2024-05-17\", \"price\": 63}, {\"flight_number\": \"HAT020\", \"origin\": \"ORD\", \"destination\": \"DTW\", \"date\": \"2024-05-17\", \"price\": 78}, {\"flight_number\": \"HAT263\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-24\", \"price\": 53}], \"passengers\": [{\"first_name\": \"Daiki\", \"last_name\": \"Lee\", \"dob\": \"1976-10-08\"}], \"payment_history\": [{\"payment_id\": \"gift_card_3112961\", \"amount\": 194}], \"created_at\": \"2024-05-01T23:25:01\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "functions.get_reservation_details:2",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "functions.get_reservation_details:5",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "COVE6R"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"COVE6R\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"MCO\", \"destination\": \"BOS\", \"flight_type\": \"one_way\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT017\", \"origin\": \"MCO\", \"destination\": \"BOS\", \"date\": \"2024-05-27\", \"price\": 1394}], \"passengers\": [{\"first_name\": \"Daiki\", \"last_name\": \"Lee\", \"dob\": \"1976-10-08\"}], \"payment_history\": [{\"payment_id\": \"gift_card_5128346\", \"amount\": 1424}], \"created_at\": \"2024-05-09T21:28:12\", \"total_baggages\": 2, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "functions.get_reservation_details:5",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "functions.get_reservation_details:9",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "IIHXDG"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"IIHXDG\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"PHL\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT199\", \"origin\": \"PHL\", \"destination\": \"SFO\", \"date\": \"2024-05-18\", \"price\": 143}], \"passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Muller\", \"dob\": \"1967-10-16\"}, {\"first_name\": \"Ivan\", \"last_name\": \"Garcia\", \"dob\": \"1964-11-26\"}, {\"first_name\": \"Fatima\", \"last_name\": \"Moore\", \"dob\": \"1993-03-01\"}], \"payment_history\": [{\"payment_id\": \"gift_card_3112961\", \"amount\": 519}], \"created_at\": \"2024-05-07T03:12:00\", \"total_baggages\": 3, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "functions.get_reservation_details:9",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservation! Your JFK flight on May 17th is reservation DF89BM. I can see you currently have a connecting flight from JFK to DTW (Detroit) with a stop in ORD (Chicago). \n\nHowever, I need to let you know that your current reservation is in basic economy class, and unfortunately, basic economy flights cannot be modified according to our policy.\n\nSince you need to get home sooner to care for your sick cat, I'd recommend transferring you to a human agent who may be able to explore other options for you, such as:\n- Canceling your current reservation (if eligible) and booking a new nonstop flight\n- Looking into any special circumstances that might allow for modifications\n\nWould you like me to transfer you to a human agent to discuss your options?"
+    },
+    {
+      "role": "user",
+      "content": "I understand. Yes, please transfer me to a human agent. Thank you for your help. ###TRANSFER###"
+    }
+  ]
+}

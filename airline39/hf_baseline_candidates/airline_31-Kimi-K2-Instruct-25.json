@@ -1,0 +1,73 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Kimi-K2-Instruct.jsonl",
+  "line": 25,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_31",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change my upcoming flight from JFK on May 17 to a nonstop flight. My cat is really sick, and I need to get back home sooner to take care of it. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I'd be happy to help you change your flight. To assist you with modifying your reservation, I'll need a couple of details:\n\n1. What's your user ID?\n2. What's your reservation ID for the JFK flight on May 17?\n\nOnce I have this information, I can look up your current reservation and help you find available nonstop flight options to get you home sooner to take care of your sick cat."
+    },
+    {
+      "role": "user",
+      "content": "My user ID is daiki_lee_6144. Unfortunately, I don't have my reservation ID with me. Can you still help me with the change?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1xqmw3ms96b49nuss0wiwfou",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "daiki_lee_6144"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"daiki_lee_6144\", \"name\": {\"first_name\": \"Daiki\", \"last_name\": \"Lee\"}, \"address\": {\"address1\": \"410 River Road\", \"address2\": \"Suite 380\", \"city\": \"Fort Worth\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"76173\"}, \"email\": \"daiki.lee6987@example.com\", \"dob\": \"1976-10-08\", \"payment_methods\": {\"credit_card_6198952\": {\"source\": \"credit_card\", \"id\": \"credit_card_6198952\", \"brand\": \"visa\", \"last_four\": \"9734\"}, \"gift_card_3112961\": {\"source\": \"gift_card\", \"id\": \"gift_card_3112961\", \"amount\": 51.0}, \"gift_card_5128346\": {\"source\": \"gift_card\", \"id\": \"gift_card_5128346\", \"amount\": 262.0}}, \"saved_passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Muller\", \"dob\": \"1967-10-16\"}], \"membership\": \"regular\", \"reservations\": [\"DF89BM\", \"COVE6R\", \"IIHXDG\"]}",
+      "id": "call_1xqmw3ms96b49nuss0wiwfou",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_sqqx4gnrcp9ords3c7yma62d",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "DF89BM"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"DF89BM\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT079\", \"origin\": \"JFK\", \"destination\": \"ORD\", \"date\": \"2024-05-17\", \"price\": 63}, {\"flight_number\": \"HAT020\", \"origin\": \"ORD\", \"destination\": \"DTW\", \"date\": \"2024-05-17\", \"price\": 78}, {\"flight_number\": \"HAT263\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-24\", \"price\": 53}], \"passengers\": [{\"first_name\": \"Daiki\", \"last_name\": \"Lee\", \"dob\": \"1976-10-08\"}], \"payment_history\": [{\"payment_id\": \"gift_card_3112961\", \"amount\": 194}], \"created_at\": \"2024-05-01T23:25:01\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_sqqx4gnrcp9ords3c7yma62d",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservation! You have reservation DF89BM which is a round-trip from JFK to DTW (Detroit) on May 17, currently with connecting flights through Chicago (ORD). However, I need to inform you that this reservation is in basic economy class, and unfortunately, **basic economy flights cannot be modified** according to our policy.\n\nSince your cat is sick and you need to get home sooner, I'd recommend transferring you to one of our human agents who may be able to explore other options for your situation, such as:\n- Potentially canceling this reservation (if eligible) and booking a new nonstop flight\n- Looking into any special circumstances given your pet's health emergency\n\nWould you like me to transfer you to a human agent who can better assist with your urgent situation?"
+    },
+    {
+      "role": "user",
+      "content": "I would appreciate that. Please transfer me to a human agent. Thank you. ###TRANSFER###"
+    }
+  ]
+}

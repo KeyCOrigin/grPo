@@ -1,0 +1,106 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Qwen3-235B-A22B-FP8.jsonl",
+  "line": 136,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_28",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to cancel my flights and get a refund for my reservation. The reservation ID is SI5UKW. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ym11z7qbtbu8muwb6ogy2jeh",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "SI5UKW"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"SI5UKW\", \"user_id\": \"amelia_rossi_1297\", \"origin\": \"MIA\", \"destination\": \"PHX\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT062\", \"origin\": \"MIA\", \"destination\": \"LAS\", \"date\": \"2024-05-16\", \"price\": 67}, {\"flight_number\": \"HAT284\", \"origin\": \"LAS\", \"destination\": \"PHX\", \"date\": \"2024-05-17\", \"price\": 57}], \"passengers\": [{\"first_name\": \"Amelia\", \"last_name\": \"Rossi\", \"dob\": \"1960-01-19\"}], \"payment_history\": [{\"payment_id\": \"credit_card_4579924\", \"amount\": 124}], \"created_at\": \"2024-05-11T00:08:57\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_ym11z7qbtbu8muwb6ogy2jeh",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_nmznszgod4stpee2xvt8vrvw",
+          "name": "get_flight_status",
+          "arguments": {
+            "date": "2024-05-16",
+            "flight_number": "HAT062"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "available",
+      "id": "call_nmznszgod4stpee2xvt8vrvw",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4mqp9gx9ynowuxnw2bkgeoz8",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "amelia_rossi_1297"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"amelia_rossi_1297\", \"name\": {\"first_name\": \"Amelia\", \"last_name\": \"Rossi\"}, \"address\": {\"address1\": \"747 Maple Drive\", \"address2\": \"Suite 422\", \"city\": \"Indianapolis\", \"country\": \"USA\", \"state\": \"IN\", \"zip\": \"46256\"}, \"email\": \"amelia.rossi3096@example.com\", \"dob\": \"1960-01-19\", \"payment_methods\": {\"credit_card_4579924\": {\"source\": \"credit_card\", \"id\": \"credit_card_4579924\", \"brand\": \"visa\", \"last_four\": \"3507\"}, \"gift_card_3871331\": {\"source\": \"gift_card\", \"id\": \"gift_card_3871331\", \"amount\": 118.0}}, \"saved_passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Kovacs\", \"dob\": \"1996-02-03\"}], \"membership\": \"regular\", \"reservations\": [\"SI5UKW\", \"71B2PU\", \"XYNI64\", \"18YQSL\", \"I3P269\", \"ZJXGO3\", \"Y8UJ5V\", \"9J3E5I\", \"F48YRY\"]}",
+      "id": "call_4mqp9gx9ynowuxnw2bkgeoz8",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c36zjxertfkwa5lmxecuirkx",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "User wants to cancel reservation SI5UKW but does not meet cancellation criteria (basic economy, no insurance, flight not canceled by airline, booking older than 24 hours). Refund not eligible under current policy."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Transfer successful",
+      "id": "call_c36zjxertfkwa5lmxecuirkx",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nYOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Kimi-K2-Instruct.jsonl",
+  "line": 13,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_19",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need some help with a flight reservation. I have a trip to Texas, and I want to change my return flight to a later time on the same day, or if that's not possible, the earliest flight the next day."
+    },
+    {
+      "role": "assistant",
+      "content": "I'd be happy to help you change your return flight. To assist you with modifying your reservation, I'll need a couple of details:\n\n1. What's your user ID?\n2. What's your reservation ID?\n\nOnce I have this information, I can look up your current reservation and help you find alternative return flights to Texas on the same day or the next day."
+    },
+    {
+      "role": "user",
+      "content": "My user ID is olivia_gonzalez_2305. Unfortunately, I don't remember my reservation ID. Can you still help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ydqum10ugtow2q736n3o8jxd",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "olivia_gonzalez_2305"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"olivia_gonzalez_2305\", \"name\": {\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\"}, \"address\": {\"address1\": \"334 Laurel Lane\", \"address2\": \"Suite 970\", \"city\": \"Los Angeles\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"90504\"}, \"email\": \"olivia.gonzalez4421@example.com\", \"dob\": \"1988-06-13\", \"payment_methods\": {\"gift_card_2200803\": {\"source\": \"gift_card\", \"id\": \"gift_card_2200803\", \"amount\": 123.0}, \"credit_card_9969263\": {\"source\": \"credit_card\", \"id\": \"credit_card_9969263\", \"brand\": \"mastercard\", \"last_four\": \"9475\"}}, \"saved_passengers\": [{\"first_name\": \"Mei\", \"last_name\": \"Johansson\", \"dob\": \"1981-09-25\"}, {\"first_name\": \"Yara\", \"last_name\": \"Lopez\", \"dob\": \"1975-09-15\"}], \"membership\": \"regular\", \"reservations\": [\"Z7GOZK\", \"K67C4W\", \"THY2DG\"]}",
+      "id": "call_ydqum10ugtow2q736n3o8jxd",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6uovs809qlh3pu9s4u5yjj3o",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_6uovs809qlh3pu9s4u5yjj3o",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservation! You have reservation Z7GOZK for a round-trip flight from Newark (EWR) to Houston (IAH) on May 28th, 2024. Your current return flight is HAT207 from Houston to Newark on May 28th.\n\nHowever, I need to inform you that your reservation is in basic economy class. According to our policy, **basic economy flights cannot be modified**. This means I cannot change your return flight to a later time on the same day or to the next day.\n\nYour options would be:\n1. Keep your current return flight as scheduled\n2. Cancel your entire reservation (if eligible) and book a new one with your preferred return flight\n\nWould you like me to help you explore either of these options?"
+    },
+    {
+      "role": "user",
+      "content": "I have travel insurance, and I'm not feeling well. Could you help me cancel the trip using the insurance? I'll book the flight again myself later."
+    },
+    {
+      "role": "assistant",
+      "content": "I can help you cancel your reservation. Since you have travel insurance and you're not feeling well, this would qualify for cancellation under the insurance coverage.\n\nLet me confirm the details before proceeding:\n\n**Reservation Details:**\n- Reservation ID: Z7GOZK\n- Flight: Round-trip EWR ↔ IAH on May 28th, 2024\n- Passenger: Olivia Gonzalez\n- Travel insurance: Yes\n- Reason for cancellation: Health reasons (not feeling well)\n\nSince you have travel insurance and the reason is health-related, you're eligible for a full refund. The refund will go back to your original payment method (gift card) within 5 to 7 business days.\n\n**Would you like me to proceed with canceling this reservation?** Please confirm with \"yes\" if you'd like me to cancel it."
+    },
+    {
+      "role": "user",
+      "content": "Yes, please go ahead and cancel the reservation. Thank you for your help."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_77t5inzzslab3c8drmr2a9is",
+          "name": "cancel_reservation",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}, {\"payment_id\": \"gift_card_2200803\", \"amount\": -169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": \"cancelled\"}",
+      "id": "call_77t5inzzslab3c8drmr2a9is",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your reservation has been successfully cancelled!\n\n**Cancellation Confirmation:**\n- Reservation ID: Z7GOZK - **CANCELLED**\n- Full refund of $169 will be processed back to your gift card within 5 to 7 business days\n\nI hope you feel better soon. When you're ready to book your trip to Texas again, you'll be able to choose flights that work better with your schedule."
+    },
+    {
+      "role": "user",
+      "content": "Thank you for your assistance. I appreciate it!###STOP###"
+    }
+  ]
+}

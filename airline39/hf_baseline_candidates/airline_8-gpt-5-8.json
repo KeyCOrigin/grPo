@@ -1,0 +1,216 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gpt-5.jsonl",
+  "line": 8,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_8",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I'd like to book a one-way flight from Chicago O'Hare (ORD) to Philadelphia (PHL) on May 26. I want to book the exact same flight I took on May 10. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I can help with that. To book a one-way ORD → PHL on May 26 matching your May 10 flight, please provide:\n1) Your user ID\n2) Number of passengers and for each: first name, last name, date of birth (YYYY-MM-DD)\n3) Cabin class: basic economy, economy, or business\n4) Total number of checked bags you want\n5) Do you want travel insurance ($30 per passenger)?\n6) Preferred payment method from your saved methods (credit card, gift card, or travel certificate)\nOnce I have your user ID, I’ll look up your May 10 flight number and check availability for May 26."
+    },
+    {
+      "role": "user",
+      "content": "Sure! Here's the information you need:\n\n1) My user ID is sophia_silva_7557.\n2) There will be two passengers: \n   - Sophia Silva\n   - Kevin Smith, DOB 2001-04-12\n3) Economy class, please.\n4) No checked bags.\n5) I don't need travel insurance.\n6) I'd like to use one of my travel certificates for payment.\n\nCould you please check the availability for me?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_pu4gDtyetjCwTvZZFtInFJ3s",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sophia_silva_7557"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"sophia_silva_7557\", \"name\": {\"first_name\": \"Sophia\", \"last_name\": \"Silva\"}, \"address\": {\"address1\": \"141 Cedar Avenue\", \"address2\": \"Suite 436\", \"city\": \"Columbus\", \"country\": \"USA\", \"state\": \"OH\", \"zip\": \"43282\"}, \"email\": \"sophia.silva5929@example.com\", \"dob\": \"1957-10-05\", \"payment_methods\": {\"certificate_8045380\": {\"source\": \"certificate\", \"id\": \"certificate_8045380\", \"amount\": 500.0}, \"certificate_3887113\": {\"source\": \"certificate\", \"id\": \"certificate_3887113\", \"amount\": 150.0}, \"credit_card_4196779\": {\"source\": \"credit_card\", \"id\": \"credit_card_4196779\", \"brand\": \"visa\", \"last_four\": \"7238\"}, \"gift_card_5094406\": {\"source\": \"gift_card\", \"id\": \"gift_card_5094406\", \"amount\": 274.0}}, \"saved_passengers\": [{\"first_name\": \"Yara\", \"last_name\": \"Silva\", \"dob\": \"1972-06-16\"}, {\"first_name\": \"Isabella\", \"last_name\": \"Moore\", \"dob\": \"1988-06-04\"}], \"membership\": \"regular\", \"reservations\": [\"NM1VX1\", \"KC18K6\", \"S61CZX\", \"H8Q05L\", \"WUNA5K\"]}",
+      "id": "call_pu4gDtyetjCwTvZZFtInFJ3s",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ZYqERDbm0pfHfFCOWNbbghvL",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "NM1VX1"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"NM1VX1\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"MSP\", \"destination\": \"EWR\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT300\", \"origin\": \"MSP\", \"destination\": \"EWR\", \"date\": \"2024-05-25\", \"price\": 100}, {\"flight_number\": \"HAT208\", \"origin\": \"EWR\", \"destination\": \"MSP\", \"date\": \"2024-05-27\", \"price\": 53}], \"passengers\": [{\"first_name\": \"Yara\", \"last_name\": \"Silva\", \"dob\": \"1972-06-16\"}], \"payment_history\": [{\"payment_id\": \"gift_card_5094406\", \"amount\": 183}], \"created_at\": \"2024-05-03T08:46:43\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_ZYqERDbm0pfHfFCOWNbbghvL",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_e1ZhAcwCwDjqZjHdGDGvQEGH",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "KC18K6"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_HHAGhkOBxiLNhUvGAG2EMQVP",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "S61CZX"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_8bDyX9pfcyZtrpEMDOSnqdw6",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "H8Q05L"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_xod0scS9gL4slYCyqZ4SA1mv",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "WUNA5K"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"KC18K6\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"MSP\", \"destination\": \"CLT\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT300\", \"origin\": \"MSP\", \"destination\": \"EWR\", \"date\": \"2024-05-21\", \"price\": 55}, {\"flight_number\": \"HAT215\", \"origin\": \"EWR\", \"destination\": \"CLT\", \"date\": \"2024-05-21\", \"price\": 51}], \"passengers\": [{\"first_name\": \"Sophia\", \"last_name\": \"Silva\", \"dob\": \"1957-10-05\"}], \"payment_history\": [{\"payment_id\": \"credit_card_4196779\", \"amount\": 136}], \"created_at\": \"2024-05-04T14:07:11\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_e1ZhAcwCwDjqZjHdGDGvQEGH",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"S61CZX\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"LAX\", \"destination\": \"CLT\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT228\", \"origin\": \"LAX\", \"destination\": \"EWR\", \"date\": \"2024-05-23\", \"price\": 131}, {\"flight_number\": \"HAT043\", \"origin\": \"EWR\", \"destination\": \"CLT\", \"date\": \"2024-05-24\", \"price\": 163}, {\"flight_number\": \"HAT157\", \"origin\": \"CLT\", \"destination\": \"EWR\", \"date\": \"2024-05-24\", \"price\": 157}, {\"flight_number\": \"HAT041\", \"origin\": \"EWR\", \"destination\": \"LAX\", \"date\": \"2024-05-25\", \"price\": 186}], \"passengers\": [{\"first_name\": \"Harper\", \"last_name\": \"Jackson\", \"dob\": \"1974-09-05\"}], \"payment_history\": [{\"payment_id\": \"credit_card_4196779\", \"amount\": 667}], \"created_at\": \"2024-05-02T04:38:01\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_HHAGhkOBxiLNhUvGAG2EMQVP",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"H8Q05L\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT268\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"date\": \"2024-05-24\", \"price\": 74}], \"passengers\": [{\"first_name\": \"Harper\", \"last_name\": \"Kovacs\", \"dob\": \"1973-10-26\"}], \"payment_history\": [{\"payment_id\": \"credit_card_4196779\", \"amount\": 104}], \"created_at\": \"2024-05-03T15:12:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "call_8bDyX9pfcyZtrpEMDOSnqdw6",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"WUNA5K\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT271\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"date\": \"2024-05-10\", \"price\": 160}, {\"flight_number\": \"HAT197\", \"origin\": \"PHL\", \"destination\": \"ORD\", \"date\": \"2024-05-11\", \"price\": 100}], \"passengers\": [{\"first_name\": \"Sophia\", \"last_name\": \"Silva\", \"dob\": \"1957-10-05\"}], \"payment_history\": [{\"payment_id\": \"gift_card_5094406\", \"amount\": 260}], \"created_at\": \"2024-05-08T19:01:02\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_xod0scS9gL4slYCyqZ4SA1mv",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_n5qO8quiiKK8f9LdE0vGveW1",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "ORD",
+            "destination": "PHL",
+            "date": "2024-05-26"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT139\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"17:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 7, \"economy\": 1, \"business\": 7}, \"prices\": {\"basic_economy\": 65, \"economy\": 114, \"business\": 395}}, {\"flight_number\": \"HAT271\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"21:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 20, \"economy\": 3, \"business\": 14}, \"prices\": {\"basic_economy\": 83, \"economy\": 174, \"business\": 338}}, {\"flight_number\": \"HAT289\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"05:00:00\", \"scheduled_arrival_time_est\": \"07:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 14, \"business\": 10}, \"prices\": {\"basic_economy\": 83, \"economy\": 161, \"business\": 253}}]",
+      "id": "call_n5qO8quiiKK8f9LdE0vGveW1",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your May 10 flight: HAT271 ORD → PHL. It’s available on May 26 with Economy seats.\n\nHere are the proposed booking details:\n- User ID: sophia_silva_7557\n- Trip: One-way ORD → PHL on 2024-05-26\n- Flight: HAT271 (depart 19:00, arrive 21:00)\n- Cabin: Economy\n- Passengers (2):\n  • Sophia Silva (DOB 1957-10-05)\n  • Kevin Smith (DOB 2001-04-12)\n- Checked bags: 0\n- Travel insurance: No\n- Price: $174 x 2 = $348 total\n- Payment: You asked to use a travel certificate. You have:\n  • certificate_8045380 balance $500 (covers full amount)\n  • certificate_3887113 balance $150 (would require an additional saved payment method for the remainder)\n\nPlease confirm:\n1) Is everything above correct and do you want me to proceed with booking HAT271 on May 26?\n2) Which certificate should I use (8045380 or 3887113)? If 3887113, which additional saved method should cover the remainder (credit_card_4196779 or gift_card_5094406)?\n\nReply “yes” to proceed after selecting the payment method(s)."
+    },
+    {
+      "role": "user",
+      "content": "Yes, everything looks correct. Please proceed with booking flight HAT271 on May 26. Use certificate_8045380 to cover the full amount. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5nnv4DQeqAWKj5Pordv8wjlA",
+          "name": "book_reservation",
+          "arguments": {
+            "user_id": "sophia_silva_7557",
+            "origin": "ORD",
+            "destination": "PHL",
+            "flight_type": "one_way",
+            "cabin": "economy",
+            "flights": [
+              {
+                "flight_number": "HAT271",
+                "date": "2024-05-26"
+              }
+            ],
+            "passengers": [
+              {
+                "first_name": "Sophia",
+                "last_name": "Silva",
+                "dob": "1957-10-05"
+              },
+              {
+                "first_name": "Kevin",
+                "last_name": "Smith",
+                "dob": "2001-04-12"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "certificate_8045380",
+                "amount": 348
+              }
+            ],
+            "total_baggages": 0,
+            "nonfree_baggages": 0,
+            "insurance": "no"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"sophia_silva_7557\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT271\", \"origin\": \"ORD\", \"destination\": \"PHL\", \"date\": \"2024-05-26\", \"price\": 174}], \"passengers\": [{\"first_name\": \"Sophia\", \"last_name\": \"Silva\", \"dob\": \"1957-10-05\"}, {\"first_name\": \"Kevin\", \"last_name\": \"Smith\", \"dob\": \"2001-04-12\"}], \"payment_history\": [{\"payment_id\": \"certificate_8045380\", \"amount\": 348}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_5nnv4DQeqAWKj5Pordv8wjlA",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your booking is confirmed!\n\nReservation ID: HATHAT\nUser ID: sophia_silva_7557\nTrip: One-way ORD → PHL on 2024-05-26\nFlight: HAT271 (depart 19:00, arrive 21:00)\nCabin: Economy\nPassengers:\n- Sophia Silva (DOB 1957-10-05)\n- Kevin Smith (DOB 2001-04-12)\nChecked bags: 0\nTravel insurance: No\nPayment: $348 charged to travel certificate certificate_8045380\n\nYou’ll receive a confirmation email at sophia.silva5929@example.com shortly. If you need any changes, let me know your reservation ID (HATHAT). Safe travels!"
+    },
+    {
+      "role": "user",
+      "content": "Thank you so much for your help! I'll keep an eye out for the confirmation email. Have a great day! ###STOP###"
+    }
+  ]
+}

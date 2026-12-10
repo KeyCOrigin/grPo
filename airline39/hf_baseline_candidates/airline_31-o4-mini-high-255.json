@@ -1,0 +1,93 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "o4-mini-high.jsonl",
+  "line": 255,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_31",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change my upcoming flight. My cat is really sick, and I need to get back home sooner to take care of it. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure—let’s get that sorted. Could you please provide:\n\n1. Your user ID  \n2. Your reservation ID  \n3. The date (and, if you have a specific flight in mind, the flight number) you’d like to rebook on  \n\nOnce I have those, I can check your reservation and available options for an earlier flight."
+    },
+    {
+      "role": "user",
+      "content": "I can provide my user ID, which is daiki_lee_6144. Unfortunately, I don't have my reservation ID with me right now. As for the date, I need to change my flight from JFK on May 17 to an earlier nonstop flight."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_e5FDSCiuL52rNIfKg9uZ3bCh",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "daiki_lee_6144"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"daiki_lee_6144\", \"name\": {\"first_name\": \"Daiki\", \"last_name\": \"Lee\"}, \"address\": {\"address1\": \"410 River Road\", \"address2\": \"Suite 380\", \"city\": \"Fort Worth\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"76173\"}, \"email\": \"daiki.lee6987@example.com\", \"dob\": \"1976-10-08\", \"payment_methods\": {\"credit_card_6198952\": {\"source\": \"credit_card\", \"id\": \"credit_card_6198952\", \"brand\": \"visa\", \"last_four\": \"9734\"}, \"gift_card_3112961\": {\"source\": \"gift_card\", \"id\": \"gift_card_3112961\", \"amount\": 51.0}, \"gift_card_5128346\": {\"source\": \"gift_card\", \"id\": \"gift_card_5128346\", \"amount\": 262.0}}, \"saved_passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Muller\", \"dob\": \"1967-10-16\"}], \"membership\": \"regular\", \"reservations\": [\"DF89BM\", \"COVE6R\", \"IIHXDG\"]}",
+      "id": "call_e5FDSCiuL52rNIfKg9uZ3bCh",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2Swp4YeyaDrh9W1dVACTTynm",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "DF89BM"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"DF89BM\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT079\", \"origin\": \"JFK\", \"destination\": \"ORD\", \"date\": \"2024-05-17\", \"price\": 63}, {\"flight_number\": \"HAT020\", \"origin\": \"ORD\", \"destination\": \"DTW\", \"date\": \"2024-05-17\", \"price\": 78}, {\"flight_number\": \"HAT263\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-24\", \"price\": 53}], \"passengers\": [{\"first_name\": \"Daiki\", \"last_name\": \"Lee\", \"dob\": \"1976-10-08\"}], \"payment_history\": [{\"payment_id\": \"gift_card_3112961\", \"amount\": 194}], \"created_at\": \"2024-05-01T23:25:01\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_2Swp4YeyaDrh9W1dVACTTynm",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_g0M5t0ma4Usv9ocXUhtz9YyV",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "User daiki_lee_6144 is requesting to change a basic economy flight (reservation DF89BM departing JFK on 2024-05-17) to an earlier nonstop flight, but basic economy flights cannot be modified."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Transfer successful",
+      "id": "call_g0M5t0ma4Usv9ocXUhtz9YyV",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}

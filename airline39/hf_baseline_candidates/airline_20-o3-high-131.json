@@ -1,0 +1,159 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "o3-high.jsonl",
+  "line": 131,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_20",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I'm looking to book a one-way flight from New York to Seattle on May 20th. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, I can help you with that!  \nTo get started, could you please provide:\n\n1. Your user ID (the one associated with your airline profile).  \n2. Which New York–area airport you’d like to depart from (JFK, LGA, or EWR).  \n3. Cabin class you prefer (basic economy, economy, or business).  \n4. Passenger details (first name, last name, and date of birth for each traveler; up to five passengers).  \n5. Whether you’ll need any checked bags.  \n6. Whether you’d like to add travel insurance ($30 per passenger).  \n7. Which saved payment method(s) you’d like to use.\n\nOnce I have this information, I can look up the available flights and prepare the booking details for your review."
+    },
+    {
+      "role": "user",
+      "content": "Sure! Here's the information you requested:\n\n1. My user ID is mia_li_3668.\n2. I would like to depart from JFK.\n3. I prefer to fly in economy.\n4. My first name is Mia, and my last name is Li. My date of birth should be in my user profile.\n5. I will have 3 checked bags.\n6. I do not want travel insurance.\n7. I would like to use my two certificates to pay. If only one can be used, I'll use the larger one and pay the rest with my 7447 card.\n\nCould you also make sure the flight doesn't leave before 11 am EST? Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5ajBIkLQYpRqrCaHOuPh41PL",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "mia_li_3668"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"mia_li_3668\", \"name\": {\"first_name\": \"Mia\", \"last_name\": \"Li\"}, \"address\": {\"address1\": \"975 Sunset Drive\", \"address2\": \"Suite 217\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78750\"}, \"email\": \"mia.li3818@example.com\", \"dob\": \"1990-04-05\", \"payment_methods\": {\"credit_card_4421486\": {\"source\": \"credit_card\", \"id\": \"credit_card_4421486\", \"brand\": \"visa\", \"last_four\": \"7447\"}, \"certificate_4856383\": {\"source\": \"certificate\", \"id\": \"certificate_4856383\", \"amount\": 100.0}, \"certificate_7504069\": {\"source\": \"certificate\", \"id\": \"certificate_7504069\", \"amount\": 250.0}, \"credit_card_1955700\": {\"source\": \"credit_card\", \"id\": \"credit_card_1955700\", \"brand\": \"visa\", \"last_four\": \"1907\"}}, \"saved_passengers\": [{\"first_name\": \"Amelia\", \"last_name\": \"Ahmed\", \"dob\": \"1957-03-21\"}], \"membership\": \"gold\", \"reservations\": [\"NO6JO3\", \"AIXC49\", \"HKEG34\"]}",
+      "id": "call_5ajBIkLQYpRqrCaHOuPh41PL",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_cTGqVClUwVoG9yRLZquNmOxk",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"06:00:00\", \"scheduled_arrival_time_est\": \"12:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 12, \"business\": 3}, \"prices\": {\"basic_economy\": 51, \"economy\": 121, \"business\": 239}}, {\"flight_number\": \"HAT083\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"07:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 16, \"economy\": 7, \"business\": 3}, \"prices\": {\"basic_economy\": 87, \"economy\": 100, \"business\": 276}}]",
+      "id": "call_cTGqVClUwVoG9yRLZquNmOxk",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2iruW3rZq51TkGOfjIrGTAic",
+          "name": "search_onestop_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[[{\"flight_number\": \"HAT057\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 7, \"economy\": 3, \"business\": 9}, \"prices\": {\"basic_economy\": 76, \"economy\": 141, \"business\": 477}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT136\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 15, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 152, \"business\": 277}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT218\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"20:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 12, \"economy\": 1, \"business\": 4}, \"prices\": {\"basic_economy\": 76, \"economy\": 158, \"business\": 342}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT268\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 17, \"economy\": 19, \"business\": 12}, \"prices\": {\"basic_economy\": 91, \"economy\": 101, \"business\": 453}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}]]",
+      "id": "call_2iruW3rZq51TkGOfjIrGTAic",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Here are two available one-stop options on Monday May 20 that depart JFK after 11 a.m., in economy class, with seats available for one passenger:\n\nOPTION A  \n•  Flight 1:  HAT218 JFK → ATL Dep 18:00 EST Arr 20:30 EST Economy $158  \n•  Flight 2:  HAT039 ATL → SEA Dep 22:00 EST Arr 03:00 EST (+1 day) Economy $103  \nTotal base fare: $261\n\nOPTION B  \n•  Flight 1:  HAT136 JFK → ATL Dep 19:00 EST Arr 21:30 EST Economy $152  \n•  Flight 2:  HAT039 ATL → SEA Dep 22:00 EST Arr 03:00 EST (+1 day) Economy $103  \nTotal base fare: $255\n\nBaggage: As a Gold member you receive 3 free checked bags in economy; no extra-bag charges apply for your 3 bags.  \nTravel insurance: not included per your request.\n\nPayment rules allow only one certificate per reservation. We can apply your $250 certificate ( ID certificate_7504069 ) and charge the balance to your Visa ••••7447 ( ID credit_card_4421486 ):  \n•  Option A: $250 certificate + $11 on card  \n•  Option B: $250 certificate + $5 on card\n\nPlease confirm:  \n1) Which option (A or B) you’d like to book, or let me know if neither works.  \n2) That you approve using certificate 7504069 plus your Visa ••••7447 for the remaining amount.  \n\nOnce you say “yes,” I’ll proceed with the booking exactly as detailed."
+    },
+    {
+      "role": "user",
+      "content": "I would like to go with Option B. I approve using the $250 certificate (ID certificate_7504069) and my Visa ••••7447 for the remaining $5. Please proceed with the booking. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_is2LwYeEG8MloAwAe8Q1NbxS",
+          "name": "book_reservation",
+          "arguments": {
+            "user_id": "mia_li_3668",
+            "origin": "JFK",
+            "destination": "SEA",
+            "flight_type": "one_way",
+            "cabin": "economy",
+            "flights": [
+              {
+                "flight_number": "HAT136",
+                "date": "2024-05-20"
+              },
+              {
+                "flight_number": "HAT039",
+                "date": "2024-05-20"
+              }
+            ],
+            "passengers": [
+              {
+                "first_name": "Mia",
+                "last_name": "Li",
+                "dob": "1990-04-05"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "certificate_7504069",
+                "amount": 250
+              },
+              {
+                "payment_id": "credit_card_4421486",
+                "amount": 5
+              }
+            ],
+            "total_baggages": 3,
+            "nonfree_baggages": 0,
+            "insurance": "no"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"mia_li_3668\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT136\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"date\": \"2024-05-20\", \"price\": 152}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"date\": \"2024-05-20\", \"price\": 103}], \"passengers\": [{\"first_name\": \"Mia\", \"last_name\": \"Li\", \"dob\": \"1990-04-05\"}], \"payment_history\": [{\"payment_id\": \"certificate_7504069\", \"amount\": 250}, {\"payment_id\": \"credit_card_4421486\", \"amount\": 5}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 3, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_is2LwYeEG8MloAwAe8Q1NbxS",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Your reservation is confirmed!\n\nReservation ID: HATHAT  \nItinerary (economy):  \n• HAT136 JFK → ATL Mon 20 May 18:00 → 21:30 (local)  \n• HAT039 ATL → SEA Mon 20 May 22:00 → Tue 21 May 03:00 (local)\n\nPassenger: Mia Li  \nChecked bags: 3 (all included at no charge)  \nTravel insurance: No\n\nPayment summary:  \n• Certificate 7504069 applied: $250  \n• Visa •••• 7447 charged: $5  \nTotal paid: $255\n\nYou’ll receive a confirmation email shortly. Have a great trip, and let me know if there’s anything else I can help you with!"
+    },
+    {
+      "role": "user",
+      "content": "Thank you so much for your help! I appreciate it. I don't have any more questions at the moment. Have a great day! ###STOP###"
+    }
+  ]
+}

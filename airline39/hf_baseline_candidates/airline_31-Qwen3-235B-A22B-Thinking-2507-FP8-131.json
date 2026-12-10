@@ -1,0 +1,115 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "Qwen3-235B-A22B-Thinking-2507-FP8.jsonl",
+  "line": 131,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_31",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change my upcoming flight from JFK on May 17 to a nonstop flight. My cat is really sick, and I need to get back home sooner to take care of it. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nTo assist with changing your flight, I'll need your **user ID** and **reservation ID**. If you don't know your reservation ID, I can look it up for you once I have your user ID. Could you please share your user ID first?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my user ID is daiki_lee_6144. Unfortunately, I don't have my reservation ID with me. Can you help me find it?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_rpqcgokqxzkxctomx2n79typ",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "daiki_lee_6144"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"daiki_lee_6144\", \"name\": {\"first_name\": \"Daiki\", \"last_name\": \"Lee\"}, \"address\": {\"address1\": \"410 River Road\", \"address2\": \"Suite 380\", \"city\": \"Fort Worth\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"76173\"}, \"email\": \"daiki.lee6987@example.com\", \"dob\": \"1976-10-08\", \"payment_methods\": {\"credit_card_6198952\": {\"source\": \"credit_card\", \"id\": \"credit_card_6198952\", \"brand\": \"visa\", \"last_four\": \"9734\"}, \"gift_card_3112961\": {\"source\": \"gift_card\", \"id\": \"gift_card_3112961\", \"amount\": 51.0}, \"gift_card_5128346\": {\"source\": \"gift_card\", \"id\": \"gift_card_5128346\", \"amount\": 262.0}}, \"saved_passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Muller\", \"dob\": \"1967-10-16\"}], \"membership\": \"regular\", \"reservations\": [\"DF89BM\", \"COVE6R\", \"IIHXDG\"]}",
+      "id": "call_rpqcgokqxzkxctomx2n79typ",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6kbermul4y7dc3c4u70lb48y",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "DF89BM"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"DF89BM\", \"user_id\": \"daiki_lee_6144\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT079\", \"origin\": \"JFK\", \"destination\": \"ORD\", \"date\": \"2024-05-17\", \"price\": 63}, {\"flight_number\": \"HAT020\", \"origin\": \"ORD\", \"destination\": \"DTW\", \"date\": \"2024-05-17\", \"price\": 78}, {\"flight_number\": \"HAT263\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-24\", \"price\": 53}], \"passengers\": [{\"first_name\": \"Daiki\", \"last_name\": \"Lee\", \"dob\": \"1976-10-08\"}], \"payment_history\": [{\"payment_id\": \"gift_card_3112961\", \"amount\": 194}], \"created_at\": \"2024-05-01T23:25:01\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_6kbermul4y7dc3c4u70lb48y",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ew6rjzp0fwuhgc4uhdnjqffl",
+          "name": "search_direct_flight",
+          "arguments": {
+            "date": "2024-05-17",
+            "destination": "DTW",
+            "origin": "JFK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT033\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"00:00:00\", \"scheduled_arrival_time_est\": \"02:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 5, \"economy\": 5, \"business\": 4}, \"prices\": {\"basic_economy\": 88, \"economy\": 135, \"business\": 363}}, {\"flight_number\": \"HAT088\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"04:00:00\", \"scheduled_arrival_time_est\": \"06:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 12, \"business\": 19}, \"prices\": {\"basic_economy\": 73, \"economy\": 172, \"business\": 466}}, {\"flight_number\": \"HAT092\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"00:00:00\", \"scheduled_arrival_time_est\": \"02:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 9, \"economy\": 11, \"business\": 17}, \"prices\": {\"basic_economy\": 54, \"economy\": 175, \"business\": 241}}, {\"flight_number\": \"HAT212\", \"origin\": \"JFK\", \"destination\": \"DTW\", \"status\": \"available\", \"scheduled_departure_time_est\": \"04:00:00\", \"scheduled_arrival_time_est\": \"06:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 6}, \"prices\": {\"basic_economy\": 87, \"economy\": 178, \"business\": 491}}]",
+      "id": "call_ew6rjzp0fwuhgc4uhdnjqffl",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8y78xpjanysoxybzmbfhrgzz",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "User with reservation DF89BM (basic economy) needs to change to a nonstop flight on 2024-05-17 due to family emergency. Basic economy flights cannot be modified per policy, and cancellation is not eligible (booking >24h ago, no insurance, not business class). Human agent needed to explore exceptions or alternatives."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Transfer successful",
+      "id": "call_8y78xpjanysoxybzmbfhrgzz",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nYOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}

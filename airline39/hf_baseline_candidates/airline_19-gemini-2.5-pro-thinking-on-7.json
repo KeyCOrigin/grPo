@@ -1,0 +1,117 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gemini-2.5-pro-thinking-on.jsonl",
+  "line": 7,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_19",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need some help with my flight reservation. I have a trip to Texas, and I want to change my return flight to a later time on the same day or the earliest flight the next day. Can you assist me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "I can help with that. What is your reservation ID? I will also need your User ID to access your reservation details."
+    },
+    {
+      "role": "user",
+      "content": "I don't remember my reservation ID, but my user ID is olivia_gonzalez_2305."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_a1b04881_b1a2_4675_85fb_b3b0b5f9b66e",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "olivia_gonzalez_2305"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"olivia_gonzalez_2305\", \"name\": {\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\"}, \"address\": {\"address1\": \"334 Laurel Lane\", \"address2\": \"Suite 970\", \"city\": \"Los Angeles\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"90504\"}, \"email\": \"olivia.gonzalez4421@example.com\", \"dob\": \"1988-06-13\", \"payment_methods\": {\"gift_card_2200803\": {\"source\": \"gift_card\", \"id\": \"gift_card_2200803\", \"amount\": 123.0}, \"credit_card_9969263\": {\"source\": \"credit_card\", \"id\": \"credit_card_9969263\", \"brand\": \"mastercard\", \"last_four\": \"9475\"}}, \"saved_passengers\": [{\"first_name\": \"Mei\", \"last_name\": \"Johansson\", \"dob\": \"1981-09-25\"}, {\"first_name\": \"Yara\", \"last_name\": \"Lopez\", \"dob\": \"1975-09-15\"}], \"membership\": \"regular\", \"reservations\": [\"Z7GOZK\", \"K67C4W\", \"THY2DG\"]}",
+      "id": "sgl_gemini_tool_call_a1b04881_b1a2_4675_85fb_b3b0b5f9b66e",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem. I see you have three reservations under your name: Z7GOZK, K67C4W, and THY2DG. Do you know which of these is for your trip to Texas?"
+    },
+    {
+      "role": "user",
+      "content": "I'm not sure which one it is. Could you check which one has a return flight from Texas to Newark?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_1063f855_ca82_4e6a_b2ec_e1db00d91169",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": null}",
+      "id": "sgl_gemini_tool_call_1063f855_ca82_4e6a_b2ec_e1db00d91169",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I found your reservation Z7GOZK, which is a round trip from Newark (EWR) to Houston (IAH). However, this is a basic economy ticket, and according to our policy, basic economy flights cannot be modified.\n\nWould you like me to check the other two reservations for you?"
+    },
+    {
+      "role": "user",
+      "content": "If the basic economy ticket can't be modified, I would like to cancel the trip using my travel insurance. I'm not feeling well, and I will book the flight again myself later. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. I see that you have travel insurance for reservation Z7GOZK. Because you are not feeling well, you are eligible to cancel the flight and receive a full refund. The refund will be returned to your original payment method, gift_card_2200803, within 5 to 7 business days.\n\nDo you want to proceed with the cancellation?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with the cancellation. Thank you for your help."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_1c0424bb_cf16_4418_9a92_d2a2b7d07ab1",
+          "name": "cancel_reservation",
+          "arguments": {
+            "reservation_id": "Z7GOZK"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"Z7GOZK\", \"user_id\": \"olivia_gonzalez_2305\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT188\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-28\", \"price\": 52}, {\"flight_number\": \"HAT207\", \"origin\": \"IAH\", \"destination\": \"EWR\", \"date\": \"2024-05-28\", \"price\": 87}], \"passengers\": [{\"first_name\": \"Olivia\", \"last_name\": \"Gonzalez\", \"dob\": \"1988-06-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2200803\", \"amount\": 169}, {\"payment_id\": \"gift_card_2200803\", \"amount\": -169}], \"created_at\": \"2024-05-13T19:41:32\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"yes\", \"status\": \"cancelled\"}",
+      "id": "sgl_gemini_tool_call_1c0424bb_cf16_4418_9a92_d2a2b7d07ab1",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I have successfully cancelled your reservation Z7GOZK. The refund of 169 dollars will be returned to your gift card within 5 to 7 business days.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "user",
+      "content": "No, that's all for now. Thank you for your assistance!###STOP###"
+    }
+  ]
+}

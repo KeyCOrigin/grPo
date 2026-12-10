@@ -1,0 +1,93 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "o3-high.jsonl",
+  "line": 150,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_40",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to change the passenger name on my flight reservation."
+    },
+    {
+      "role": "assistant",
+      "content": "Certainly, I can help with that.  \n\nPlease provide:  \n1. Your user ID  \n2. The reservation ID (if you don’t have it handy, let me know and I can help locate it)  \n\nOnce I have those, please let me know which passenger’s details need to be updated and provide the correct full name and date of birth."
+    },
+    {
+      "role": "user",
+      "content": "My user ID is anya_garcia_5901, and the reservation ID is 3RK2T9. I need to change the name from Mei Lee to Mei Garcia."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_MtSJsABXBy4APHBlG20gLzs0",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_MtSJsABXBy4APHBlG20gLzs0",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I can update the passenger list as below:\n\n• Passenger 1 – Anya Garcia, DOB 1992-11-12  \n• Passenger 2 – Mei Garcia, DOB 1989-12-13  (updated last name)\n\nPlease confirm that this is correct (reply “yes”) and I’ll make the change."
+    },
+    {
+      "role": "user",
+      "content": "Yes, that's correct. Please go ahead and make the change."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_JPvt9Zy0PB5q1jpG5053w8Qu",
+          "name": "update_reservation_passengers",
+          "arguments": {
+            "reservation_id": "3RK2T9",
+            "passengers": [
+              {
+                "first_name": "Anya",
+                "last_name": "Garcia",
+                "dob": "1992-11-12"
+              },
+              {
+                "first_name": "Mei",
+                "last_name": "Garcia",
+                "dob": "1989-12-13"
+              }
+            ]
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Garcia\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_JPvt9Zy0PB5q1jpG5053w8Qu",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "The passenger name has been updated successfully.  \nYour reservation 3RK2T9 now shows:\n\n• Anya Garcia, DOB 1992-11-12  \n• Mei Garcia, DOB 1989-12-13  \n\nLet me know if there’s anything else I can assist you with."
+    },
+    {
+      "role": "user",
+      "content": "That's all I needed. Thank you for your help! ###STOP###"
+    }
+  ]
+}

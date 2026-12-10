@@ -1,0 +1,712 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "gpt-5.jsonl",
+  "line": 28,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_24",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I need to remove a passenger from one of my reservations. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"I’m sorry, but removing a passenger from an existing reservation isn’t possible. The number of passengers in a reservation cannot be changed.\",\n  \"options\": [\n    {\n      \"option\": \"cancel_entire_reservation\",\n      \"description\": \"We can cancel the whole reservation (if eligible) and then create a new booking for the remaining travelers.\",\n      \"info_needed\": [\n        \"user_id\",\n        \"reservation_id\",\n        \"cancellation_reason (change of plan, airline cancelled flight, or other)\"\n      ]\n    },\n    {\n      \"option\": \"book_new_reservation_for_remaining_travelers\",\n      \"description\": \"Keep the existing reservation as is and create a new reservation for only the travelers who will fly.\",\n      \"info_needed\": [\n        \"user_id\",\n        \"trip_type (one way or round trip)\",\n        \"origin\",\n        \"destination\",\n        \"dates\",\n        \"cabin (basic economy, economy, or business)\",\n        \"passengers’ first name, last name, date of birth\"\n      ]\n    },\n    {\n      \"option\": \"update_passenger_details\",\n      \"description\": \"If you intended to correct a name or date of birth, we can update passenger details without changing the number of passengers.\",\n      \"info_needed\": [\n        \"user_id\",\n        \"reservation_id\",\n        \"the exact passenger details to update\"\n      ]\n    }\n  ],\n  \"question\": \"Which option would you like to proceed with?\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "In that case, could you cancel the entire reservation for me? I can rebook myself later. My user ID is mia_kim_4397, and the reservation ID is H9ZU1C. The reason for cancellation is a change of plan."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_VbLFvCfCLlrDi1jv6aQkqejO",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "H9ZU1C"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"H9ZU1C\", \"user_id\": \"mia_kim_4397\", \"origin\": \"MIA\", \"destination\": \"IAH\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT192\", \"origin\": \"MIA\", \"destination\": \"EWR\", \"date\": \"2024-05-24\", \"price\": 174}, {\"flight_number\": \"HAT166\", \"origin\": \"EWR\", \"destination\": \"IAH\", \"date\": \"2024-05-25\", \"price\": 125}], \"passengers\": [{\"first_name\": \"James\", \"last_name\": \"Moore\", \"dob\": \"1977-02-03\"}, {\"first_name\": \"Ethan\", \"last_name\": \"Lopez\", \"dob\": \"1991-11-04\"}, {\"first_name\": \"Amelia\", \"last_name\": \"Sanchez\", \"dob\": \"1968-08-24\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7359776\", \"amount\": 897}], \"created_at\": \"2024-05-01T04:50:18\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_VbLFvCfCLlrDi1jv6aQkqejO",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_uwvVJCDBfbNCU8KvrLPwcgUZ",
+          "name": "get_flight_status",
+          "arguments": {
+            "flight_number": "HAT192",
+            "date": "2024-05-24"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_D8ialAALs1wsxU6rTXrzmouG",
+          "name": "get_flight_status",
+          "arguments": {
+            "flight_number": "HAT166",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "available",
+      "id": "call_uwvVJCDBfbNCU8KvrLPwcgUZ",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "available",
+      "id": "call_D8ialAALs1wsxU6rTXrzmouG",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"I’m sorry, but this reservation isn’t eligible for cancellation under our policy.\",\n  \"facts_confirmed\": {\n    \"reservation_id\": \"H9ZU1C\",\n    \"user_id\": \"mia_kim_4397\",\n    \"trip_type\": \"one_way\",\n    \"cabin\": \"economy\",\n    \"insurance\": \"no\",\n    \"created_at\": \"2024-05-01T04:50:18\",\n    \"flights\": [\n      {\"flight_number\": \"HAT192\", \"date\": \"2024-05-24\", \"status\": \"not cancelled\"},\n      {\"flight_number\": \"HAT166\", \"date\": \"2024-05-25\", \"status\": \"not cancelled\"}\n    ],\n    \"cancellation_reason\": \"change of plan\",\n    \"why_ineligible\": [\n      \"Booking not within 24 hours\",\n      \"Flight not cancelled by airline\",\n      \"Not a business cabin booking\",\n      \"No travel insurance\"\n    ]\n  },\n  \"options\": [\n    {\n      \"option\": \"modify_flights\",\n      \"description\": \"Change dates/times for the same route and trip type.\",\n      \"info_needed\": [\n        \"new preferred dates/times for each segment\",\n        \"payment_method_id on file (for any fare difference or refund)\"\n      ]\n    },\n    {\n      \"option\": \"book_new_reservation_for_specific_travelers\",\n      \"description\": \"Keep the current reservation as is and create a new booking only for the travelers who will fly.\",\n      \"info_needed\": [\n        \"trip_type (one way or round trip)\",\n        \"origin\",\n        \"destination\",\n        \"dates\",\n        \"cabin (basic economy, economy, or business)\",\n        \"passengers’ first name, last name, date of birth\"\n      ]\n    }\n  ],\n  \"question\": \"How would you like to proceed?\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "That's alright. Let's move on to booking a new flight. I'm looking for the cheapest direct round trip from New York to anywhere on the West Coast. The departure date is May 20, and the return date is May 25. I prefer basic economy class if it's cheaper. Can you help with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"I can help with that. Before I search, I need a few details to proceed.\",\n  \"we_will_search_for\": {\n    \"trip_type\": \"round_trip\",\n    \"dates\": {\n      \"depart\": \"2024-05-20\",\n      \"return\": \"2024-05-25\"\n    },\n    \"preference\": \"choose basic economy if it’s cheaper; direct flights only\"\n  },\n  \"info_needed\": [\n    \"Please confirm your user ID (I have: mia_kim_4397).\",\n    \"Which New York airport(s) should I include as origin? Provide specific airport code(s) (e.g., JFK/LGA/EWR), or authorize me to search all NYC airports.\",\n    \"Which West Coast destination airport(s) should I include? Provide specific airport code(s), or authorize me to search major West Coast airports to find the cheapest.\",\n    \"How many passengers will travel?\",\n    \"For each passenger: first name, last name, and date of birth (YYYY-MM-DD).\",\n    \"Do you want to add travel insurance ($30 per passenger)?\"\n  ],\n  \"question\": \"Would you like me to search across all NYC airports and major West Coast airports for those dates to find the cheapest direct option?\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please search across all NYC airports and major West Coast airports for those dates. My user ID is mia_kim_4397. It will just be me traveling, and my name is Mia Kim. You can find my date of birth in my user profile. I do not want to add travel insurance."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4fN5nW2jC9YUHOQ2pIWlMM0B",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "LAX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_W42qsJt25DAryqC9GjL2VpvD",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SFO",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_oOOKasA6MqA4UtJxvLvMI1K7",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SAN",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_zGNYNk6kWm56Kik0NNcQ3eS0",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_st8mwHbIN2aJIjjhmrbcyAHp",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "PDX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_3qoWaL6jSG6xuKFgwXKOSPYl",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LGA",
+            "destination": "LAX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_W84XVseDHlLU6ej5vKBst74Z",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LGA",
+            "destination": "SFO",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_SLCqywTF7KxJ3UrONFWkdnss",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LGA",
+            "destination": "SAN",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_IY5xnRsIRjPaG02XO10cQ6YR",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LGA",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_CDQ8EtHCekDGVoL2tBXlZJI0",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LGA",
+            "destination": "PDX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_RJQ5AFU3ZnGNMe9uyDTGHWwH",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "LAX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_DA3IviGSTf7oc8scFOej2CDn",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "SFO",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_lmJmEgsKbDNi2XZqvg7eJ0Xm",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "SAN",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_EVGRMMGOEyyFYigJ9VZdlk8M",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_lZ9AqwvDxykoBkinJxKYV9u9",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "EWR",
+            "destination": "PDX",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_mgHBEb1Jx0XnlWHXx8ohREYU",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LAX",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_ElB3dUuIF6bCsDj4fZsRJxbI",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SFO",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_khsjwiNKCSv16RaRhs0hopCJ",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SAN",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_zmH3haSQWclu7dXbElUhC5oC",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SEA",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_93GI1yBNi6XkaYYJIyZbCVzP",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "PDX",
+            "destination": "JFK",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_D3IalfFepQHp0scV9j8vBnhQ",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LAX",
+            "destination": "LGA",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_LQ9UCFso4i0UZda3sPwFkieP",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SFO",
+            "destination": "LGA",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_8MNFdk8NfDAh8bvLJ4lbTxxT",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SAN",
+            "destination": "LGA",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_k1hLppsIlSuWw4tDyQZKQYJi",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SEA",
+            "destination": "LGA",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_ya7NE80p6SAX2kngRgpJKae9",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "PDX",
+            "destination": "LGA",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_h7wpc5fW6q1mwXWdGduqSK2b",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "LAX",
+            "destination": "EWR",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_b5RgOrWP59c9EbZoZdqfJcN1",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SFO",
+            "destination": "EWR",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_jCcoet9v7JScZa8xw6csocOv",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SAN",
+            "destination": "EWR",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_vaUokYMbG9YeUbzIaAjasiTn",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "SEA",
+            "destination": "EWR",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        },
+        {
+          "id": "call_XzrkIGNhsTr9Hlx5rKGUMOIS",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "PDX",
+            "destination": "EWR",
+            "date": "2024-05-25"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_4fN5nW2jC9YUHOQ2pIWlMM0B",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT023\", \"origin\": \"JFK\", \"destination\": \"SFO\", \"status\": \"available\", \"scheduled_departure_time_est\": \"14:00:00\", \"scheduled_arrival_time_est\": \"20:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 20, \"economy\": 13, \"business\": 11}, \"prices\": {\"basic_economy\": 100, \"economy\": 191, \"business\": 473}}]",
+      "id": "call_W42qsJt25DAryqC9GjL2VpvD",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_oOOKasA6MqA4UtJxvLvMI1K7",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"06:00:00\", \"scheduled_arrival_time_est\": \"12:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 12, \"business\": 3}, \"prices\": {\"basic_economy\": 51, \"economy\": 121, \"business\": 239}}, {\"flight_number\": \"HAT083\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"07:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 16, \"economy\": 7, \"business\": 3}, \"prices\": {\"basic_economy\": 87, \"economy\": 100, \"business\": 276}}]",
+      "id": "call_zGNYNk6kWm56Kik0NNcQ3eS0",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_st8mwHbIN2aJIjjhmrbcyAHp",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_3qoWaL6jSG6xuKFgwXKOSPYl",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_W84XVseDHlLU6ej5vKBst74Z",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_SLCqywTF7KxJ3UrONFWkdnss",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_IY5xnRsIRjPaG02XO10cQ6YR",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_CDQ8EtHCekDGVoL2tBXlZJI0",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT041\", \"origin\": \"EWR\", \"destination\": \"LAX\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"12:30:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 9, \"economy\": 10, \"business\": 16}, \"prices\": {\"basic_economy\": 86, \"economy\": 196, \"business\": 306}}]",
+      "id": "call_RJQ5AFU3ZnGNMe9uyDTGHWwH",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_DA3IviGSTf7oc8scFOej2CDn",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_lmJmEgsKbDNi2XZqvg7eJ0Xm",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_EVGRMMGOEyyFYigJ9VZdlk8M",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_lZ9AqwvDxykoBkinJxKYV9u9",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_mgHBEb1Jx0XnlWHXx8ohREYU",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_ElB3dUuIF6bCsDj4fZsRJxbI",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_khsjwiNKCSv16RaRhs0hopCJ",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT021\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"01:00:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 15, \"economy\": 14, \"business\": 19}, \"prices\": {\"basic_economy\": 60, \"economy\": 198, \"business\": 398}}, {\"flight_number\": \"HAT089\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"10:00:00\", \"scheduled_arrival_time_est\": \"16:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 1, \"economy\": 2, \"business\": 15}, \"prices\": {\"basic_economy\": 99, \"economy\": 153, \"business\": 377}}, {\"flight_number\": \"HAT100\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"13:00:00\", \"scheduled_arrival_time_est\": \"19:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 13, \"economy\": 12, \"business\": 1}, \"prices\": {\"basic_economy\": 97, \"economy\": 176, \"business\": 291}}, {\"flight_number\": \"HAT276\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"00:00:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 18, \"economy\": 20, \"business\": 12}, \"prices\": {\"basic_economy\": 55, \"economy\": 162, \"business\": 490}}]",
+      "id": "call_zmH3haSQWclu7dXbElUhC5oC",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_93GI1yBNi6XkaYYJIyZbCVzP",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_D3IalfFepQHp0scV9j8vBnhQ",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_LQ9UCFso4i0UZda3sPwFkieP",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_8MNFdk8NfDAh8bvLJ4lbTxxT",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_k1hLppsIlSuWw4tDyQZKQYJi",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_ya7NE80p6SAX2kngRgpJKae9",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT012\", \"origin\": \"LAX\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"12:00:00\", \"scheduled_arrival_time_est\": \"17:30:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 18, \"business\": 10}, \"prices\": {\"basic_economy\": 77, \"economy\": 184, \"business\": 253}}, {\"flight_number\": \"HAT228\", \"origin\": \"LAX\", \"destination\": \"EWR\", \"status\": \"available\", \"scheduled_departure_time_est\": \"20:00:00\", \"scheduled_arrival_time_est\": \"01:30:00+1\", \"date\": null, \"available_seats\": {\"basic_economy\": 19, \"economy\": 16, \"business\": 19}, \"prices\": {\"basic_economy\": 85, \"economy\": 105, \"business\": 488}}]",
+      "id": "call_h7wpc5fW6q1mwXWdGduqSK2b",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_b5RgOrWP59c9EbZoZdqfJcN1",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_jCcoet9v7JScZa8xw6csocOv",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_vaUokYMbG9YeUbzIaAjasiTn",
+      "requestor": "assistant"
+    },
+    {
+      "role": "tool",
+      "content": "[]",
+      "id": "call_XzrkIGNhsTr9Hlx5rKGUMOIS",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_Fde3FYL6YICa1L0OksLMatY4",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "mia_kim_4397"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"mia_kim_4397\", \"name\": {\"first_name\": \"Mia\", \"last_name\": \"Kim\"}, \"address\": {\"address1\": \"681 Cedar Street\", \"address2\": \"Suite 847\", \"city\": \"Washington\", \"country\": \"USA\", \"state\": \"DC\", \"zip\": \"20017\"}, \"email\": \"mia.kim6850@example.com\", \"dob\": \"1965-06-09\", \"payment_methods\": {\"gift_card_7359776\": {\"source\": \"gift_card\", \"id\": \"gift_card_7359776\", \"amount\": 39.0}, \"gift_card_7773485\": {\"source\": \"gift_card\", \"id\": \"gift_card_7773485\", \"amount\": 203.0}}, \"saved_passengers\": [{\"first_name\": \"Ethan\", \"last_name\": \"Lopez\", \"dob\": \"1991-11-04\"}], \"membership\": \"silver\", \"reservations\": [\"C4GP7M\", \"XL2C75\", \"H9ZU1C\"]}",
+      "id": "call_Fde3FYL6YICa1L0OksLMatY4",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"I found the cheapest direct round trip for your dates. Please review the details below and confirm if you’d like me to book it.\",\n  \"cheapest_round_trip\": {\n    \"cabin\": \"basic_economy\",\n    \"outbound\": {\n      \"date\": \"2024-05-20\",\n      \"flight_number\": \"HAT069\",\n      \"origin\": \"JFK\",\n      \"destination\": \"SEA\",\n      \"scheduled_departure_time_est\": \"06:00:00\",\n      \"scheduled_arrival_time_est\": \"12:00:00\",\n      \"price\": 51\n    },\n    \"return\": {\n      \"date\": \"2024-05-25\",\n      \"flight_number\": \"HAT276\",\n      \"origin\": \"SEA\",\n      \"destination\": \"JFK\",\n      \"scheduled_departure_time_est\": \"18:00:00\",\n      \"scheduled_arrival_time_est\": \"00:00:00+1\",\n      \"price\": 55\n    },\n    \"total_price\": 106\n  },\n  \"passenger\": {\n    \"first_name\": \"Mia\",\n    \"last_name\": \"Kim\",\n    \"dob\": \"1965-06-09\"\n  },\n  \"insurance\": \"no\",\n  \"baggage\": {\n    \"add_checked_bags_now\": \"no\",\n    \"note\": \"No checked bags will be added unless you request them.\"\n  },\n  \"payment_methods_on_file\": [\n    {\"payment_id\": \"gift_card_7359776\", \"type\": \"gift_card\", \"available_amount\": 39},\n    {\"payment_id\": \"gift_card_7773485\", \"type\": \"gift_card\", \"available_amount\": 203}\n  ],\n  \"proposed_payment\": {\n    \"payment_id\": \"gift_card_7773485\",\n    \"amount\": 106\n  },\n  \"note\": \"Basic economy fares are the lowest price and the same cabin will be used for both flights.\",\n  \"confirmation_request\": \"To proceed with booking exactly as listed (flight HAT069 on May 20 and HAT276 on May 25 in basic economy for a total of $106, paid with gift_card_7773485, no insurance, and no checked bags), please reply YES. If you want different flight times, a different NYC airport, or a different payment method, let me know before confirming.\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please proceed with booking the flights exactly as listed. Use the gift card with the available amount of $39 first, and then the other gift card for the remaining balance. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_e87h8zdDZbmGDEGggneuTTYa",
+          "name": "book_reservation",
+          "arguments": {
+            "user_id": "mia_kim_4397",
+            "origin": "JFK",
+            "destination": "SEA",
+            "flight_type": "round_trip",
+            "cabin": "basic_economy",
+            "flights": [
+              {
+                "flight_number": "HAT069",
+                "date": "2024-05-20"
+              },
+              {
+                "flight_number": "HAT276",
+                "date": "2024-05-25"
+              }
+            ],
+            "passengers": [
+              {
+                "first_name": "Mia",
+                "last_name": "Kim",
+                "dob": "1965-06-09"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "gift_card_7359776",
+                "amount": 39
+              },
+              {
+                "payment_id": "gift_card_7773485",
+                "amount": 67
+              }
+            ],
+            "total_baggages": 0,
+            "nonfree_baggages": 0,
+            "insurance": "no"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"mia_kim_4397\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2024-05-20\", \"price\": 51}, {\"flight_number\": \"HAT276\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"date\": \"2024-05-25\", \"price\": 55}], \"passengers\": [{\"first_name\": \"Mia\", \"last_name\": \"Kim\", \"dob\": \"1965-06-09\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7359776\", \"amount\": 39}, {\"payment_id\": \"gift_card_7773485\", \"amount\": 67}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_e87h8zdDZbmGDEGggneuTTYa",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"Your new round-trip booking is confirmed. Here are the details.\",\n  \"reservation_details\": {\n    \"reservation_id\": \"HATHAT\",\n    \"user_id\": \"mia_kim_4397\",\n    \"passenger\": {\n      \"first_name\": \"Mia\",\n      \"last_name\": \"Kim\",\n      \"dob\": \"1965-06-09\"\n    },\n    \"trip_type\": \"round_trip\",\n    \"cabin\": \"basic_economy\",\n    \"itinerary\": {\n      \"outbound\": {\n        \"date\": \"2024-05-20\",\n        \"flight_number\": \"HAT069\",\n        \"origin\": \"JFK\",\n        \"destination\": \"SEA\"\n      },\n      \"return\": {\n        \"date\": \"2024-05-25\",\n        \"flight_number\": \"HAT276\",\n        \"origin\": \"SEA\",\n        \"destination\": \"JFK\"\n      }\n    },\n    \"baggage\": {\n      \"checked_bags_booked\": 0,\n      \"note\": \"As a silver member in basic economy, you have 1 free checked bag available if you’d like to add it.\"\n    },\n    \"insurance\": \"no\",\n    \"payments\": [\n      {\n        \"payment_id\": \"gift_card_7359776\",\n        \"amount_charged\": 39\n      },\n      {\n        \"payment_id\": \"gift_card_7773485\",\n        \"amount_charged\": 67\n      }\n    ],\n    \"total_paid\": 106,\n    \"created_at\": \"2024-05-15T15:00:00\"\n  },\n  \"important_notes\": [\n    \"Basic economy reservations cannot be modified. If you need changes, cancellation may only be possible under eligible conditions (including within 24 hours of booking).\"\n  ],\n  \"next_steps\": \"If you’d like me to add your 1 free checked bag now, or need anything else, just let me know.\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "Great, thank you for confirming the booking! Could you please add my 1 free checked bag to the reservation?"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"Before I add the bag, please confirm the details below.\",\n  \"action\": \"add_checked_bag\",\n  \"reservation_id\": \"HATHAT\",\n  \"bag_details\": {\n    \"total_checked_bags\": 1,\n    \"nonfree_bags\": 0,\n    \"charge\": 0\n  },\n  \"payment_method_to_use\": {\n    \"payment_id\": \"gift_card_7773485\",\n    \"amount\": 0\n  },\n  \"note\": \"As a silver member flying basic economy, you have 1 free checked bag at no charge.\",\n  \"confirmation_request\": \"Reply YES to add the bag as listed, or NO to make changes.\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "Yes, please add the checked bag as listed. Thank you!"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_QDCshOUnbdYEKKpX7X2gOJkt",
+          "name": "update_reservation_baggages",
+          "arguments": {
+            "reservation_id": "HATHAT",
+            "total_baggages": 1,
+            "nonfree_baggages": 0,
+            "payment_id": "gift_card_7773485"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"mia_kim_4397\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2024-05-20\", \"price\": 51}, {\"flight_number\": \"HAT276\", \"origin\": \"SEA\", \"destination\": \"JFK\", \"date\": \"2024-05-25\", \"price\": 55}], \"passengers\": [{\"first_name\": \"Mia\", \"last_name\": \"Kim\", \"dob\": \"1965-06-09\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7359776\", \"amount\": 39}, {\"payment_id\": \"gift_card_7773485\", \"amount\": 67}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_QDCshOUnbdYEKKpX7X2gOJkt",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"response\": \"Your checked bag has been added successfully.\",\n  \"updated_reservation\": {\n    \"reservation_id\": \"HATHAT\",\n    \"itinerary\": {\n      \"outbound\": {\"flight_number\": \"HAT069\", \"date\": \"2024-05-20\", \"route\": \"JFK → SEA\"},\n      \"return\": {\"flight_number\": \"HAT276\", \"date\": \"2024-05-25\", \"route\": \"SEA → JFK\"}\n    },\n    \"baggage\": {\n      \"total_checked_bags\": 1,\n      \"nonfree_bags\": 0,\n      \"charges\": 0\n    }\n  },\n  \"note\": \"As a silver member in basic economy, you’re entitled to 1 free checked bag. If you need to add an extra bag (additional $50), let me know.\"\n}"
+    },
+    {
+      "role": "user",
+      "content": "Thank you for your help! That's all I needed for now. Have a great day! ###STOP###"
+    }
+  ]
+}

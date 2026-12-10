@@ -1,0 +1,89 @@
+{
+  "dataset_revision": "07264f1d253a618fc20966670eddc44246212916",
+  "source_file": "o4-mini-high.jsonl",
+  "line": 277,
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "task_id": "airline_49",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, I need to cancel my flight because I'm not feeling well. I also purchased insurance for it, so I'd like to get a refund. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure—I can help with that. To get started, could you please provide:\n\n1. Your user ID  \n2. Your reservation ID  \n\nI’ll then classify the reason for cancellation as “other reasons” (illness), which is covered by your travel insurance. Let me know if that’s correct, and I’ll confirm the details before proceeding."
+    },
+    {
+      "role": "user",
+      "content": "Of course! My user ID is anya_garcia_5901, and my reservation ID, or confirmation number, is 3RK2T9. Yes, the reason for cancellation is due to illness."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ckVh7xPo7E1g8uMbOEDvse6C",
+          "name": "get_reservation_details",
+          "arguments": {
+            "reservation_id": "3RK2T9"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Lee\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "id": "call_ckVh7xPo7E1g8uMbOEDvse6C",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I’ve checked your reservation (3RK2T9) and it shows:\n\n- Cabin: basic economy  \n- Trip: one-way MCO → SFO (via PHX on 2024-05-19 & 2024-05-20)  \n- Passengers: 2  \n- Total paid: $280 (gift card)  \n- Travel insurance: not on record  \n- Booking date: 2024-05-02 (beyond 24 hr window)  \n\nBecause it is a basic economy ticket booked over 24 hours ago and without insurance, it is non-refundable. Canceling will forfeit the full $280.  \n\nWould you still like to proceed with canceling this reservation, knowing there will be no refund? Please reply “yes” to cancel, or “no” to keep your booking."
+    },
+    {
+      "role": "user",
+      "content": "I understand, but I did purchase insurance for this flight. Could you please double-check your records? I should be eligible for a refund due to my illness."
+    },
+    {
+      "role": "assistant",
+      "content": "I’m seeing that your record for reservation 3RK2T9 shows “insurance: no,” so there’s no travel-insurance charge on file. To help resolve this, could you please:\n\n1. Confirm whether you paid an additional $30 per passenger for insurance when booking.  \n2. If you have any email or receipt showing the insurance purchase, please forward or describe it here so I can investigate with our billing team.\n\nOnce I can verify the insurance purchase, I can proceed with your refund request."
+    },
+    {
+      "role": "user",
+      "content": "I don't have the receipt with me right now, but I am certain that I paid for the insurance when I booked the flight. Could you please check with your billing team to see if there might have been an error in the records?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_aj8Gx1hOLvBR9YBiya8LhZVO",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "User anya_garcia_5901, reservation 3RK2T9, claims they purchased insurance but record shows no insurance. User seeks refund due to illness; requires billing investigation."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Transfer successful",
+      "id": "call_aj8Gx1hOLvBR9YBiya8LhZVO",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###"
+    }
+  ]
+}
