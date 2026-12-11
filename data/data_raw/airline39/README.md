@@ -27,7 +27,7 @@ S5 从干净环境移除一个工具的注册及调用入口，回放可执行�
 ```bash
 set -e
 source_dir=/workspace/scratch/AgentSuite
-deliverables=/workspace/grPo/airline39
+deliverables=/workspace/grPo/data/data_raw/airline39
 export UV_CACHE_DIR=/workspace/scratch/uv-cache
 export LOGURU_LEVEL=ERROR
 export LITELLM_LOCAL_MODEL_COST_MAP=True
