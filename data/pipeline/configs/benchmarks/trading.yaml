@@ -1,0 +1,19 @@
+benchmark:
+  name: bfcl
+  domain: trading
+  variant: filtering
+  adapter: data_pipeline.adapters.bfcl:BFCLAdapter
+  source: data/data_raw/bfcl-trading44
+  checkout: ../scratch/AgentSuite
+  source_commit: 0f9eac1c1a376a411ad807bd974555055f08e6c5
+  trajectory_revision: a86612c6bb68e6566e5e7d206f7b031af889edc0
+construction:
+  categories: [S1, S2, S3, S4, S5, S6, S7, S8]
+  replay_cases:
+    multi_turn_base_121-S6:
+      tool: make_transaction
+      role: assistant
+      goal: mother_task
+verification:
+  retries: 3
+seed: 42
