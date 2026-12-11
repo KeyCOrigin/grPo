@@ -1,0 +1,23 @@
+benchmark:
+  name: tau2
+  domain: telecom
+  variant: filtering
+  adapter: data_pipeline.adapters.tau2:Tau2Adapter
+  source: data/data_raw/telecom112
+  checkout: ../scratch/AgentSuite
+  source_commit: 0f9eac1c1a376a411ad807bd974555055f08e6c5
+  trajectory_revision: 07264f1d253a618fc20966670eddc44246212916
+construction:
+  categories: [S1, S2, S3, S4, S5, S6, S7, S8]
+  replay_cases:
+    telecom_014-S5-expand-grant_app_permission:
+      tool: grant_app_permission
+      role: user
+      goal: mother_task
+    telecom_064-S6:
+      tool: toggle_airplane_mode
+      role: user
+      goal: mother_task
+verification:
+  retries: 3
+seed: 42
