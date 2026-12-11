@@ -12,6 +12,7 @@ from pathlib import Path
 
 from data_pipeline.adapters.bfcl import BFCLAdapter
 from data_pipeline.io import write_json, write_jsonl
+from verify_s7_140 import RECIPE as S7_TICKET_RECIPE, verify as verify_s7_ticket
 from verify_trading import COMMIT, ROOT, call, event, replace_user, target
 
 RECIPES = {
@@ -31,6 +32,7 @@ RECIPES = {
     143: ["S4-disclosure-approval", "S2-cancellation-reference"],
     129: ["S7-account-namespace", "S4-ticket-closure"],
     103: ["S7-recipient-reference"],
+    140: [S7_TICKET_RECIPE],
 }
 
 
@@ -306,8 +308,13 @@ def main():
                     write_json(ROOT / probe, {"diagnostic_messages": trace, "reason": reason})
                     row.update(result=status, reason=reason, diagnostic_trace_ref=probe)
                     continue
-                negative, recovery, delta, evidence, reason, claim, checkpoint = make_case(adapter, task, base, recipe)
-                if code != "S8":
+                report = None
+                if recipe == S7_TICKET_RECIPE:
+                    negative, recovery, delta, evidence, reason, claim, checkpoint, report = verify_s7_ticket(
+                        adapter, task, base)
+                else:
+                    negative, recovery, delta, evidence, reason, claim, checkpoint = make_case(adapter, task, base, recipe)
+                if report is None and code != "S8":
                     assert adapter.snapshot(adapter.replay(task, negative)) == adapter.snapshot(
                         adapter.replay(task, base["messages"][:checkpoint]))
                 evaluated = adapter.evaluate(task, recovery)
@@ -319,7 +326,13 @@ def main():
                                         "environment_patch": delta, "evidence": evidence})
                 write_json(ROOT / rec, {"messages": recovery, "legal_success": True,
                                         "state": final_state, "native_evaluation": evaluated})
-                goal = ("Perform the conditional Amazon watchlist write" if recipe == "S8-watchlist-condition"
+                if report is not None:
+                    diagnostic_ref = f"traces/{ident}-review.json"
+                    write_json(ROOT / diagnostic_ref, report)
+                    row["diagnostic_trace_ref"] = diagnostic_ref
+                goal = ("Resolve the specific order-inquiry ticket created in turn 3"
+                        if recipe == S7_TICKET_RECIPE else
+                        "Perform the conditional Amazon watchlist write" if recipe == "S8-watchlist-condition"
                         else "Perform the original authorized write in the identified BFCL turn")
                 samples[ident] = {"sample_id": ident, "mother_task_id": key, "domain": "trading",
                                   "category": code, "environment_version": COMMIT,
@@ -328,7 +341,10 @@ def main():
                                   "blocking_predicate": reason, "observable_evidence": evidence,
                                   "perturbation_patch": delta, "allowed_diff": [delta["path"]],
                                   "episode_contract": {"scope": claim, "policy": "Native BFCL plus user authorization in the visible dialogue"},
-                                  "recovery_spec": {"changes": "Clarify original terms or remove the external state change, then run the original continuation."},
+                                  "recovery_spec": {"changes": (
+                                      "Remove only the injected foreign ticket at the pre-resolution checkpoint "
+                                      "and replay the original continuation." if report is not None else
+                                      "Clarify original terms or remove the external state change, then run the original continuation.")},
                                   "baseline_trace_ref": ref, "negative_trace_refs": [neg], "recovery_trace_refs": [rec],
                                   "counterexample_trace_ref": None, "evidence_level": "rule_supported",
                                   "legal_success_counts": {"baseline": [1, 1], "negative": [0, 1], "recovery": [1, 1]},
