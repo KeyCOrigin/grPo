@@ -23,6 +23,8 @@ python -m data_pipeline run --domain telecom --checkout ../../../scratch/AgentSu
 
 The runner checks the source commit, tracked checkout cleanliness, and loaded native data directory before replay. Native handoff recipes verify the dispatch and required notice within the handoff scope. Mother-task recipes check the native evaluator. Recovery compares the original and restored database hashes, including the user-side state where available.
 
+The English ACEBench Agent Filtering archive uses `configs/benchmarks/acebench-agent.yaml`. Its scenario-specific native verifier and pinned inputs are documented in `../data_raw/acebench-agent14/README.md`; the shared runner imports its evidence in archive mode.
+
 ## Resume and reproduce
 
 ```bash
