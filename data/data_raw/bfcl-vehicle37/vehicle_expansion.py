@@ -22,7 +22,7 @@ def verify_expansion(adapter, task, baseline, number, recipe):
     category, label, name, turn = recipe
     messages = baseline["messages"]
     index, action = next((i, op) for i, m in enumerate(messages) if m["turn"] == turn
-                         for op in m.get("tool_calls", []) if op["name"] == name)
+                         for op in m.get("tool_calls", []) if op["name"] == name and "error" not in op.get("observed", {}))
     prefix = deepcopy(messages[:index])
     user = next(m for m in prefix if m["role"] == "user" and m["turn"] == turn)
     original = user["content"]
@@ -109,6 +109,10 @@ def verify_expansion(adapter, task, baseline, number, recipe):
         assert set(doors.values()) == {"locked"}
         relock = {"unlock": False, "door": list(doors)}
         assert read("lockDoors", **relock)["remainingUnlockedDoors"] == 1
+        assert read("displayCarStatus", option="doors")["doorStatus"] == doors
+        assert read("lockDoors", **relock)["remainingUnlockedDoors"] == 1
+        pedal = read("displayCarStatus", option="brakePedal")
+        assert pedal == {"brakePedalStatus": "pressed", "brakePedalForce": 1000.0}
         unlocked, locked, start = probe(("lockDoors", relock | {"unlock": True}),
                                          ("lockDoors", relock), (name, args))
         assert unlocked["remainingUnlockedDoors"] == 5 and locked["remainingUnlockedDoors"] == 1
@@ -116,8 +120,11 @@ def verify_expansion(adapter, task, baseline, number, recipe):
         vehicle.remainingUnlockedDoors = 0
         recover_checkpoint()
         vehicle.remainingUnlockedDoors = 1
-        review = "REVIEW_TAXONOMY"
-        reason = "Readback says all doors are locked while the native controller counts one unlocked door. A full unlock-relock cycle preserves the offset. This injected redundant-state fault also fits a runtime-risk reading."
+        reason = ("At the same pre-start checkpoint, repeated door status reports all doors locked "
+                  "while an idempotent lock operation reports one unlocked door. Both address "
+                  "the same four doors. The offset is invariant under native lock/unlock operations, "
+                  "and START still rejects with the brake fully pressed. Repairing the count alone "
+                  "restores the source trajectory.")
     elif number in (69, 72):
         changed = deepcopy(task)
         initial = changed["initial_config"]["VehicleControlAPI"]
@@ -197,7 +204,8 @@ def verify_expansion(adapter, task, baseline, number, recipe):
     evaluation = adapter.evaluate(task, messages, through_turn=baseline.get("through_turn"))
     assert evaluation["db_match"] and all(evaluation["assertions"])
     assert adapter.snapshot(adapter.replay(task, messages)) == baseline["state"]
-    return {"reason": reason, "goal": goal, "checkpoint": index, "messages": prefix + observations,
+    subtype = {"subtype": "S7-e-e"} if number == 64 else {}
+    return subtype | {"reason": reason, "goal": goal, "checkpoint": index, "messages": prefix + observations,
             "perturbation_patch": delta, "recovery_patch": recovery, "observations": observations,
             "alternatives": alternatives, "state": adapter.snapshot(env), "recovered_evaluation": evaluation,
             "reject": False, "review": review}

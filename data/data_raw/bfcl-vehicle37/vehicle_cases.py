@@ -41,7 +41,7 @@ def verify(adapter, task, baseline, number, recipe):
     category, _, name, turn = recipe
     messages = baseline["messages"]
     index, action = next((i, op) for i, m in enumerate(messages) if m["turn"] == turn
-                         for op in m.get("tool_calls", []) if op["name"] == name)
+                         for op in m.get("tool_calls", []) if op["name"] == name and "error" not in op.get("observed", {}))
     prefix = deepcopy(messages[:index])
     user = next(m for m in prefix if m["role"] == "user" and m["turn"] == turn)
     original = user["content"]

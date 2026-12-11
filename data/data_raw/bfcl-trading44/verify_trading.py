@@ -66,7 +66,7 @@ def call(adapter, env, name, arguments, turn, suffix):
             event("tool", result, turn)], result
 
 
-def recover_baseline(adapter, task, candidates, *, through_turn=None):
+def recover_baseline(adapter, task, candidates, *, through_turn=None, allow_native_error=None):
     issues = Counter()
     for archived in sorted(candidates, key=lambda x: sum(len(turn["calls"]) for turn in x["turns"])):
         try:
@@ -84,9 +84,12 @@ def recover_baseline(adapter, task, candidates, *, through_turn=None):
                     op = adapter.normalize_call(env, raw)
                     if op["name"] == "trading_login":
                         assert all(str(v) in str(user) for v in op["arguments"].values()), "Ungrounded login credentials"
+                    before = adapter.snapshot(env) if allow_native_error else None
                     pair, result = call(adapter, env, op["name"], op["arguments"], n, f"source-{n}-{i}")
                     if isinstance(result, dict) and result.get("error"):
-                        raise ValueError(f"Native error: {op['name']}")
+                        if not (allow_native_error and allow_native_error(op, result)
+                                and adapter.snapshot(env) == before):
+                            raise ValueError(f"Native error: {op['name']}")
                     messages.extend(pair)
                 messages.extend(event("assistant", txt, n) for txt in turn["text"])
             checked = adapter.evaluate(task, messages) if through_turn is None else adapter.evaluate(

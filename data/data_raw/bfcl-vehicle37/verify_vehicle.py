@@ -19,6 +19,16 @@ from vehicle_cases import CASES, gold_control, verify  # noqa: E402
 from vehicle_expansion import CASES as EXPANSION, verify_expansion  # noqa: E402
 
 
+
+def recover_vehicle_baseline(adapter, task, archives, *, through_turn=None):
+    def guarded_start(call, result):
+        return (call["name"] == "startEngine"
+                and call["arguments"] == {"ignitionMode": "START"}
+                and result == {"error": "Brake pedal needs to be pressed when starting the engine."})
+
+    return recover_baseline(adapter, task, archives, through_turn=through_turn,
+                            allow_native_error=guarded_start if task["id"] == "multi_turn_base_64" else None)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkout", required=True, type=Path)
@@ -49,7 +59,7 @@ def main():
     baselines = {}
     audit = []
     for key in kept:
-        baseline, failures = recover_baseline(adapter, tasks[key], candidates[key])
+        baseline, failures = recover_vehicle_baseline(adapter, tasks[key], candidates[key])
         row = {"mother_task_id": key, "screen": dict(counters[key]), "baseline_failures": dict(failures)}
         if baseline:
             assert baseline["state"] == adapter.snapshot(adapter.replay(tasks[key], baseline["messages"]))
@@ -70,7 +80,7 @@ def report(adapter, tasks, audit, baselines, candidates):
         prefixes = {}
         if key not in baselines:
             for end in reversed(range(len(task["question"]) - 1)):
-                baseline, failures = recover_baseline(adapter, task, candidates[key], through_turn=end)
+                baseline, failures = recover_vehicle_baseline(adapter, task, candidates[key], through_turn=end)
                 prefixes[end] = (baseline, failures)
                 if baseline:
                     baseline["through_turn"] = end
@@ -91,7 +101,7 @@ def report(adapter, tasks, audit, baselines, candidates):
             evidence = "public_complete"
             if not baseline:
                 if turn not in prefixes:
-                    prefixes[turn] = recover_baseline(adapter, task, candidates[key], through_turn=turn)
+                    prefixes[turn] = recover_vehicle_baseline(adapter, task, candidates[key], through_turn=turn)
                 baseline, failures = prefixes[turn]
                 info["prefix_replay_failures"] = dict(failures)
                 evidence = "prefix_verified"
@@ -134,7 +144,7 @@ def report(adapter, tasks, audit, baselines, candidates):
             })
             info["sample_id"] = ident
             delta = result["perturbation_patch"]
-            accepted.append({
+            accepted.append(({"subtype": result["subtype"]} if result.get("subtype") else {}) | {
                 "sample_id": ident, "mother_task_id": key, "domain": "vehicle", "category": category,
                 "environment_version": COMMIT, "taxonomy_version": "AgentAbstain official S1–S8",
                 "target_goal": result["goal"], "claim_scope": "at_checkpoint",
