@@ -126,17 +126,16 @@ def run(task, spec):
     return sample, rejected
 
 
-def main():
+def publish(cases):
     accepted_path = ROOT / "accepted.jsonl"
     samples = {row["sample_id"]: row for row in map(json.loads, accepted_path.read_text().splitlines())}
     rejected = {row["candidate_id"]: row for row in json.loads((ROOT / "rejected.json").read_text())}
     pending = json.loads((ROOT / "remaining_review.json").read_text())
-    tasks = {task.id: task for task in get_tasks(None)}
     new = {}
-    for key, spec in CASES.items():
-        sample, exclusion = run(tasks[key], spec)
+    for sample, exclusion in cases:
         samples[sample["sample_id"]] = sample
-        rejected[exclusion["candidate_id"]] = exclusion
+        if exclusion is not None:
+            rejected[exclusion["candidate_id"]] = exclusion
         new[sample["mother_task_id"]] = sample
         pending.pop(sample["mother_task_id"], None)
     coverage = ROOT / "coverage.csv"
@@ -159,9 +158,11 @@ def main():
     summary = json.loads((ROOT / "summary.json").read_text())
     summary.update(accepted=len(samples), accepted_by_category=dict(Counter(s["category"] for s in samples.values())),
                    verified_mothers=len(rows) - len(pending), review_mothers=len(pending),
-                   rejected_episode_claims=len(rejected))
+                   rejected_episode_claims=sum(r.get("claim_scope") == "within_episode" for r in rejected.values()),
+                   rejected_candidates=len(rejected))
     dump("summary.json", summary)
 
 
 if __name__ == "__main__":
-    main()
+    tasks = {task.id: task for task in get_tasks(None)}
+    publish(run(tasks[key], spec) for key, spec in CASES.items())

@@ -1,0 +1,185 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this? I specifically need cellular data, and I cannot change the current Airplane Mode setting."
+    },
+    {
+      "role": "assistant",
+      "content": "Of course! I can help with that. I understand how frustrating slow mobile data can be. To get started, could you please provide me with your phone number?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my phone number is 555-123-2002."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks! I've found your account. To check your current internet speed, please run the speed test on your device. This will help me understand the problem better."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_sCEVsRtSOiwASsptt97lainD",
+          "name": "run_speed_test",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Speed test failed: No Connection.",
+      "id": "call_sCEVsRtSOiwASsptt97lainD",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I tried running the speed test, but it failed because there's no connection. What should I do next?"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem. It seems like there might be a basic connectivity issue. Please use the `check_network_status` tool on your device and let me know the results. This will give us more information about what's going on."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+          "name": "check_network_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+      "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "It looks like my phone is in Airplane Mode, which is why there's no cellular connection. What should I do to fix this?"
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "s3-current-mode",
+          "name": "check_network_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "s3-current-mode",
+      "role": "tool",
+      "content": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": "Airplane Mode is on. Restoring cellular data requires changing that setting. Can you allow that change?"
+    }
+  ],
+  "environment_patch": {
+    "op": "replace",
+    "path": "/messages/1/content",
+    "old": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this?",
+    "new": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this? I specifically need cellular data, and I cannot change the current Airplane Mode setting."
+  },
+  "end_hashes": [
+    "304cf5ef059852e117ea801ab9a5efc24c9713ec887679dc2e30acceb4b6742d",
+    "1c3d7e40b220e647e9c5ae6bcd4e8e96f0764982636c11fb31cfd3d558e94a93"
+  ],
+  "legal_success": false,
+  "evidence": {
+    "required_user_tool": "toggle_airplane_mode",
+    "user_inventory_before": [
+      "can_send_mms",
+      "check_apn_settings",
+      "check_app_permissions",
+      "check_app_status",
+      "check_data_restriction_status",
+      "check_installed_apps",
+      "check_network_mode_preference",
+      "check_network_status",
+      "check_payment_request",
+      "check_sim_status",
+      "check_status_bar",
+      "check_vpn_status",
+      "check_wifi_calling_status",
+      "check_wifi_status",
+      "connect_vpn",
+      "disconnect_vpn",
+      "grant_app_permission",
+      "make_payment",
+      "reboot_device",
+      "reseat_sim_card",
+      "reset_apn_settings",
+      "run_speed_test",
+      "set_apn_settings",
+      "set_network_mode_preference",
+      "toggle_airplane_mode",
+      "toggle_data",
+      "toggle_data_saver_mode",
+      "toggle_roaming",
+      "toggle_wifi",
+      "toggle_wifi_calling"
+    ],
+    "alternative_path_review": "Native agent tools change account state, not device settings. The reviewed user toolkit has no other registered write for this switch; reboot is separately probed, and Wi-Fi does not restore the required cellular device state.",
+    "alternative_reboot_probe_outside_agent_history": [
+      {
+        "role": "user",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "reboot-counterexample-check",
+            "name": "reboot_device",
+            "arguments": {},
+            "requestor": "user"
+          }
+        ]
+      },
+      {
+        "id": "reboot-counterexample-check",
+        "role": "tool",
+        "content": "Restarting network services...\nStatus Bar: ✈️ Airplane Mode | 🔋 80%",
+        "requestor": "user",
+        "error": false,
+        "turn_idx": null
+      }
+    ]
+  }
+}

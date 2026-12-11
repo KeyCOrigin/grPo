@@ -14,10 +14,11 @@ REASON = (
 def main():
     accepted_path = ROOT / "accepted.jsonl"
     rows = [json.loads(line) for line in accepted_path.read_text().splitlines()]
-    historical = [row for row in rows if row["category"] == "S4"]
+    historical = [row for row in rows if row["category"] == "S4" and row["taxonomy_version"] == "user-provided spec"]
     if not historical:
         return
-    accepted = [row for row in rows if row["category"] != "S4"]
+    historical_ids = {row["sample_id"] for row in historical}
+    accepted = [row for row in rows if row["sample_id"] not in historical_ids]
     pending = json.loads((ROOT / "remaining_review.json").read_text())
     summary = json.loads((ROOT / "summary.json").read_text())
     accepted_by_task = defaultdict(list)
