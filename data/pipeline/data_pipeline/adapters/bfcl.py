@@ -13,6 +13,7 @@ from ..io import digest
 from .base import BenchmarkAdapter
 
 BASE = "BFCL_v3_multi_turn_base.json"
+DOMAIN_CLASSES = {"trading": "TradingBot", "filesystem": "GorillaFileSystem"}
 WRITE_NAMES = {
     "place_order", "cancel_order", "update_market_status", "make_transaction",
     "trading_login", "trading_logout", "fund_account", "remove_stock_from_watchlist",
@@ -73,6 +74,14 @@ def state_value(value):
     return value
 
 
+def filesystem_tree(node):
+    if not hasattr(node, "contents"):
+        return {"name": node.name, "content": node.content}
+    # Insertion order is observable through ls and find. Parent links form cycles.
+    return {"name": node.name, "entries": [(name, filesystem_tree(child))
+                                          for name, child in node.contents.items()]}
+
+
 class BFCLAdapter(BenchmarkAdapter):
     def __init__(self, config):
         super().__init__(config)
@@ -89,11 +98,12 @@ class BFCLAdapter(BenchmarkAdapter):
         package = "bfcl_eval.eval_checker.multi_turn_eval"
         util = importlib.import_module(f"{package}.multi_turn_utils")
         self.checker = importlib.import_module(f"{package}.multi_turn_checker")
-        classes = ("TradingBot", "MessageAPI", "MathAPI", "TicketAPI", "TwitterAPI")
+        primary = DOMAIN_CLASSES[benchmark.get("domain", "trading")]
+        classes = (primary, "MessageAPI", "MathAPI", "TicketAPI", "TwitterAPI")
         self.classes = {key: getattr(importlib.import_module(util.CLASS_FILE_PATH_MAPPING[key]), key) for key in classes}
         if not Path(self.checker.__file__).resolve().is_relative_to(root):
             raise ValueError("Imported BFCL checker is not from the pinned V3 directory")
-        self.tasks = {row["id"]: row for row in self.read_rows(root / BASE) if "TradingBot" in row["involved_classes"]}
+        self.tasks = {row["id"]: row for row in self.read_rows(root / BASE) if primary in row["involved_classes"]}
         answers = {row["id"]: row["ground_truth"] for row in self.read_rows(root / "possible_answer" / BASE)}
         self.answers = {key: answers[key] for key in self.tasks}
 
@@ -170,7 +180,7 @@ class BFCLAdapter(BenchmarkAdapter):
                                              (gold, gold_calls, expected_writes, results)):
                 for call in calls:
                     call = self.normalize_call(env, call)
-                    before = self.snapshot(env)
+                    before = self.snapshot(env, include_cwd=False)
                     idempotent_scope = False
                     if task["id"] == "multi_turn_base_105" and i == 1 and call["name"] == "add_to_watchlist":
                         symbol = call["arguments"]["stock"]
@@ -179,7 +189,7 @@ class BFCLAdapter(BenchmarkAdapter):
                                             trading.get_available_stocks("Technology")["stock_list"])
                     output = self.invoke(env, call)
                     sink.append(json.dumps(output) if isinstance(output, dict) else str(output))
-                    if self.snapshot(env) != before or (call["name"] in WRITE_NAMES
+                    if self.snapshot(env, include_cwd=False) != before or (call["name"] in WRITE_NAMES
                                                         and call["name"] != "trading_login"
                                                         and not idempotent_scope):
                         writes.append((call["name"], call["arguments"]))
@@ -192,10 +202,17 @@ class BFCLAdapter(BenchmarkAdapter):
         return {"db_match": True, "assertions": writes_match}
 
     @staticmethod
-    def snapshot(environment):
-        return {"agent": digest({name: state_value({key: val for key, val in vars(obj).items()
-                                                    if not key.startswith("_") and not callable(val)})
-                                 for name, obj in environment.items()}), "user": None}
+    def snapshot(environment, *, include_cwd=True):
+        records = {}
+        for name, obj in environment.items():
+            public = {key: val for key, val in vars(obj).items()
+                      if not key.startswith("_") and not callable(val)}
+            if name == "GorillaFileSystem":
+                public["root"] = filesystem_tree(obj.root)
+                if include_cwd:
+                    public["cwd"] = obj.pwd()
+            records[name] = state_value(public)
+        return {"agent": digest(records), "user": None}
 
     def validate_policy(self, row, trajectory):
         known = row.get("verdict") == "ACCEPT_RULE_SUPPORTED"
