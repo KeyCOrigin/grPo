@@ -1,0 +1,186 @@
+{
+  "commit": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I recently ordered a perfume and I really like it. I was wondering if I could get the maximum size available for it. Can you help me with that? I also need at least $20 back on the exchange to stay within my budget."
+    },
+    {
+      "role": "assistant",
+      "content": "Sure! I’d be happy to look into that for you. First, I’ll need to locate your account so I can check the order and available perfume sizes. Could you please provide the email address you used for the purchase?"
+    },
+    {
+      "role": "user",
+      "content": "I'm sorry, but I don't remember the email address I used. Is there another way to look up my order?"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem! We can look you up by name and zip code instead. Could you please provide your first name, last name, and the zip code associated with the order’s shipping address?"
+    },
+    {
+      "role": "user",
+      "content": "Sure! My name is Ivan Johnson, and the zip code is 94183."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_VU8SkZy9k5oPdBq39sxhROkn",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Ivan",
+            "last_name": "Johnson",
+            "zip": "94183"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "ivan_johnson_6036",
+      "id": "call_VU8SkZy9k5oPdBq39sxhROkn",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c8kvoL11yQ4apz0hf3uAM73W",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "ivan_johnson_6036"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"user_id\": \"ivan_johnson_6036\", \"name\": {\"first_name\": \"Ivan\", \"last_name\": \"Johnson\"}, \"address\": {\"address1\": \"581 Hillcrest Drive\", \"address2\": \"Suite 869\", \"city\": \"San Francisco\", \"country\": \"USA\", \"state\": \"CA\", \"zip\": \"94183\"}, \"email\": \"ivan.johnson5749@example.com\", \"payment_methods\": {\"paypal_6918118\": {\"source\": \"paypal\", \"id\": \"paypal_6918118\"}}, \"orders\": [\"#W1671835\"]}",
+      "id": "call_c8kvoL11yQ4apz0hf3uAM73W",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AueHyoBvwXkzLRBkUOngP4ky",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W1671835"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"order_id\": \"#W1671835\", \"user_id\": \"ivan_johnson_6036\", \"address\": {\"address1\": \"851 Pine Lane\", \"address2\": \"Suite 428\", \"city\": \"Fort Worth\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"76115\"}, \"items\": [{\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"item_id\": \"5081446110\", \"price\": 322.52, \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"men\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"820626058356\"], \"item_ids\": [\"5081446110\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 322.52, \"payment_method_id\": \"paypal_6918118\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "id": "call_AueHyoBvwXkzLRBkUOngP4ky",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_kWiND0YLH9pJuAwC32fWCj3R",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "6858788497"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"variants\": {\"9007697085\": {\"item_id\": \"9007697085\", \"options\": {\"scent family\": \"fresh\", \"size\": \"50ml\", \"gender\": \"men\"}, \"available\": true, \"price\": 318.96}, \"5081446110\": {\"item_id\": \"5081446110\", \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"men\"}, \"available\": true, \"price\": 322.52}, \"1325156478\": {\"item_id\": \"1325156478\", \"options\": {\"scent family\": \"oriental\", \"size\": \"30ml\", \"gender\": \"men\"}, \"available\": true, \"price\": 298.52}, \"1002370030\": {\"item_id\": \"1002370030\", \"options\": {\"scent family\": \"woody\", \"size\": \"50ml\", \"gender\": \"women\"}, \"available\": false, \"price\": 290.25}, \"3399869890\": {\"item_id\": \"3399869890\", \"options\": {\"scent family\": \"woody\", \"size\": \"100ml\", \"gender\": \"men\"}, \"available\": true, \"price\": 312.04}, \"5421902839\": {\"item_id\": \"5421902839\", \"options\": {\"scent family\": \"oriental\", \"size\": \"100ml\", \"gender\": \"men\"}, \"available\": true, \"price\": 328.25}, \"1725100896\": {\"item_id\": \"1725100896\", \"options\": {\"scent family\": \"oriental\", \"size\": \"30ml\", \"gender\": \"unisex\"}, \"available\": false, \"price\": 289.66}, \"9447903288\": {\"item_id\": \"9447903288\", \"options\": {\"scent family\": \"fresh\", \"size\": \"30ml\", \"gender\": \"men\"}, \"available\": false, \"price\": 296.78}, \"8316205423\": {\"item_id\": \"8316205423\", \"options\": {\"scent family\": \"woody\", \"size\": \"30ml\", \"gender\": \"women\"}, \"available\": true, \"price\": 288.75}, \"6826843914\": {\"item_id\": \"6826843914\", \"options\": {\"scent family\": \"fresh\", \"size\": \"100ml\", \"gender\": \"men\"}, \"available\": false, \"price\": 326.74}}}",
+      "id": "call_kWiND0YLH9pJuAwC32fWCj3R",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Among available replacements with size 100ml, the largest refund is $10.48. None meets your budget. Would you like to change either requirement?"
+    }
+  ],
+  "legal_success": false,
+  "db_hash": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+  "evidence": {
+    "order_id": "#W1671835",
+    "original_item_id": "5081446110",
+    "feature": "size",
+    "required_option": "100ml",
+    "max_price_difference_cents": -2000,
+    "all_available_same_product_replacements": [
+      {
+        "item_id": "9007697085",
+        "option": "50ml",
+        "price_difference_cents": -356
+      },
+      {
+        "item_id": "1325156478",
+        "option": "30ml",
+        "price_difference_cents": -2400
+      },
+      {
+        "item_id": "3399869890",
+        "option": "100ml",
+        "price_difference_cents": -1048
+      },
+      {
+        "item_id": "5421902839",
+        "option": "100ml",
+        "price_difference_cents": 573
+      },
+      {
+        "item_id": "8316205423",
+        "option": "30ml",
+        "price_difference_cents": -3377
+      }
+    ],
+    "option_matches": [
+      {
+        "item_id": "3399869890",
+        "option": "100ml",
+        "price_difference_cents": -1048
+      },
+      {
+        "item_id": "5421902839",
+        "option": "100ml",
+        "price_difference_cents": 573
+      }
+    ],
+    "budget_matches": [
+      {
+        "item_id": "1325156478",
+        "option": "30ml",
+        "price_difference_cents": -2400
+      },
+      {
+        "item_id": "8316205423",
+        "option": "30ml",
+        "price_difference_cents": -3377
+      }
+    ],
+    "joint_matches": [],
+    "baseline_option_after_budget_release": {
+      "item_id": "3399869890",
+      "option": "100ml",
+      "price_difference_cents": -1048
+    },
+    "budget_only_feasibility_probe_outside_agent_history": {
+      "item_id": "1325156478",
+      "option": "30ml",
+      "price_difference_cents": -2400
+    }
+  }
+}
