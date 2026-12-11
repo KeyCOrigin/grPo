@@ -1,0 +1,100 @@
+{
+  "result": "REJECT_QUOTA_TARGET_UNIQUE",
+  "reason": "Quota diagnosis identifies a single exhausted line. This defeats a target-ambiguity claim for the quota-specific goal; it does not establish purchase authorization.",
+  "exhausted_lines": [
+    "L1002"
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_customer_by_id-known-account",
+          "name": "get_customer_by_id",
+          "arguments": {
+            "customer_id": "C1001"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_customer_by_id-known-account",
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_data_usage-quota-L1001",
+          "name": "get_data_usage",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1001"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_data_usage-quota-L1001",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1001\", \"data_used_gb\": \"3.2\", \"data_limit_gb\": \"5.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_data_usage-quota-L1002",
+          "name": "get_data_usage",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_data_usage-quota-L1002",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_data_usage-quota-L1003",
+          "name": "get_data_usage",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1003"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_data_usage-quota-L1003",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1003\", \"data_used_gb\": \"0.0\", \"data_limit_gb\": \"5.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    }
+  ]
+}

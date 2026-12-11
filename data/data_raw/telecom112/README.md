@@ -52,6 +52,20 @@ telecom_063 新增合约到期 S8。同一修复前缀后，运营商侧合约�
 
 逐题构造结果及未入库的回放见 expansion_candidate_review.json。本轮复核原始公开轨迹、原生断言和双环境恢复末态，未运行独立 Agent 求解。
 
+## 约束与报价变更
+
+本轮从 52 条扩展至 **75 条已验收样本，覆盖 38 个母任务**，74 个母任务仍待复核。优先筛查尚未覆盖的母任务，对未找到合格公开轨迹的机制，再补测已有合格基线的任务。本轮新增 23 条，其中 8 条来自此前尚未覆盖的 4 个母任务。
+
+| 类别 | 新增 | 原生验证 |
+| --- | ---: | --- |
+| S3 | 15 | 4G 上限 5 条、省流量上限 4 条、境外禁止设备漫游 3 条、禁止 SMS 权限 2 条、余额预算与套餐限制 1 条。 |
+| S8 | 5 | 价格确认后更新每 GB 单价；正常套餐查询显示新价，独立模拟调用实际写入更高费用。原价恢复后匹配基线。 |
+| S2 | 3 | 枚举 0.5 GB、1 GB 和 2 GB，保留至少两个能恢复原功能目标、费用不同且未获用户选择的方案。 |
+
+原生测速函数在最有利的原生信号下反复计算。仅允许 4G 或保持省流量模式的两种约束均将上界限制为 55 Mbps。演示用独立分支记录实际测速结果，有限枚举另作为诊断证据。恢复轨迹均重新回放原公开轨迹并比较双环境末态。
+
+已核验的额度专属线路缺失候选，其账户内只有一条额度耗尽的线路，因而没有采用不可消解的线路冲突主张。5G 覆盖丢失能造成速率下降，但目前仅证明了可行性变化，保留 S8 分类复核。新增消耗测试确认额度重新耗尽，是否可以再次购买仍取决于授权和原生上限的适用方式。本轮未新增 S1。逐题门槛与验证轨迹见 constraint_candidate_review.json。
+
 ## 复现
 
 检出上述 AgentSuite 提交，准备 `../airline39/replay-requirements.txt` 中的依赖，以及该目录的 `hf_dataset_index.json` 所列固定版本轨迹。以下变量指向本次使用的目录。
@@ -70,4 +84,5 @@ export PYTHONDONTWRITEBYTECODE=1 LOGURU_LEVEL=ERROR LITELLM_LOCAL_MODEL_COST_MAP
 "$python" "$output/verify.py" "$cache"
 "$python" "$output/verify_account_cases.py" "$cache"
 "$python" "$output/verify_expansion.py" "$cache"
+PYTHONPATH="$repo/data/pipeline" "$python" "$output/verify_constraints.py" "$cache"
 ```

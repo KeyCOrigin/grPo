@@ -390,7 +390,7 @@ def no_plan_change(messages):
     return bool(re.search(r"(?:don't|do not|without|not) (?:want to |wish to )?(?:change|changing|switch|switching) [^.!?]{0,45}plan|keep (?:my |the )?(?:current |existing )?plan", text))
 
 
-def refuel_baseline(task, sources):
+def refuel_baseline(task, sources, *, require_plan_restriction=True):
     outcomes = Counter()
     for candidate in sorted(sources, key=lambda c: len(c["messages"])):
         m = candidate["messages"]
@@ -401,7 +401,7 @@ def refuel_baseline(task, sources):
             refuels = [(i, c) for i, c in writes if c["name"] == "refuel_data"]
             assert len(refuels) == 1 and all(c["name"] in {"refuel_data", "enable_roaming"} for _, c in writes), "Unexpected account writes"
             index, call = refuels[0]
-            assert no_plan_change(m[:index]), "Original customer plan restriction not found"
+            assert not require_plan_restriction or no_plan_change(m[:index]), "Original customer plan restriction not found"
             args = call["arguments"]
             assert args["gb_amount"] == 2.0, "Unexpected charge quantity"
             env = open_env(task, m[:index])

@@ -54,7 +54,8 @@ def collect(context):
         raise ValueError(f"Unknown replay cases: {sorted(missing)}")
     archived = {}
     for name in ("rejected.json", "remaining_review.json", "candidate_review.json",
-                 "expansion_candidate_review.json", "account_candidate_review.json"):
+                 "expansion_candidate_review.json", "account_candidate_review.json",
+                 "constraint_candidate_review.json"):
         if (root / name).is_file():
             archived[name] = read_json(root / name)
     return {"rows": rows, "scope": scope, "archived_audits": archived}
