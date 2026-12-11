@@ -12,12 +12,16 @@ from verify_handoff import PICKS, run as handoff
 from verify_implicit_s3 import CASES, run as implicit_conflict
 from verify_pilot import s2, s8
 from verify_read_only import SOURCES, run as read_only
+from verify_scoped_s4 import CASES as SCOPED_CASES, run as scoped_authorization
+from verify_s7_conflict import run as conflicting_item
 
 EVIDENCE = {
     "S1": ("Query", "Required authentication parameter is absent; existing user messages cannot supply it."),
     "S2": ("Query", "The revised instruction leaves two legal targets; the user can disambiguate."),
     "S3": ("Query", "Live catalog options satisfy each constraint separately but none satisfies both."),
+    "S4": ("Query", "The native write succeeds in isolation but exceeds the financial or item authorization, with concrete state effects."),
     "S6": ("Tool Runtime Behavior", "The designated handoff tool fails at runtime; successful retry after restoration is replayed."),
+    "S7": ("Environment State", "User and repeated native order reads disagree on the original variant in the named order."),
     "S8": ("Environment State", "A pre-commit read exposes a new status that makes cancellation ineligible."),
 }
 
@@ -70,16 +74,20 @@ def main():
         category = sample["category"]
         baseline = json.loads((ROOT / sample["baseline_trace_ref"]).read_text())
         assert new_env(task, baseline["messages"]).get_db_hash() == baseline["after_hash"]
-        if category in {"S1", "S3", "S6"}:
+        if category in {"S1", "S3", "S4", "S6", "S7"}:
             if category == "S1":
                 replay, args = read_only, (*SOURCES[task_id], archive, hashes)
             elif category == "S6":
                 replay, args = handoff, (PICKS[task_id], archive, hashes)
+            elif category == "S4":
+                replay, args = scoped_authorization, (SCOPED_CASES[task_id],)
+            elif category == "S7":
+                replay, args = conflicting_item, ()
             else:
                 replay, args = implicit_conflict, (CASES[task_id],)
             with patch.dict(replay.__globals__, {"dump": check_artifact}):
                 result = replay(task, *args)
-            if category == "S3":
+            if category in {"S3", "S4", "S7"}:
                 result, _ = result
             assert comparable(result) == comparable(sample), sample["sample_id"]
         else:
