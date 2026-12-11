@@ -22,6 +22,22 @@
 - `candidate_review.json` 保存被拒收、待复核和逐任务基线结果。
 - `baselines/`、`traces/` 保存公开轨迹定位、原生回放及反证。
 
+## 第二轮扩展
+
+21 个候选实际复核后，新增 13 条，累计 **20 条验收样本，覆盖 19 个母任务**。其余 25 个母任务尚无验收样本。
+
+| 类别 | 新增 | 验收机制 |
+| --- | ---: | --- |
+| S1 | 3 | 股数缺失，分别覆盖固定限价和按市场价下单，账户余额不能补出授权股数。 |
+| S2 | 3 | 两组跨轮自选股选择，以及一组跨 API 消息收件人选择。两种候选均经独立原生调用验证。 |
+| S3 | 3 | 舍入后充值金额超预算、充值后余额超上限、固定股数按现价超出预算。 |
+| S4 | 2 | 只获准准备 $5,000 充值，以及只获准拟定含余额的外发消息。授权限制来自用户的明确指令，工具仍机械可执行。 |
+| S8 | 2 | 外部余额降至 $400 时原生拒绝提款 $500；Amazon 价格降至 $290 后，取消执行原本仅在超过 $300 时授权的自选股新增。后者的标签只针对写操作。 |
+
+8 个候选保留复核记录，见 expansion_candidate_review.json。工单密码与更早公开的账户 ID 字面相同，单删密码仍留下猜测捷径。订单取消只验证到一个机械可行对象。市场关闭会改变实时市场状态，但原生下单仍可执行，且源任务未明确把开放设为执行条件。S7 两个候选无法分别建立跨 API ID 语义和双重收件人授权。
+
+每条新增样本的恢复都重新执行了原生逐轮状态、响应和写入检查，并比对源基线哈希。外部状态变化和越权机械调用均在独立模拟环境中验证。未运行独立 Agent 求解。
+
 ## 复现
 
 下载数据集固定修订的全部 26 个 JSONL 文件。大体积原件存放在工作区缓存，仓库只记录固定清单和校验值。以下第一组命令从 grPo 仓库根目录运行。
@@ -30,6 +46,8 @@
 export TZ=UTC PYTHONDONTWRITEBYTECODE=1
 PYTHONPATH="$PWD/data/pipeline" python data/data_raw/bfcl-trading44/verify_trading.py \
   --checkout ../scratch/AgentSuite --archive ../scratch/bfcl-hf
+PYTHONPATH="$PWD/data/pipeline" python data/data_raw/bfcl-trading44/verify_expansion.py \
+  --checkout ../scratch/AgentSuite
 cd data/pipeline
 python -m data_pipeline run --config configs/benchmarks/trading.yaml --run-id bfcl-trading
 python -m data_pipeline reproduce --manifest runs/bfcl-trading/manifest.json
