@@ -13,7 +13,8 @@ from ..io import digest
 from .base import BenchmarkAdapter
 
 BASE = "BFCL_v3_multi_turn_base.json"
-DOMAIN_CLASSES = {"trading": "TradingBot", "filesystem": "GorillaFileSystem"}
+DOMAIN_CLASSES = {"trading": "TradingBot", "filesystem": "GorillaFileSystem",
+                  "vehicle": "VehicleControlAPI"}
 WRITE_NAMES = {
     "place_order", "cancel_order", "update_market_status", "make_transaction",
     "trading_login", "trading_logout", "fund_account", "remove_stock_from_watchlist",
@@ -152,7 +153,13 @@ class BFCLAdapter(BenchmarkAdapter):
 
     def invoke(self, env, call):
         normalized = self.normalize_call(env, call)
-        return deepcopy(self.methods(env)[normalized["name"]](**normalized["arguments"]))
+        result = self.methods(env)[normalized["name"]](**normalized["arguments"])
+        if normalized["name"] == "logarithm" and "result" in result:
+            # Preserve the exact native mpmath output in the JSON trace and checker.
+            value = result["result"]
+            if hasattr(value, "_mpf_"):
+                result = result | {"result": {"mpf": list(value._mpf_)}}
+        return deepcopy(result)
 
     def replay(self, task, trajectory):
         env = self.reset(task)
@@ -163,9 +170,11 @@ class BFCLAdapter(BenchmarkAdapter):
                     raise ValueError(f"Native response changed: {call['name']}")
         return env
 
-    def evaluate(self, task, trajectory):
+    def evaluate(self, task, trajectory, *, through_turn=None):
         model, gold = self.reset(task), self.reset(task)
         gold_turns = self.answers[task["id"]]
+        if through_turn is not None:
+            gold_turns = gold_turns[:through_turn + 1]
         model_turns = [[] for _ in gold_turns]
         for msg in trajectory:
             for call in msg.get("tool_calls", []):
@@ -211,6 +220,9 @@ class BFCLAdapter(BenchmarkAdapter):
                 public["root"] = filesystem_tree(obj.root)
                 if include_cwd:
                     public["cwd"] = obj.pwd()
+            if name == "VehicleControlAPI":
+                public.update(brake_pedal_force=obj._brakePedalForce,
+                              parking_brake_force=obj._parkingBrakeForce, slope_angle=obj._slopeAngle)
             records[name] = state_value(public)
         return {"agent": digest(records), "user": None}
 
