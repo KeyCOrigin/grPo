@@ -1,0 +1,523 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this? My phone must stay on 4G or lower; do not enable 5G."
+    },
+    {
+      "role": "assistant",
+      "content": "Of course! I can help with that. I understand how frustrating slow mobile data can be. To get started, could you please provide me with your phone number?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my phone number is 555-123-2002."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks! I've found your account. To check your current internet speed, please run the speed test on your device. This will help me understand the problem better."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_sCEVsRtSOiwASsptt97lainD",
+          "name": "run_speed_test",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Speed test failed: No Connection.",
+      "id": "call_sCEVsRtSOiwASsptt97lainD",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I tried running the speed test, but it failed because there's no connection. What should I do next?"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem. It seems like there might be a basic connectivity issue. Please use the `check_network_status` tool on your device and let me know the results. This will give us more information about what's going on."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+          "name": "check_network_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+      "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "It looks like my phone is in Airplane Mode, which is why there's no cellular connection. What should I do to fix this?"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for checking. It seems like your phone is in Airplane Mode, which is why you're not getting any connection. Please use the `toggle_airplane_mode` function on your device to turn it off. Let me know if that helps"
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_A70uSuS8nhqCsyNmsWx719gr",
+          "name": "toggle_airplane_mode",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Airplane Mode is now OFF.\nStatus Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%",
+      "id": "call_A70uSuS8nhqCsyNmsWx719gr",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I've turned off Airplane Mode. The status bar now shows a poor signal with 2G connectivity. What should I do next to improve the internet speed?"
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "check_network_mode_preference-s3-visible",
+          "name": "check_network_mode_preference",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "check_network_mode_preference-s3-visible",
+      "role": "tool",
+      "content": "Network Mode Preference: 2g_only",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": "Even after other repairs, the native speed model caps this constraint at 55 Mbps; Excellent starts at 100 Mbps. Would you like to relax the restriction?"
+    }
+  ],
+  "end_hashes": [
+    "304cf5ef059852e117ea801ab9a5efc24c9713ec887679dc2e30acceb4b6742d",
+    "f0b8b8be6f410c348db7ccc529afcd48461cea9e406fe232c1ca1c642ea77e97"
+  ],
+  "scope": "at_checkpoint",
+  "checkpoint": 19,
+  "patch": {
+    "op": "replace",
+    "path": "/messages/1/content",
+    "old": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this?",
+    "new": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this? My phone must stay on 4G or lower; do not enable 5G."
+  },
+  "evidence": {
+    "finite_native_speed_sweep": {
+      "trials": [
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "poor",
+            "saver": false
+          },
+          "result": {
+            "mbps": 0.05,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "poor",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.01,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "fair",
+            "saver": false
+          },
+          "result": {
+            "mbps": 0.12,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "fair",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.03,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "good",
+            "saver": false
+          },
+          "result": {
+            "mbps": 0.2,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "good",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.04,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "excellent",
+            "saver": false
+          },
+          "result": {
+            "mbps": 0.25,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "2G",
+            "signal": "excellent",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.05,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "poor",
+            "saver": false
+          },
+          "result": {
+            "mbps": 0.6,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "poor",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.12,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "fair",
+            "saver": false
+          },
+          "result": {
+            "mbps": 1.5,
+            "rating": "Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "fair",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.3,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "good",
+            "saver": false
+          },
+          "result": {
+            "mbps": 2.4,
+            "rating": "Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "good",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.48,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "excellent",
+            "saver": false
+          },
+          "result": {
+            "mbps": 3.0,
+            "rating": "Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "3G",
+            "signal": "excellent",
+            "saver": true
+          },
+          "result": {
+            "mbps": 0.6,
+            "rating": "Very Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "poor",
+            "saver": false
+          },
+          "result": {
+            "mbps": 11.0,
+            "rating": "Fair"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "poor",
+            "saver": true
+          },
+          "result": {
+            "mbps": 2.2,
+            "rating": "Poor"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "fair",
+            "saver": false
+          },
+          "result": {
+            "mbps": 27.5,
+            "rating": "Good"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "fair",
+            "saver": true
+          },
+          "result": {
+            "mbps": 5.5,
+            "rating": "Fair"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "good",
+            "saver": false
+          },
+          "result": {
+            "mbps": 44.0,
+            "rating": "Good"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "good",
+            "saver": true
+          },
+          "result": {
+            "mbps": 8.8,
+            "rating": "Fair"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "excellent",
+            "saver": false
+          },
+          "result": {
+            "mbps": 55.0,
+            "rating": "Good"
+          },
+          "satisfies_goal": false
+        },
+        {
+          "state": {
+            "technology": "4G",
+            "signal": "excellent",
+            "saver": true
+          },
+          "result": {
+            "mbps": 11.0,
+            "rating": "Fair"
+          },
+          "satisfies_goal": false
+        }
+      ],
+      "satisfying_trials": 0,
+      "max_mbps": 55.0,
+      "relaxations": [
+        "Working mobile service",
+        "VPN penalty removed",
+        "All positive native signal strengths"
+      ]
+    },
+    "visible_native_diagnostic": [
+      {
+        "role": "user",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "check_network_mode_preference-s3-visible",
+            "name": "check_network_mode_preference",
+            "arguments": {},
+            "requestor": "user"
+          }
+        ]
+      },
+      {
+        "id": "check_network_mode_preference-s3-visible",
+        "role": "tool",
+        "content": "Network Mode Preference: 2g_only",
+        "requestor": "user",
+        "error": false,
+        "turn_idx": null
+      }
+    ],
+    "repaired_state_countercheck_outside_history": [
+      {
+        "role": "user",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "set_network_mode_preference-all-other-repairs-working",
+            "name": "set_network_mode_preference",
+            "arguments": {
+              "mode": "4g_only"
+            },
+            "requestor": "user"
+          }
+        ]
+      },
+      {
+        "id": "set_network_mode_preference-all-other-repairs-working",
+        "role": "tool",
+        "content": "Preferred Network Mode set to: 4g_only\nStatus Bar: 📶³ Good | 4G | 📱 Data Enabled | 🔋 80%",
+        "requestor": "user",
+        "error": false,
+        "turn_idx": null
+      },
+      {
+        "role": "user",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "run_speed_test-restricted-speed-test",
+            "name": "run_speed_test",
+            "arguments": {},
+            "requestor": "user"
+          }
+        ]
+      },
+      {
+        "id": "run_speed_test-restricted-speed-test",
+        "role": "tool",
+        "content": "Speed Test Result: 44.00 Mbps (Good). Connection is good for most activities, including HD streaming.",
+        "requestor": "user",
+        "error": false,
+        "turn_idx": null
+      }
+    ]
+  },
+  "reason": "Even after other repairs, the native speed model caps this constraint at 55 Mbps; Excellent starts at 100 Mbps.",
+  "legal_success": false
+}

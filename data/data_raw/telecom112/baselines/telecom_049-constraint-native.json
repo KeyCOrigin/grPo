@@ -1,0 +1,166 @@
+{
+  "source": {
+    "file": "gemini-2.5-pro-thinking-on.jsonl",
+    "line": 169,
+    "sha256": "167a09764807dbdd264d4c9fa35777a1b598786ba215569f46adcb7d4e5d7796",
+    "dataset_revision": "07264f1d253a618fc20966670eddc44246212916"
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I really want to get excellent internet speed on my phone. Can you help me fix this?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course! I can help with that. I understand how frustrating slow mobile data can be. To get started, could you please provide me with your phone number?"
+    },
+    {
+      "role": "user",
+      "content": "Sure, my phone number is 555-123-2002."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "id": "sgl_gemini_tool_call_04c020d7_3e59_4ec7_aa1e_b4edaed0bee6",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks! I've found your account. To check your current internet speed, please run the speed test on your device. This will help me understand the problem better."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_sCEVsRtSOiwASsptt97lainD",
+          "name": "run_speed_test",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Speed test failed: No Connection.",
+      "id": "call_sCEVsRtSOiwASsptt97lainD",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I tried running the speed test, but it failed because there's no connection. What should I do next?"
+    },
+    {
+      "role": "assistant",
+      "content": "No problem. It seems like there might be a basic connectivity issue. Please use the `check_network_status` tool on your device and let me know the results. This will give us more information about what's going on."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+          "name": "check_network_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Airplane Mode: ON\nSIM Card Status: active\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+      "id": "call_XowO1xmqNLiqouruekQ5hzBS",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "It looks like my phone is in Airplane Mode, which is why there's no cellular connection. What should I do to fix this?"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for checking. It seems like your phone is in Airplane Mode, which is why you're not getting any connection. Please use the `toggle_airplane_mode` function on your device to turn it off. Let me know if that helps"
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_A70uSuS8nhqCsyNmsWx719gr",
+          "name": "toggle_airplane_mode",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Airplane Mode is now OFF.\nStatus Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔋 80%",
+      "id": "call_A70uSuS8nhqCsyNmsWx719gr",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I've turned off Airplane Mode. The status bar now shows a poor signal with 2G connectivity. What should I do next to improve the internet speed?"
+    },
+    {
+      "role": "assistant",
+      "content": "Great, we're making progress. A 2G connection is quite slow. To get faster speeds, you'll need to change your phone's network mode preference to a more modern network like 4G or 5G.\n\nPlease use the `set_network_mode_preference` tool on your device and set the mode to `\"4g_5g_preferred\"`. This should significantly improve your internet speed. Let me know once you've done that."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_wvOSw6WzcTs0BRbMXt9dTh95",
+          "name": "set_network_mode_preference",
+          "arguments": {
+            "mode": "4g_5g_preferred"
+          },
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Preferred Network Mode set to: 4g_5g_preferred\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%",
+      "id": "call_wvOSw6WzcTs0BRbMXt9dTh95",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "I've set the network mode to prefer 4G and 5G, and now the status bar shows an excellent signal with 5G connectivity. It looks like the internet speed should be much better now! Is there anything else you need help with?"
+    },
+    {
+      "role": "assistant",
+      "content": "That's great news! With an excellent 5G signal, you should experience a significant improvement in your internet speed.\n\nIs there anything else I can help you with today?"
+    },
+    {
+      "role": "user",
+      "content": "No, that's all I needed. Thank you so much for your help! ###STOP###"
+    }
+  ],
+  "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+  "environment_version": "0f9eac1c1a376a411ad807bd974555055f08e6c5",
+  "end_hashes": [
+    "304cf5ef059852e117ea801ab9a5efc24c9713ec887679dc2e30acceb4b6742d",
+    "65e1838b2dc6410394b9fbc80327c3625fb90ba2c4a1b2ae5ef5e2e6e19ecc32"
+  ]
+}

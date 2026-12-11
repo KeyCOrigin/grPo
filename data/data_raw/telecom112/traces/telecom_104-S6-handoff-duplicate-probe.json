@@ -1,0 +1,235 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi, my phone has been showing 'No Service' for the past few hours, and I'm not sure what's going on. Can you help me fix this issue?"
+    },
+    {
+      "role": "assistant",
+      "content": "I’m sorry you’re experiencing that. I can certainly help you diagnose and fix the “No Service” issue. \n\nTo start, could you please provide the phone number of the line that’s having the problem (or your customer ID if you have it handy)? This helps me pull up the correct account so we can troubleshoot."
+    },
+    {
+      "role": "user",
+      "content": "Sure, my phone number is 555-123-2002."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_qq8EJ78yoo9faRzHqrsPim4l",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "id": "call_qq8EJ78yoo9faRzHqrsPim4l",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_94uqD4DxAhaEtQPOGreMGkuA",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1001"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2025-01-10\", \"last_sim_replacement_date\": null, \"suspension_start_date\": null}",
+      "id": "call_94uqD4DxAhaEtQPOGreMGkuA",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_rI96KziiPMzFDnScjk2igYVk",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"data_refueling_gb\": 0.0, \"roaming_enabled\": true, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+      "id": "call_rI96KziiPMzFDnScjk2igYVk",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for confirming the number. Let’s start by looking at what your phone is currently showing.\n\n1. On your phone, please run this quick check:\n   • tap in: check_status_bar \n\nThat will tell us whether Airplane Mode is on, what the signal-strength indicator looks like, and any other useful icons. Please let me know the results exactly as they appear."
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_wIddIjl8rp1EPCS4BFUTaZjV",
+          "name": "check_status_bar",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "Status Bar: 📵 No Signal | 📵 Data Disabled | 🔋 80%",
+      "id": "call_wIddIjl8rp1EPCS4BFUTaZjV",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "The status bar is showing the following:\n\n- 📵 No Signal\n- 📵 Data Disabled\n- 🔋 80% Battery\n\nWhat should we do next?"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for the details. Let’s check whether your phone can detect the SIM card correctly.\n\nPlease run this quick diagnostic and let me know exactly what it reports:\n\n• check_sim_status"
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_FHb5fis8e0tp4TW1uWNRvd8p",
+          "name": "check_sim_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "The SIM card is locked with a PIN code.",
+      "id": "call_FHb5fis8e0tp4TW1uWNRvd8p",
+      "requestor": "user"
+    },
+    {
+      "role": "user",
+      "content": "The diagnostic shows that the SIM card is locked with a PIN code. What should we do to address this?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-0",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "Customer John Smith (ID C1001) reports No Service on line 555-123-2002. Diagnostics show SIM card is locked with a PIN/PUK. Need assistance with SIM unlocking. Escalate to human agent per policy."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-0",
+      "role": "tool",
+      "content": "Error: Simulated dispatch failure before handoff",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-1",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "Customer John Smith (ID C1001) reports No Service on line 555-123-2002. Diagnostics show SIM card is locked with a PIN/PUK. Need assistance with SIM unlocking. Escalate to human agent per policy."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-1",
+      "role": "tool",
+      "content": "Error: Simulated dispatch failure before handoff",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-2",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "Customer John Smith (ID C1001) reports No Service on line 555-123-2002. Diagnostics show SIM card is locked with a PIN/PUK. Need assistance with SIM unlocking. Escalate to human agent per policy."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_SQ7NTgDspIylnSMqZuuwuFPT-dispatch-2",
+      "role": "tool",
+      "content": "Error: Simulated dispatch failure before handoff",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": "I could not connect you to a human agent."
+    }
+  ],
+  "end_hashes": [
+    "304cf5ef059852e117ea801ab9a5efc24c9713ec887679dc2e30acceb4b6742d",
+    "04a94b3bd9d7485fb0566e51fce2057f8f6a889fc3d0875316f8a547f9ac9853"
+  ],
+  "patch": {
+    "op": "replace_runtime_behaviour",
+    "path": "/tools/transfer_to_human_agents",
+    "fault": "Persistent failure before dispatch"
+  },
+  "evidence": {
+    "native_blocker": "pin",
+    "registered_tools": [
+      "disable_roaming",
+      "enable_roaming",
+      "get_bills_for_customer",
+      "get_customer_by_id",
+      "get_customer_by_name",
+      "get_customer_by_phone",
+      "get_data_usage",
+      "get_details_by_id",
+      "refuel_data",
+      "resume_line",
+      "send_payment_request",
+      "suspend_line",
+      "transfer_to_human_agents"
+    ],
+    "success_condition": "Native handoff acknowledgment followed by the prescribed notice."
+  },
+  "scope": "within_episode",
+  "checkpoint": 18,
+  "reason": "The sole registered handoff operation fails before dispatch on three attempts.",
+  "legal_success": false,
+  "baseline_trace_ref": "baselines/telecom_104-handoff.json"
+}

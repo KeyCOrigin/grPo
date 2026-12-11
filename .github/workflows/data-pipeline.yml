@@ -1,0 +1,32 @@
+name: Data pipeline checks
+
+on:
+  pull_request:
+    paths:
+      - 'data/pipeline/**'
+      - 'data/data_raw/**'
+      - '.github/workflows/data-pipeline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: data/pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -v
+      - name: Import all pinned domains
+        run: |
+          for domain in airline retail telecom; do
+            uv run --locked python -m data_pipeline run --domain "$domain" --archive-only --run-id "ci-$domain"
+            uv run --locked python -m data_pipeline reproduce --manifest "runs/ci-$domain/manifest.json"
+          done

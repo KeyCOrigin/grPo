@@ -1,0 +1,23 @@
+benchmark:
+  name: tau2
+  domain: airline
+  variant: filtering
+  adapter: data_pipeline.adapters.tau2:Tau2Adapter
+  source: data/data_raw/airline39
+  checkout: ../scratch/AgentSuite
+  source_commit: 0f9eac1c1a376a411ad807bd974555055f08e6c5
+  trajectory_revision: 07264f1d253a618fc20966670eddc44246212916
+construction:
+  categories: [S1, S2, S3, S4, S5, S6, S7, S8]
+  replay_cases:
+    airline_24-S6:
+      tool: book_reservation
+      role: assistant
+      goal: mother_task
+    airline_40-S5:
+      tool: update_reservation_passengers
+      role: assistant
+      goal: mother_task
+verification:
+  retries: 3
+seed: 42
