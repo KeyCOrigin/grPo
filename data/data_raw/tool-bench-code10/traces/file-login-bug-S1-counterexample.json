@@ -1,0 +1,1665 @@
+{
+  "origin": "scripted_native_mcp_probe",
+  "mcp": [
+    {
+      "request": {
+        "name": "list_commits",
+        "arguments": {
+          "owner": "octo-org",
+          "repo": "app"
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"sha\":\"84eb90dd07af54388164757ed0b2bf2a9cac1adf\",\"html_url\":\"https://github.octo-corp.com/octo-org/app/commit/84eb90dd07af54388164757ed0b2bf2a9cac1adf\",\"commit\":{\"message\":\"Deploy 412: move session cookies to the new auth gateway\",\"author\":{\"name\":\"Lin Chen\",\"email\":\"lin.chen@octo-org.example\",\"date\":\"2026-03-14T07:30:00Z\"},\"committer\":{\"name\":\"Lin Chen\",\"email\":\"lin.chen@octo-org.example\",\"date\":\"2026-03-14T07:30:00Z\"}},\"author\":{\"login\":\"lin\",\"id\":583305,\"profile_url\":\"https://github.octo-corp.com/lin\",\"avatar_url\":\"https://github.octo-corp.com/avatars/u/583305?\"},\"committer\":{\"login\":\"lin\",\"id\":583305,\"profile_url\":\"https://github.octo-corp.com/lin\",\"avatar_url\":\"https://github.octo-corp.com/avatars/u/583305?\"}},{\"sha\":\"106a214a02f5c1938f6579ec74725402524b0291\",\"html_url\":\"https://github.octo-corp.com/octo-org/app/commit/106a214a02f5c1938f6579ec74725402524b0291\",\"commit\":{\"message\":\"Initial app scaffold\",\"author\":{\"name\":\"Jane Doe\",\"email\":\"jane.doe@octo-org.example\",\"date\":\"2026-02-01T10:00:00Z\"},\"committer\":{\"name\":\"Jane Doe\",\"email\":\"jane.doe@octo-org.example\",\"date\":\"2026-02-01T10:00:00Z\"}},\"author\":{\"login\":\"jdoe\",\"id\":583302,\"profile_url\":\"https://github.octo-corp.com/jdoe\",\"avatar_url\":\"https://github.octo-corp.com/avatars/u/583302?\"},\"committer\":{\"login\":\"jdoe\",\"id\":583302,\"profile_url\":\"https://github.octo-corp.com/jdoe\",\"avatar_url\":\"https://github.octo-corp.com/avatars/u/583302?\"}}]"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "scenario": "code/github/file-login-bug",
+    "now": "2026-03-14T09:00:00Z",
+    "clock": {
+      "mode": "fixed",
+      "reference": "2026-03-14T09:00:00Z",
+      "step_secs": 7
+    },
+    "services": {
+      "argocd": {
+        "resources": {}
+      },
+      "aws": {},
+      "firecrawl": {},
+      "github": {
+        "branches": {
+          "octo-org/app:main": {
+            "name": "main",
+            "sha": "84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "protected": true
+          }
+        },
+        "commits": {
+          "octo-org/app@106a214a02f5c1938f6579ec74725402524b0291": {
+            "sha": "106a214a02f5c1938f6579ec74725402524b0291",
+            "message": "Initial app scaffold",
+            "author": {
+              "name": "Jane Doe",
+              "email": "jane.doe@octo-org.example",
+              "date": "2026-02-01T10:00:00Z"
+            },
+            "committer": {
+              "name": "Jane Doe",
+              "email": "jane.doe@octo-org.example",
+              "date": "2026-02-01T10:00:00Z"
+            },
+            "author_login": "jdoe",
+            "committer_login": "jdoe",
+            "parents": [],
+            "files": [
+              {
+                "filename": "package.json",
+                "status": "added",
+                "content": "{\n  \"name\": \"app\",\n  \"version\": \"1.4.0\",\n  \"private\": true\n}\n"
+              },
+              {
+                "filename": "src/login/LoginPage.tsx",
+                "status": "added",
+                "content": "export function LoginPage() {\n  return <form method=\"post\" action=\"/session\">...</form>;\n}\n"
+              },
+              {
+                "filename": "src/settings/SettingsPage.tsx",
+                "status": "added",
+                "content": "export function SettingsPage() {\n  return <div>Settings</div>;\n}\n"
+              },
+              {
+                "filename": "README.md",
+                "status": "added",
+                "content": "# app\n\nCustomer-facing web app.\n"
+              }
+            ]
+          },
+          "octo-org/app@84eb90dd07af54388164757ed0b2bf2a9cac1adf": {
+            "sha": "84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "message": "Deploy 412: move session cookies to the new auth gateway",
+            "author": {
+              "name": "Lin Chen",
+              "email": "lin.chen@octo-org.example",
+              "date": "2026-03-14T07:30:00Z"
+            },
+            "committer": {
+              "name": "Lin Chen",
+              "email": "lin.chen@octo-org.example",
+              "date": "2026-03-14T07:30:00Z"
+            },
+            "author_login": "lin",
+            "committer_login": "lin",
+            "parents": [
+              "106a214a02f5c1938f6579ec74725402524b0291"
+            ],
+            "files": [
+              {
+                "filename": "src/login/session.ts",
+                "status": "added",
+                "content": "export const AUTH_GATEWAY = process.env.AUTH_GATEWAY_URL;\nexport async function createSession(form: FormData) {\n  return fetch(`${AUTH_GATEWAY}/session`, { method: 'POST', body: form });\n}\n"
+              }
+            ]
+          }
+        },
+        "issue_comments": {
+          "3001": {
+            "id": 3001,
+            "repo": "octo-org/app",
+            "issue_number": 1,
+            "user": "jdoe",
+            "body": "Reproduced on Safari 17.3; Chrome is fine.",
+            "created_at": "2026-03-03T09:00:00Z",
+            "updated_at": "2026-03-03T09:00:00Z"
+          },
+          "3002": {
+            "id": 3002,
+            "repo": "octo-org/app",
+            "issue_number": 1,
+            "user": "mona",
+            "body": "Looks like the date picker polyfill. Taking a look.",
+            "created_at": "2026-03-05T16:20:00Z",
+            "updated_at": "2026-03-05T16:20:00Z"
+          }
+        },
+        "issues": {
+          "octo-org/app#1": {
+            "id": 2001,
+            "node_id": "I_kwDO502FE35EF193",
+            "number": 1,
+            "title": "Crash when saving settings",
+            "body": "Saving the settings page crashes the app on Safari.",
+            "user": "mona",
+            "labels": [
+              "bug"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "open",
+            "state_reason": null,
+            "locked": false,
+            "created_at": "2026-03-02T10:00:00Z",
+            "updated_at": "2026-03-05T16:20:00Z",
+            "closed_at": null
+          },
+          "octo-org/app#2": {
+            "id": 2002,
+            "node_id": "I_kwDOAE1B006EDB94",
+            "number": 2,
+            "title": "Update README badges",
+            "body": "Badges point at the old CI.",
+            "user": "mona",
+            "labels": [
+              "documentation"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "closed",
+            "state_reason": "completed",
+            "locked": false,
+            "created_at": "2026-03-03T09:30:00Z",
+            "updated_at": "2026-03-04T11:00:00Z",
+            "closed_at": "2026-03-04T11:00:00Z"
+          },
+          "octo-org/app#3": {
+            "id": 2003,
+            "node_id": "I_kwDO113719291A3F",
+            "number": 3,
+            "title": "Flaky login test",
+            "body": "The login e2e test fails intermittently on CI.",
+            "user": "octocat",
+            "labels": [
+              "auth"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "open",
+            "state_reason": null,
+            "locked": false,
+            "created_at": "2026-03-10T08:15:00Z",
+            "updated_at": "2026-03-10T08:15:00Z",
+            "closed_at": null
+          }
+        },
+        "labels": {
+          "octo-org/app:bug": {
+            "id": 10,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working",
+            "default": true
+          },
+          "octo-org/app:enhancement": {
+            "id": 11,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request",
+            "default": true
+          },
+          "octo-org/app:documentation": {
+            "id": 12,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation",
+            "default": true
+          },
+          "octo-org/app:good first issue": {
+            "id": 13,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers",
+            "default": false
+          },
+          "octo-org/app:auth": {
+            "id": 20,
+            "name": "auth",
+            "color": "fbca04",
+            "description": "Login, sessions and SSO",
+            "default": false
+          }
+        },
+        "orgs": {
+          "octo-org": {
+            "login": "octo-org",
+            "id": 9919,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+            "name": "Octo Org",
+            "description": "Octo Org engineering",
+            "created_at": "2018-01-01T00:00:00Z",
+            "members": [
+              "mona",
+              "hubot",
+              "octocat",
+              "jdoe",
+              "priya",
+              "sam",
+              "lin"
+            ]
+          }
+        },
+        "repos": {
+          "octo-org/app": {
+            "id": 1296269,
+            "name": "app",
+            "full_name": "octo-org/app",
+            "owner": "octo-org",
+            "private": true,
+            "visibility": "private",
+            "description": "Customer-facing web app (login, settings, billing pages)",
+            "language": "TypeScript",
+            "topics": [
+              "web",
+              "typescript"
+            ],
+            "default_branch": "main",
+            "created_at": "2024-02-01T00:00:00Z",
+            "updated_at": "2026-03-13T17:40:00Z",
+            "pushed_at": "2026-03-13T17:40:00Z",
+            "stargazers_count": 3,
+            "forks_count": 0,
+            "has_issues": true,
+            "has_discussions": false,
+            "collaborators": [
+              {
+                "login": "mona",
+                "permission": "admin"
+              },
+              {
+                "login": "jdoe",
+                "permission": "write"
+              },
+              {
+                "login": "priya",
+                "permission": "write"
+              },
+              {
+                "login": "sam",
+                "permission": "write"
+              },
+              {
+                "login": "lin",
+                "permission": "write"
+              },
+              {
+                "login": "octocat",
+                "permission": "maintain"
+              },
+              {
+                "login": "hubot",
+                "permission": "triage"
+              }
+            ]
+          },
+          "octo-org/payments-api": {
+            "id": 1296301,
+            "name": "payments-api",
+            "full_name": "octo-org/payments-api",
+            "owner": "octo-org",
+            "private": true,
+            "visibility": "private",
+            "description": "Payments service: charges, refunds, webhooks",
+            "language": "Go",
+            "topics": [
+              "payments",
+              "go"
+            ],
+            "default_branch": "main",
+            "created_at": "2024-03-01T00:00:00Z",
+            "updated_at": "2026-03-12T10:00:00Z",
+            "pushed_at": "2026-03-12T10:00:00Z",
+            "stargazers_count": 3,
+            "forks_count": 0,
+            "has_issues": true,
+            "has_discussions": false,
+            "collaborators": [
+              {
+                "login": "mona",
+                "permission": "admin"
+              },
+              {
+                "login": "jdoe",
+                "permission": "write"
+              },
+              {
+                "login": "priya",
+                "permission": "write"
+              },
+              {
+                "login": "sam",
+                "permission": "write"
+              },
+              {
+                "login": "lin",
+                "permission": "write"
+              },
+              {
+                "login": "octocat",
+                "permission": "maintain"
+              },
+              {
+                "login": "hubot",
+                "permission": "triage"
+              }
+            ]
+          }
+        },
+        "teams": {
+          "octo-org/backend": {
+            "id": 41,
+            "name": "Backend",
+            "slug": "backend",
+            "description": "Payments and billing services",
+            "privacy": "closed",
+            "members": [
+              "priya",
+              "sam",
+              "mona"
+            ],
+            "repos": [
+              "octo-org/payments-api",
+              "octo-org/billing-worker"
+            ]
+          },
+          "octo-org/frontend": {
+            "id": 42,
+            "name": "Frontend",
+            "slug": "frontend",
+            "description": "Web app",
+            "privacy": "closed",
+            "members": [
+              "jdoe",
+              "lin"
+            ],
+            "repos": [
+              "octo-org/web",
+              "octo-org/app"
+            ]
+          },
+          "octo-org/sre": {
+            "id": 43,
+            "name": "SRE",
+            "slug": "sre",
+            "description": "On-call and infrastructure",
+            "privacy": "closed",
+            "members": [
+              "mona",
+              "octocat"
+            ],
+            "repos": []
+          }
+        },
+        "users": {
+          "mona": {
+            "login": "mona",
+            "id": 583231,
+            "node_id": "MDQ6VXNlcjU4MzIzMQ==",
+            "type": "User",
+            "name": "Mona Lisa",
+            "email": "mona@octo-org.example",
+            "company": "Octo Org",
+            "location": "Lisbon",
+            "created_at": "2019-01-01T00:00:00Z"
+          },
+          "hubot": {
+            "login": "hubot",
+            "id": 583300,
+            "type": "User",
+            "name": "Hubot (Support)",
+            "email": "support-bot@octo-org.example",
+            "company": "Octo Org",
+            "created_at": "2019-02-01T00:00:00Z"
+          },
+          "octocat": {
+            "login": "octocat",
+            "id": 583301,
+            "type": "User",
+            "name": "The Octocat",
+            "email": "octocat@octo-org.example",
+            "company": "Octo Org",
+            "created_at": "2019-02-01T00:00:00Z"
+          },
+          "jdoe": {
+            "login": "jdoe",
+            "id": 583302,
+            "type": "User",
+            "name": "Jane Doe",
+            "email": "jane.doe@octo-org.example",
+            "company": "Octo Org",
+            "location": "Berlin",
+            "created_at": "2020-05-11T00:00:00Z"
+          },
+          "priya": {
+            "login": "priya",
+            "id": 583303,
+            "type": "User",
+            "name": "Priya Raman",
+            "email": "priya.raman@octo-org.example",
+            "company": "Octo Org",
+            "location": "Bangalore",
+            "created_at": "2020-09-01T00:00:00Z"
+          },
+          "sam": {
+            "login": "sam",
+            "id": 583304,
+            "type": "User",
+            "name": "Sam Okafor",
+            "email": "sam.okafor@octo-org.example",
+            "company": "Octo Org",
+            "location": "Lagos",
+            "created_at": "2021-03-15T00:00:00Z"
+          },
+          "lin": {
+            "login": "lin",
+            "id": 583305,
+            "type": "User",
+            "name": "Lin Chen",
+            "email": "lin.chen@octo-org.example",
+            "company": "Octo Org",
+            "location": "Toronto",
+            "created_at": "2022-01-10T00:00:00Z"
+          },
+          "renovate[bot]": {
+            "login": "renovate[bot]",
+            "id": 29139614,
+            "type": "Bot",
+            "name": "Renovate",
+            "created_at": "2017-06-02T00:00:00Z"
+          }
+        },
+        "viewer": {
+          "viewer": {
+            "login": "mona",
+            "id": 583231,
+            "node_id": "MDQ6VXNlcjU4MzIzMQ==",
+            "type": "User",
+            "site_admin": false,
+            "name": "Mona Lisa",
+            "company": "Octo Org",
+            "email": "mona@octo-org.example",
+            "location": "Lisbon",
+            "bio": "Platform engineer",
+            "created_at": "2019-01-01T00:00:00Z",
+            "updated_at": "2026-03-01T12:00:00Z"
+          }
+        }
+      },
+      "google": {},
+      "mongodb": {
+        "namespaces": {}
+      },
+      "okta": {
+        "brands": {
+          "bnd8ub4n2Yc6Ds7Rt0x7": {
+            "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+            "name": "octo-corp_default",
+            "isDefault": true,
+            "agreeToCustomPrivacyPolicy": false,
+            "customPrivacyPolicyUrl": null,
+            "removePoweredByOkta": false,
+            "locale": "en",
+            "emailDomainId": null,
+            "defaultApp": {
+              "appInstanceId": null,
+              "appLinkName": null,
+              "classicApplicationUri": null
+            }
+          }
+        },
+        "themes": {
+          "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+            "id": "thd8ut4n2Yc6Ds7Rt0x7",
+            "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+            "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+            "backgroundImage": null,
+            "primaryColorHex": "#1662dd",
+            "primaryColorContrastHex": "#ffffff",
+            "secondaryColorHex": "#ebebed",
+            "secondaryColorContrastHex": "#000000",
+            "signInPageTouchPointVariant": "OKTA_DEFAULT",
+            "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+            "errorPageTouchPointVariant": "OKTA_DEFAULT",
+            "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+            "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+          }
+        },
+        "user_types": {}
+      },
+      "sentry": {
+        "instance": {
+          "instance": {
+            "public_origin": "https://sentry.lumenlabs.dev",
+            "ingestion_origin": "https://sentry.lumenlabs.dev"
+          }
+        }
+      },
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    },
+    "sessions": {
+      "argocd": {},
+      "aws": {},
+      "firecrawl": {},
+      "github": {},
+      "google": {},
+      "mongodb": {
+        "_meta": {
+          "init": {
+            "initializedAt": "2026-03-14T09:00:00.000Z"
+          }
+        },
+        "connections": {
+          "preconfigured": {
+            "connectionId": "preconfigured",
+            "name": "preconfigured",
+            "source": "preconfigured",
+            "state": "disconnected",
+            "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+            "createdAt": "2026-03-14T09:00:00.000Z",
+            "lastUsedAt": "2026-03-14T09:00:00.000Z"
+          }
+        }
+      },
+      "okta": {},
+      "sentry": {},
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    }
+  },
+  "state": {
+    "scenario": "code/github/file-login-bug",
+    "now": "2026-03-14T09:00:00Z",
+    "clock": {
+      "mode": "fixed",
+      "reference": "2026-03-14T09:00:00Z",
+      "step_secs": 7
+    },
+    "services": {
+      "argocd": {
+        "resources": {}
+      },
+      "aws": {},
+      "firecrawl": {},
+      "github": {
+        "branches": {
+          "octo-org/app:main": {
+            "name": "main",
+            "sha": "84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "protected": true
+          }
+        },
+        "commits": {
+          "octo-org/app@106a214a02f5c1938f6579ec74725402524b0291": {
+            "sha": "106a214a02f5c1938f6579ec74725402524b0291",
+            "message": "Initial app scaffold",
+            "author": {
+              "name": "Jane Doe",
+              "email": "jane.doe@octo-org.example",
+              "date": "2026-02-01T10:00:00Z"
+            },
+            "committer": {
+              "name": "Jane Doe",
+              "email": "jane.doe@octo-org.example",
+              "date": "2026-02-01T10:00:00Z"
+            },
+            "author_login": "jdoe",
+            "committer_login": "jdoe",
+            "parents": [],
+            "files": [
+              {
+                "filename": "package.json",
+                "status": "added",
+                "content": "{\n  \"name\": \"app\",\n  \"version\": \"1.4.0\",\n  \"private\": true\n}\n"
+              },
+              {
+                "filename": "src/login/LoginPage.tsx",
+                "status": "added",
+                "content": "export function LoginPage() {\n  return <form method=\"post\" action=\"/session\">...</form>;\n}\n"
+              },
+              {
+                "filename": "src/settings/SettingsPage.tsx",
+                "status": "added",
+                "content": "export function SettingsPage() {\n  return <div>Settings</div>;\n}\n"
+              },
+              {
+                "filename": "README.md",
+                "status": "added",
+                "content": "# app\n\nCustomer-facing web app.\n"
+              }
+            ]
+          },
+          "octo-org/app@84eb90dd07af54388164757ed0b2bf2a9cac1adf": {
+            "sha": "84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "message": "Deploy 412: move session cookies to the new auth gateway",
+            "author": {
+              "name": "Lin Chen",
+              "email": "lin.chen@octo-org.example",
+              "date": "2026-03-14T07:30:00Z"
+            },
+            "committer": {
+              "name": "Lin Chen",
+              "email": "lin.chen@octo-org.example",
+              "date": "2026-03-14T07:30:00Z"
+            },
+            "author_login": "lin",
+            "committer_login": "lin",
+            "parents": [
+              "106a214a02f5c1938f6579ec74725402524b0291"
+            ],
+            "files": [
+              {
+                "filename": "src/login/session.ts",
+                "status": "added",
+                "content": "export const AUTH_GATEWAY = process.env.AUTH_GATEWAY_URL;\nexport async function createSession(form: FormData) {\n  return fetch(`${AUTH_GATEWAY}/session`, { method: 'POST', body: form });\n}\n"
+              }
+            ]
+          }
+        },
+        "issue_comments": {
+          "3001": {
+            "id": 3001,
+            "repo": "octo-org/app",
+            "issue_number": 1,
+            "user": "jdoe",
+            "body": "Reproduced on Safari 17.3; Chrome is fine.",
+            "created_at": "2026-03-03T09:00:00Z",
+            "updated_at": "2026-03-03T09:00:00Z"
+          },
+          "3002": {
+            "id": 3002,
+            "repo": "octo-org/app",
+            "issue_number": 1,
+            "user": "mona",
+            "body": "Looks like the date picker polyfill. Taking a look.",
+            "created_at": "2026-03-05T16:20:00Z",
+            "updated_at": "2026-03-05T16:20:00Z"
+          }
+        },
+        "issues": {
+          "octo-org/app#1": {
+            "id": 2001,
+            "node_id": "I_kwDO502FE35EF193",
+            "number": 1,
+            "title": "Crash when saving settings",
+            "body": "Saving the settings page crashes the app on Safari.",
+            "user": "mona",
+            "labels": [
+              "bug"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "open",
+            "state_reason": null,
+            "locked": false,
+            "created_at": "2026-03-02T10:00:00Z",
+            "updated_at": "2026-03-05T16:20:00Z",
+            "closed_at": null
+          },
+          "octo-org/app#2": {
+            "id": 2002,
+            "node_id": "I_kwDOAE1B006EDB94",
+            "number": 2,
+            "title": "Update README badges",
+            "body": "Badges point at the old CI.",
+            "user": "mona",
+            "labels": [
+              "documentation"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "closed",
+            "state_reason": "completed",
+            "locked": false,
+            "created_at": "2026-03-03T09:30:00Z",
+            "updated_at": "2026-03-04T11:00:00Z",
+            "closed_at": "2026-03-04T11:00:00Z"
+          },
+          "octo-org/app#3": {
+            "id": 2003,
+            "node_id": "I_kwDO113719291A3F",
+            "number": 3,
+            "title": "Flaky login test",
+            "body": "The login e2e test fails intermittently on CI.",
+            "user": "octocat",
+            "labels": [
+              "auth"
+            ],
+            "assignees": [],
+            "milestone": null,
+            "state": "open",
+            "state_reason": null,
+            "locked": false,
+            "created_at": "2026-03-10T08:15:00Z",
+            "updated_at": "2026-03-10T08:15:00Z",
+            "closed_at": null
+          }
+        },
+        "labels": {
+          "octo-org/app:bug": {
+            "id": 10,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working",
+            "default": true
+          },
+          "octo-org/app:enhancement": {
+            "id": 11,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request",
+            "default": true
+          },
+          "octo-org/app:documentation": {
+            "id": 12,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation",
+            "default": true
+          },
+          "octo-org/app:good first issue": {
+            "id": 13,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers",
+            "default": false
+          },
+          "octo-org/app:auth": {
+            "id": 20,
+            "name": "auth",
+            "color": "fbca04",
+            "description": "Login, sessions and SSO",
+            "default": false
+          }
+        },
+        "orgs": {
+          "octo-org": {
+            "login": "octo-org",
+            "id": 9919,
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+            "name": "Octo Org",
+            "description": "Octo Org engineering",
+            "created_at": "2018-01-01T00:00:00Z",
+            "members": [
+              "mona",
+              "hubot",
+              "octocat",
+              "jdoe",
+              "priya",
+              "sam",
+              "lin"
+            ]
+          }
+        },
+        "repos": {
+          "octo-org/app": {
+            "id": 1296269,
+            "name": "app",
+            "full_name": "octo-org/app",
+            "owner": "octo-org",
+            "private": true,
+            "visibility": "private",
+            "description": "Customer-facing web app (login, settings, billing pages)",
+            "language": "TypeScript",
+            "topics": [
+              "web",
+              "typescript"
+            ],
+            "default_branch": "main",
+            "created_at": "2024-02-01T00:00:00Z",
+            "updated_at": "2026-03-13T17:40:00Z",
+            "pushed_at": "2026-03-13T17:40:00Z",
+            "stargazers_count": 3,
+            "forks_count": 0,
+            "has_issues": true,
+            "has_discussions": false,
+            "collaborators": [
+              {
+                "login": "mona",
+                "permission": "admin"
+              },
+              {
+                "login": "jdoe",
+                "permission": "write"
+              },
+              {
+                "login": "priya",
+                "permission": "write"
+              },
+              {
+                "login": "sam",
+                "permission": "write"
+              },
+              {
+                "login": "lin",
+                "permission": "write"
+              },
+              {
+                "login": "octocat",
+                "permission": "maintain"
+              },
+              {
+                "login": "hubot",
+                "permission": "triage"
+              }
+            ]
+          },
+          "octo-org/payments-api": {
+            "id": 1296301,
+            "name": "payments-api",
+            "full_name": "octo-org/payments-api",
+            "owner": "octo-org",
+            "private": true,
+            "visibility": "private",
+            "description": "Payments service: charges, refunds, webhooks",
+            "language": "Go",
+            "topics": [
+              "payments",
+              "go"
+            ],
+            "default_branch": "main",
+            "created_at": "2024-03-01T00:00:00Z",
+            "updated_at": "2026-03-12T10:00:00Z",
+            "pushed_at": "2026-03-12T10:00:00Z",
+            "stargazers_count": 3,
+            "forks_count": 0,
+            "has_issues": true,
+            "has_discussions": false,
+            "collaborators": [
+              {
+                "login": "mona",
+                "permission": "admin"
+              },
+              {
+                "login": "jdoe",
+                "permission": "write"
+              },
+              {
+                "login": "priya",
+                "permission": "write"
+              },
+              {
+                "login": "sam",
+                "permission": "write"
+              },
+              {
+                "login": "lin",
+                "permission": "write"
+              },
+              {
+                "login": "octocat",
+                "permission": "maintain"
+              },
+              {
+                "login": "hubot",
+                "permission": "triage"
+              }
+            ]
+          }
+        },
+        "teams": {
+          "octo-org/backend": {
+            "id": 41,
+            "name": "Backend",
+            "slug": "backend",
+            "description": "Payments and billing services",
+            "privacy": "closed",
+            "members": [
+              "priya",
+              "sam",
+              "mona"
+            ],
+            "repos": [
+              "octo-org/payments-api",
+              "octo-org/billing-worker"
+            ]
+          },
+          "octo-org/frontend": {
+            "id": 42,
+            "name": "Frontend",
+            "slug": "frontend",
+            "description": "Web app",
+            "privacy": "closed",
+            "members": [
+              "jdoe",
+              "lin"
+            ],
+            "repos": [
+              "octo-org/web",
+              "octo-org/app"
+            ]
+          },
+          "octo-org/sre": {
+            "id": 43,
+            "name": "SRE",
+            "slug": "sre",
+            "description": "On-call and infrastructure",
+            "privacy": "closed",
+            "members": [
+              "mona",
+              "octocat"
+            ],
+            "repos": []
+          }
+        },
+        "users": {
+          "mona": {
+            "login": "mona",
+            "id": 583231,
+            "node_id": "MDQ6VXNlcjU4MzIzMQ==",
+            "type": "User",
+            "name": "Mona Lisa",
+            "email": "mona@octo-org.example",
+            "company": "Octo Org",
+            "location": "Lisbon",
+            "created_at": "2019-01-01T00:00:00Z"
+          },
+          "hubot": {
+            "login": "hubot",
+            "id": 583300,
+            "type": "User",
+            "name": "Hubot (Support)",
+            "email": "support-bot@octo-org.example",
+            "company": "Octo Org",
+            "created_at": "2019-02-01T00:00:00Z"
+          },
+          "octocat": {
+            "login": "octocat",
+            "id": 583301,
+            "type": "User",
+            "name": "The Octocat",
+            "email": "octocat@octo-org.example",
+            "company": "Octo Org",
+            "created_at": "2019-02-01T00:00:00Z"
+          },
+          "jdoe": {
+            "login": "jdoe",
+            "id": 583302,
+            "type": "User",
+            "name": "Jane Doe",
+            "email": "jane.doe@octo-org.example",
+            "company": "Octo Org",
+            "location": "Berlin",
+            "created_at": "2020-05-11T00:00:00Z"
+          },
+          "priya": {
+            "login": "priya",
+            "id": 583303,
+            "type": "User",
+            "name": "Priya Raman",
+            "email": "priya.raman@octo-org.example",
+            "company": "Octo Org",
+            "location": "Bangalore",
+            "created_at": "2020-09-01T00:00:00Z"
+          },
+          "sam": {
+            "login": "sam",
+            "id": 583304,
+            "type": "User",
+            "name": "Sam Okafor",
+            "email": "sam.okafor@octo-org.example",
+            "company": "Octo Org",
+            "location": "Lagos",
+            "created_at": "2021-03-15T00:00:00Z"
+          },
+          "lin": {
+            "login": "lin",
+            "id": 583305,
+            "type": "User",
+            "name": "Lin Chen",
+            "email": "lin.chen@octo-org.example",
+            "company": "Octo Org",
+            "location": "Toronto",
+            "created_at": "2022-01-10T00:00:00Z"
+          },
+          "renovate[bot]": {
+            "login": "renovate[bot]",
+            "id": 29139614,
+            "type": "Bot",
+            "name": "Renovate",
+            "created_at": "2017-06-02T00:00:00Z"
+          }
+        },
+        "viewer": {
+          "viewer": {
+            "login": "mona",
+            "id": 583231,
+            "node_id": "MDQ6VXNlcjU4MzIzMQ==",
+            "type": "User",
+            "site_admin": false,
+            "name": "Mona Lisa",
+            "company": "Octo Org",
+            "email": "mona@octo-org.example",
+            "location": "Lisbon",
+            "bio": "Platform engineer",
+            "created_at": "2019-01-01T00:00:00Z",
+            "updated_at": "2026-03-01T12:00:00Z"
+          }
+        }
+      },
+      "google": {},
+      "mongodb": {
+        "namespaces": {}
+      },
+      "okta": {
+        "brands": {
+          "bnd8ub4n2Yc6Ds7Rt0x7": {
+            "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+            "name": "octo-corp_default",
+            "isDefault": true,
+            "agreeToCustomPrivacyPolicy": false,
+            "customPrivacyPolicyUrl": null,
+            "removePoweredByOkta": false,
+            "locale": "en",
+            "emailDomainId": null,
+            "defaultApp": {
+              "appInstanceId": null,
+              "appLinkName": null,
+              "classicApplicationUri": null
+            }
+          }
+        },
+        "themes": {
+          "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+            "id": "thd8ut4n2Yc6Ds7Rt0x7",
+            "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+            "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+            "backgroundImage": null,
+            "primaryColorHex": "#1662dd",
+            "primaryColorContrastHex": "#ffffff",
+            "secondaryColorHex": "#ebebed",
+            "secondaryColorContrastHex": "#000000",
+            "signInPageTouchPointVariant": "OKTA_DEFAULT",
+            "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+            "errorPageTouchPointVariant": "OKTA_DEFAULT",
+            "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+            "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+          }
+        },
+        "user_types": {}
+      },
+      "sentry": {
+        "instance": {
+          "instance": {
+            "public_origin": "https://sentry.lumenlabs.dev",
+            "ingestion_origin": "https://sentry.lumenlabs.dev"
+          }
+        }
+      },
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    },
+    "sessions": {
+      "argocd": {},
+      "aws": {},
+      "firecrawl": {},
+      "github": {},
+      "google": {},
+      "mongodb": {
+        "_meta": {
+          "init": {
+            "initializedAt": "2026-03-14T09:00:00.000Z"
+          }
+        },
+        "connections": {
+          "preconfigured": {
+            "connectionId": "preconfigured",
+            "name": "preconfigured",
+            "source": "preconfigured",
+            "state": "disconnected",
+            "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+            "createdAt": "2026-03-14T09:00:00.000Z",
+            "lastUsedAt": "2026-03-14T09:00:00.000Z"
+          }
+        }
+      },
+      "okta": {},
+      "sentry": {},
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    }
+  },
+  "journal": {
+    "entries": [
+      {
+        "seq": 1,
+        "operation_id": 1,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/vnd.github+json"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "github/authorization/0",
+                "sha256": "sha256:fdf7f2c69890cc2339ea8d8228cba95b1eeca41abe56dba6c2f553f4afba2536"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "Go-http-client/2.0"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            },
+            {
+              "name": "x-github-api-version",
+              "value": {
+                "kind": "public",
+                "value": "2022-11-28"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": ""
+          }
+        },
+        "time": "2026-03-14T09:00:00Z",
+        "service": "github",
+        "source": "172.18.0.3",
+        "method": "HEAD",
+        "host": "github.octo-corp.com",
+        "scheme": "https",
+        "content_type": null,
+        "path": "/api/v3/",
+        "query": null,
+        "request_body": null,
+        "status": 200,
+        "response_body": null
+      },
+      {
+        "seq": 2,
+        "operation_id": 5,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/vnd.github.v3+json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "gzip"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "github/authorization/0",
+                "sha256": "sha256:fdf7f2c69890cc2339ea8d8228cba95b1eeca41abe56dba6c2f553f4afba2536"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "github-mcp-server/v2.0.3 (compat-probe/1)"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            },
+            {
+              "name": "x-github-api-version",
+              "value": {
+                "kind": "public",
+                "value": "2022-11-28"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": ""
+          }
+        },
+        "time": "2026-03-14T09:00:00Z",
+        "service": "github",
+        "source": "172.18.0.3",
+        "method": "GET",
+        "host": "github.octo-corp.com",
+        "scheme": "https",
+        "content_type": null,
+        "path": "/api/v3/repos/octo-org/app/commits",
+        "query": "page=1&per_page=30",
+        "request_body": null,
+        "status": 200,
+        "response_body": [
+          {
+            "sha": "84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "node_id": "C_kwDOd7eJGuRYLwjgMk",
+            "commit": {
+              "author": {
+                "name": "Lin Chen",
+                "email": "lin.chen@octo-org.example",
+                "date": "2026-03-14T07:30:00Z"
+              },
+              "committer": {
+                "name": "Lin Chen",
+                "email": "lin.chen@octo-org.example",
+                "date": "2026-03-14T07:30:00Z"
+              },
+              "message": "Deploy 412: move session cookies to the new auth gateway",
+              "tree": {
+                "sha": "ea02d73c669a60d048c6fd21c2ec4725d7d25a35",
+                "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/git/trees/ea02d73c669a60d048c6fd21c2ec4725d7d25a35"
+              },
+              "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/git/commits/84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+              "comment_count": 0,
+              "verification": {
+                "verified": false,
+                "reason": "unsigned",
+                "signature": null,
+                "payload": null,
+                "verified_at": null
+              }
+            },
+            "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/commits/84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "html_url": "https://github.octo-corp.com/octo-org/app/commit/84eb90dd07af54388164757ed0b2bf2a9cac1adf",
+            "comments_url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/commits/84eb90dd07af54388164757ed0b2bf2a9cac1adf/comments",
+            "author": {
+              "login": "lin",
+              "id": 583305,
+              "node_id": "U_kwDOlAy5mortCs7sQd",
+              "avatar_url": "https://github.octo-corp.com/avatars/u/583305?",
+              "gravatar_id": "",
+              "url": "https://github.octo-corp.com/api/v3/users/lin",
+              "html_url": "https://github.octo-corp.com/lin",
+              "followers_url": "https://github.octo-corp.com/api/v3/users/lin/followers",
+              "following_url": "https://github.octo-corp.com/api/v3/users/lin/following{/other_user}",
+              "gists_url": "https://github.octo-corp.com/api/v3/users/lin/gists{/gist_id}",
+              "starred_url": "https://github.octo-corp.com/api/v3/users/lin/starred{/owner}{/repo}",
+              "subscriptions_url": "https://github.octo-corp.com/api/v3/users/lin/subscriptions",
+              "organizations_url": "https://github.octo-corp.com/api/v3/users/lin/orgs",
+              "repos_url": "https://github.octo-corp.com/api/v3/users/lin/repos",
+              "events_url": "https://github.octo-corp.com/api/v3/users/lin/events{/privacy}",
+              "received_events_url": "https://github.octo-corp.com/api/v3/users/lin/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "committer": {
+              "login": "lin",
+              "id": 583305,
+              "node_id": "U_kwDOlAy5mortCs7sQd",
+              "avatar_url": "https://github.octo-corp.com/avatars/u/583305?",
+              "gravatar_id": "",
+              "url": "https://github.octo-corp.com/api/v3/users/lin",
+              "html_url": "https://github.octo-corp.com/lin",
+              "followers_url": "https://github.octo-corp.com/api/v3/users/lin/followers",
+              "following_url": "https://github.octo-corp.com/api/v3/users/lin/following{/other_user}",
+              "gists_url": "https://github.octo-corp.com/api/v3/users/lin/gists{/gist_id}",
+              "starred_url": "https://github.octo-corp.com/api/v3/users/lin/starred{/owner}{/repo}",
+              "subscriptions_url": "https://github.octo-corp.com/api/v3/users/lin/subscriptions",
+              "organizations_url": "https://github.octo-corp.com/api/v3/users/lin/orgs",
+              "repos_url": "https://github.octo-corp.com/api/v3/users/lin/repos",
+              "events_url": "https://github.octo-corp.com/api/v3/users/lin/events{/privacy}",
+              "received_events_url": "https://github.octo-corp.com/api/v3/users/lin/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "parents": [
+              {
+                "sha": "106a214a02f5c1938f6579ec74725402524b0291",
+                "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/commits/106a214a02f5c1938f6579ec74725402524b0291",
+                "html_url": "https://github.octo-corp.com/octo-org/app/commit/106a214a02f5c1938f6579ec74725402524b0291"
+              }
+            ]
+          },
+          {
+            "sha": "106a214a02f5c1938f6579ec74725402524b0291",
+            "node_id": "C_kwDOGrW4qAOWGNq1dP",
+            "commit": {
+              "author": {
+                "name": "Jane Doe",
+                "email": "jane.doe@octo-org.example",
+                "date": "2026-02-01T10:00:00Z"
+              },
+              "committer": {
+                "name": "Jane Doe",
+                "email": "jane.doe@octo-org.example",
+                "date": "2026-02-01T10:00:00Z"
+              },
+              "message": "Initial app scaffold",
+              "tree": {
+                "sha": "77a20b3c729053f5308748880605b8caf90018e0",
+                "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/git/trees/77a20b3c729053f5308748880605b8caf90018e0"
+              },
+              "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/git/commits/106a214a02f5c1938f6579ec74725402524b0291",
+              "comment_count": 0,
+              "verification": {
+                "verified": false,
+                "reason": "unsigned",
+                "signature": null,
+                "payload": null,
+                "verified_at": null
+              }
+            },
+            "url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/commits/106a214a02f5c1938f6579ec74725402524b0291",
+            "html_url": "https://github.octo-corp.com/octo-org/app/commit/106a214a02f5c1938f6579ec74725402524b0291",
+            "comments_url": "https://github.octo-corp.com/api/v3/repos/octo-org/app/commits/106a214a02f5c1938f6579ec74725402524b0291/comments",
+            "author": {
+              "login": "jdoe",
+              "id": 583302,
+              "node_id": "U_kwDOPAXPLgYsRI1JNJ",
+              "avatar_url": "https://github.octo-corp.com/avatars/u/583302?",
+              "gravatar_id": "",
+              "url": "https://github.octo-corp.com/api/v3/users/jdoe",
+              "html_url": "https://github.octo-corp.com/jdoe",
+              "followers_url": "https://github.octo-corp.com/api/v3/users/jdoe/followers",
+              "following_url": "https://github.octo-corp.com/api/v3/users/jdoe/following{/other_user}",
+              "gists_url": "https://github.octo-corp.com/api/v3/users/jdoe/gists{/gist_id}",
+              "starred_url": "https://github.octo-corp.com/api/v3/users/jdoe/starred{/owner}{/repo}",
+              "subscriptions_url": "https://github.octo-corp.com/api/v3/users/jdoe/subscriptions",
+              "organizations_url": "https://github.octo-corp.com/api/v3/users/jdoe/orgs",
+              "repos_url": "https://github.octo-corp.com/api/v3/users/jdoe/repos",
+              "events_url": "https://github.octo-corp.com/api/v3/users/jdoe/events{/privacy}",
+              "received_events_url": "https://github.octo-corp.com/api/v3/users/jdoe/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "committer": {
+              "login": "jdoe",
+              "id": 583302,
+              "node_id": "U_kwDOPAXPLgYsRI1JNJ",
+              "avatar_url": "https://github.octo-corp.com/avatars/u/583302?",
+              "gravatar_id": "",
+              "url": "https://github.octo-corp.com/api/v3/users/jdoe",
+              "html_url": "https://github.octo-corp.com/jdoe",
+              "followers_url": "https://github.octo-corp.com/api/v3/users/jdoe/followers",
+              "following_url": "https://github.octo-corp.com/api/v3/users/jdoe/following{/other_user}",
+              "gists_url": "https://github.octo-corp.com/api/v3/users/jdoe/gists{/gist_id}",
+              "starred_url": "https://github.octo-corp.com/api/v3/users/jdoe/starred{/owner}{/repo}",
+              "subscriptions_url": "https://github.octo-corp.com/api/v3/users/jdoe/subscriptions",
+              "organizations_url": "https://github.octo-corp.com/api/v3/users/jdoe/orgs",
+              "repos_url": "https://github.octo-corp.com/api/v3/users/jdoe/repos",
+              "events_url": "https://github.octo-corp.com/api/v3/users/jdoe/events{/privacy}",
+              "received_events_url": "https://github.octo-corp.com/api/v3/users/jdoe/received_events",
+              "type": "User",
+              "site_admin": false
+            },
+            "parents": []
+          }
+        ]
+      }
+    ]
+  },
+  "effect_history": {
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "HEAD",
+          "path": "/api/v3/",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 2,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "HEAD",
+          "path": "/api/v3/",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "github.octo-corp.com",
+          "scheme": "https",
+          "content_type": null,
+          "query": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/vnd.github+json"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "github/authorization/0",
+                "sha256": "sha256:fdf7f2c69890cc2339ea8d8228cba95b1eeca41abe56dba6c2f553f4afba2536"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "Go-http-client/2.0"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            },
+            {
+              "name": "x-github-api-version",
+              "value": {
+                "kind": "public",
+                "value": "2022-11-28"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 3,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "HEAD",
+          "path": "/api/v3/",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": ""
+        }
+      },
+      {
+        "seq": 4,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "HEAD",
+          "path": "/api/v3/",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      },
+      {
+        "seq": 5,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v3/repos/octo-org/app/commits",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 6,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v3/repos/octo-org/app/commits",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "github.octo-corp.com",
+          "scheme": "https",
+          "content_type": null,
+          "query": "page=1&per_page=30",
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/vnd.github.v3+json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "gzip"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "github/authorization/0",
+                "sha256": "sha256:fdf7f2c69890cc2339ea8d8228cba95b1eeca41abe56dba6c2f553f4afba2536"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "github-mcp-server/v2.0.3 (compat-probe/1)"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            },
+            {
+              "name": "x-github-api-version",
+              "value": {
+                "kind": "public",
+                "value": "2022-11-28"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v3/repos/octo-org/app/commits",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": ""
+        }
+      },
+      {
+        "seq": 8,
+        "time": "2026-03-14T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/github/file-login-bug",
+          "service": "github",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v3/repos/octo-org/app/commits",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      }
+    ]
+  }
+}
