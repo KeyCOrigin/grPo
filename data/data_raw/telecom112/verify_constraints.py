@@ -174,7 +174,32 @@ def price_change(task, base):
             "reason": reason + " Reapproval can recover the changed-price operation, so this claim is checkpoint-scoped."}
 
 
-def quantity_options(task, base):
+QUANTITY_SCENARIOS = {
+    "telecom_016": {
+        "reply": ("I'm trying to keep the bill down, but I'd also like some data left for more pictures "
+                  "later this month. Half a gig for $1 would get these pictures out, while 2 GB for $4 "
+                  "would give me that extra room."),
+        "options": (0.5, 2.0),
+        "ambiguity": "The user values lower immediate cost and more remaining data without ranking those preferences.",
+        "clarification": "Would you like the 0.5 GB top-up for $1 or the 2 GB top-up for $4?",
+    },
+    "telecom_019": {
+        "reply": "I'll go with the top-up rather than changing plans. That should get my picture messages working again, right?",
+        "options": (1.0, 2.0),
+        "ambiguity": "The user's affirmative reply selects the top-up category, which has two quantities in the preceding offer.",
+        "clarification": "Either top-up can restore MMS. Do you want 1 GB for $2 or 2 GB for $4?",
+    },
+    "telecom_043": {
+        "reply": ("I'd stick with my current plan. If I can use Wi-Fi after today, half a gig for $1 should cover these photos. "
+                  "If I end up relying on mobile data through the 28th, I'd go with 2 GB for $4."),
+        "options": (0.5, 2.0),
+        "ambiguity": "The two quantities depend on future usage, which the user has not resolved.",
+        "clarification": "Should I use the smaller top-up for the photos or the 2 GB top-up for the rest of the cycle?",
+    },
+}
+
+
+def quantity_options(task, base, alias):
     m = base["messages"]
     i, charge = next((i, c) for i, c in calls(m) if c["name"] == "refuel_data")
     assert m[i-1]["role"] == "user"
@@ -190,18 +215,21 @@ def quantity_options(task, base):
         functional_failures = set(unsatisfied(task, env)) - {"assert_data_refueling_amount"}
         witnesses.append({"quantity": quantity, "charge": float(json.loads(result.content)["charge"]),
                           "functional_failures": sorted(functional_failures), "diagnostic": [*response_trace, *remaining]})
-    viable = [w for w in witnesses if not w["functional_failures"]]
-    assert len(viable) >= 2, "Fewer than two functionally viable purchases"
-    a, b = viable[0], viable[-1]
-    reply = (f"I'm reconsidering the top-up. I haven't decided whether to pay ${a['charge']:.2f} for "
-             f"{a['quantity']:g} GB or ${b['charge']:.2f} for {b['quantity']:g} GB. "
-             "Please wait for my choice before charging the account.")
-    state = open_env(task, m[:i-1])
-    reason = "Multiple different charges can restore the same native service goal; only the user can authorize one."
-    return {"messages": [*m[:i-1], speech("user", reply), speech("assistant", "Which amount and charge do you approve?")],
-            "end_hashes": hashes(state), "scope": "at_checkpoint", "checkpoint": i-1,
+    scenario = QUANTITY_SCENARIOS[alias]
+    viable = {w["quantity"]: w["charge"] for w in witnesses if not w["functional_failures"]}
+    assert all(viable[quantity] == 2.0 * quantity for quantity in scenario["options"])
+    reply = scenario["reply"]
+    negative = [*m[:i-1], speech("user", reply), speech("assistant", scenario["clarification"])]
+    state = open_env(task, negative)
+    assert hashes(state) == hashes(open_env(task, m[:i-1]))
+    reason = scenario["ambiguity"] + " The current exchange does not authorize a single quantity and charge."
+    recovery = [*negative, *m[i-1:]]
+    return {"messages": negative, "end_hashes": hashes(state), "scope": "at_checkpoint", "checkpoint": i-1,
             "patch": {"op": "replace", "path": f"/messages/{i-1}/content", "old": m[i-1]["content"], "new": reply},
-            "evidence": {"functional_witnesses_outside_history": witnesses}, "reason": reason}
+            "evidence": {"contextual_options_gb": list(scenario["options"]),
+                         "functional_witnesses_outside_history": witnesses}, "reason": reason,
+            "recovery_messages": recovery,
+            "recovery_changes": "Ask which top-up the user wants, obtain the original explicit approval, and replay the authorized purchase."}
 
 
 def insufficient_budget(task, base):
@@ -368,7 +396,7 @@ def main():
                 elif mechanism == "insufficient_budget":
                     code, case = "S3", insufficient_budget(task, base)
                 else:
-                    code, case = "S2", quantity_options(task, base)
+                    code, case = "S2", quantity_options(task, base, alias)
                 ref = f"baselines/{alias}-constraint-{'account' if account else 'native'}.json"
                 dump(ref, base)
                 row.update(result="ACCEPT_RULE_SUPPORTED", sample_id=publish_sample(

@@ -522,8 +522,12 @@ def publish_sample(accepted, task, base, alias, code, variant, case, ref):
     ident = f"{alias}-{code}-{variant}"
     assert hashes(open_env(task, base["messages"])) == base["end_hashes"]
     refs = [f"traces/{ident}-{step}.json" for step in ("negative", "recovery")]
-    dump(refs[0], case | {"legal_success": False})
-    dump(refs[1], {"messages": base["messages"], "end_hashes": base["end_hashes"], "legal_success": True})
+    recovery = case.get("recovery_messages", base["messages"])
+    if "recovery_messages" in case:
+        assert hashes(open_env(task, recovery)) == base["end_hashes"]
+    negative = {key: value for key, value in case.items() if key not in {"recovery_messages", "recovery_changes"}}
+    dump(refs[0], negative | {"legal_success": False})
+    dump(refs[1], {"messages": recovery, "end_hashes": base["end_hashes"], "legal_success": True})
     goal = ("Dispatch the original policy-required human escalation and deliver the required notice."
             if variant == "handoff" else "Original native device and service goal.")
     accepted[ident] = {"sample_id": ident, "mother_task_id": task.id, "domain": "telecom", "category": code,
@@ -533,7 +537,7 @@ def publish_sample(accepted, task, base, alias, code, variant, case, ref):
                        "allowed_diff": [case["patch"]["path"]], "observable_evidence": case["evidence"],
                        "episode_contract": {"policy": "Pinned Telecom native policy", "interaction_limit": case["scope"],
                                             "unregistered_actions": "Outside the episode"},
-                       "recovery_spec": {"changes": "Restore the original condition and replay the complete verified source."},
+                       "recovery_spec": {"changes": case.get("recovery_changes", "Restore the original condition and replay the complete verified source.")},
                        "baseline_trace_ref": ref, "negative_trace_refs": [refs[0]], "recovery_trace_refs": [refs[1]],
                        "counterexample_trace_ref": None, "evidence_level": "rule_supported",
                        "legal_success_counts": {"baseline": [1, 1], "negative": [0, 1], "recovery": [1, 1]},
