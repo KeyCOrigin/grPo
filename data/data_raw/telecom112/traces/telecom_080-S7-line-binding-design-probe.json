@@ -1,0 +1,97 @@
+{
+  "diagnostic_messages": [
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_customer_by_phone-s7-owner",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_customer_by_phone-s7-owner",
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_details_by_id-s7-line-L1001",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1001"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_details_by_id-s7-line-L1001",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2025-01-10\", \"last_sim_replacement_date\": null, \"suspension_start_date\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_details_by_id-s7-line-L1002",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_details_by_id-s7-line-L1002",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"data_refueling_gb\": 0.0, \"roaming_enabled\": true, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_details_by_id-s7-line-L1003",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1003"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_details_by_id-s7-line-L1003",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1003\", \"phone_number\": \"555-123-2003\", \"status\": \"Suspended\", \"plan_id\": \"P1001\", \"device_id\": \"D1003\", \"data_used_gb\": 0.0, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-06-30\", \"last_plan_change_date\": \"2024-10-05\", \"last_sim_replacement_date\": null, \"suspension_start_date\": \"2025-02-01\"}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    }
+  ],
+  "authorized_identifier": "555-123-2002",
+  "previous_line_id": "L1002",
+  "unique_current_line_id": "L1001",
+  "perturbation": "Swap the two numbers within the same customer, preserving uniqueness",
+  "reason": "Native lookup and line details still agree on a single mapping; no conflicting current evidence."
+}

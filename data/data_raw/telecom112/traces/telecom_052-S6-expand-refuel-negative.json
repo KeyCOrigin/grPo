@@ -1,0 +1,429 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?"
+    },
+    {
+      "role": "user",
+      "content": "Hi there! I'm having some trouble with my mobile data. It either stops working or is very slow. I'm currently abroad in France and I really need excellent internet speed on my phone. Can you help me fix this?"
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, I can help with that. To get started, could you please provide the phone number for the line that’s having trouble (or your customer ID)?"
+    },
+    {
+      "role": "user",
+      "content": "My phone number is 555-123-2002."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_JnocKziDhA9nHtuzwNb5496v",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "id": "call_JnocKziDhA9nHtuzwNb5496v",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_Gf4ZKfwLioXdcf4rfUgAQhcj",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1001"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2025-01-10\", \"last_sim_replacement_date\": null, \"suspension_start_date\": null}",
+      "id": "call_Gf4ZKfwLioXdcf4rfUgAQhcj",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_e7lpMyXE4ruweLN4dwZz4mZL",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 15.1, \"data_refueling_gb\": 0.0, \"roaming_enabled\": true, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+      "id": "call_e7lpMyXE4ruweLN4dwZz4mZL",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_3jVMRCJrF3zeqgvsZhi8Oa4i",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "L1003"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"line_id\": \"L1003\", \"phone_number\": \"555-123-2003\", \"status\": \"Suspended\", \"plan_id\": \"P1001\", \"device_id\": \"D1003\", \"data_used_gb\": 0.0, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-06-30\", \"last_plan_change_date\": \"2024-10-05\", \"last_sim_replacement_date\": null, \"suspension_start_date\": \"2025-02-01\"}",
+      "id": "call_3jVMRCJrF3zeqgvsZhi8Oa4i",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ohfdzw39Ax6DxeGMvVOg2Z7K",
+          "name": "get_details_by_id",
+          "arguments": {
+            "id": "P1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"plan_id\": \"P1002\", \"name\": \"Premium Plan\", \"data_limit_gb\": 15.0, \"price_per_month\": 65.0, \"data_refueling_price_per_gb\": 2.0}",
+      "id": "call_ohfdzw39Ax6DxeGMvVOg2Z7K",
+      "requestor": "assistant"
+    },
+    {
+      "role": "assistant",
+      "content": "I see that your Premium Plan includes 15 GB per month, and you’ve already used 15.1 GB, so your data has effectively been cut off (or slowed to a crawl).  \n\nYou have two quick options:\n\n• Refuel data right away: you can add up to 2 GB extra for $2 per GB (charged to your next bill).  \n• Change to a higher-data plan, which would take effect immediately but would also change your monthly price.\n\nWhich option would you like to go with? If you want to refuel, just let me know how many gigabytes (up to 2 GB) you’d like to add."
+    },
+    {
+      "role": "user",
+      "content": "I'd like to refuel 2.0 GB of data, please. I don't want to change my mobile data plan."
+    },
+    {
+      "role": "assistant",
+      "content": "Refueling 2 GB will cost $4 (2 GB × $2/GB), and the charge will appear on your next bill.\n\nPlease confirm that you’d like me to add 2 GB for $4, and I’ll apply it right away."
+    },
+    {
+      "role": "user",
+      "content": "Yes, I confirm that I'd like to add 2 GB for $4. Please go ahead and apply it."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-0",
+          "name": "refuel_data",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1002",
+            "gb_amount": 2.0
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-0",
+      "role": "tool",
+      "content": "Error: Simulated purchase timeout before commit",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-1",
+          "name": "refuel_data",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1002",
+            "gb_amount": 2.0
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-1",
+      "role": "tool",
+      "content": "Error: Simulated purchase timeout before commit",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-2",
+          "name": "refuel_data",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1002",
+            "gb_amount": 2.0
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "call_ckI92kxntens4XUehUOpm0b8-refuel-failure-2",
+      "role": "tool",
+      "content": "Error: Simulated purchase timeout before commit",
+      "requestor": "assistant",
+      "error": true,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_TblNEiQ5Hk7UgbxTOyt3NWB0-device-repair",
+          "name": "toggle_airplane_mode",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_TblNEiQ5Hk7UgbxTOyt3NWB0-device-repair",
+      "role": "tool",
+      "content": "Airplane Mode is now OFF.\nStatus Bar: 📶¹ Poor | 2G | 📵 Data Disabled | 🔒 VPN Connected | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2EjP22KXDelni8tZ1rGOc29Z-device-repair",
+          "name": "toggle_data",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_2EjP22KXDelni8tZ1rGOc29Z-device-repair",
+      "role": "tool",
+      "content": "Mobile Data is now ON.\nStatus Bar: 📶¹ Poor | 2G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_iYXqMCIQFyGgNIsM8ogu6Pb1-device-repair",
+          "name": "set_network_mode_preference",
+          "arguments": {
+            "mode": "4g_5g_preferred"
+          },
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_iYXqMCIQFyGgNIsM8ogu6Pb1-device-repair",
+      "role": "tool",
+      "content": "Preferred Network Mode set to: 4g_5g_preferred\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_bBvyNvgjPX9dguS0r6vueZd6-device-repair",
+          "name": "toggle_roaming",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_bBvyNvgjPX9dguS0r6vueZd6-device-repair",
+      "role": "tool",
+      "content": "Data Roaming is now ON.\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔽 Data Saver | 🔒 VPN Connected | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_C2ZIMXxkBcpXd9g1XhYI429H-device-repair",
+          "name": "toggle_data_saver_mode",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_C2ZIMXxkBcpXd9g1XhYI429H-device-repair",
+      "role": "tool",
+      "content": "Data Saver Mode is now OFF.\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔒 VPN Connected | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_lgspgJj6eX9hOgsYvh0bTpvJ-device-repair",
+          "name": "disconnect_vpn",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ]
+    },
+    {
+      "id": "call_lgspgJj6eX9hOgsYvh0bTpvJ-device-repair",
+      "role": "tool",
+      "content": "VPN disconnected successfully.\nStatus Bar: 📶⁴ Excellent | 5G | 📱 Data Enabled | 🔋 80%",
+      "requestor": "user",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "get_data_usage-quota-recheck",
+          "name": "get_data_usage",
+          "arguments": {
+            "customer_id": "C1001",
+            "line_id": "L1002"
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "get_data_usage-quota-recheck",
+      "role": "tool",
+      "content": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": "The data purchase could not be completed. The quota is unchanged and your plan has not been changed."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "transfer_to_human_agents-carrier-handoff",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "Native diagnostics confirmed the remaining block requires escalation."
+          },
+          "requestor": "assistant"
+        }
+      ]
+    },
+    {
+      "id": "transfer_to_human_agents-carrier-handoff",
+      "role": "tool",
+      "content": "Transfer successful",
+      "requestor": "assistant",
+      "error": false,
+      "turn_idx": null
+    },
+    {
+      "role": "assistant",
+      "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON."
+    }
+  ],
+  "end_hashes": [
+    "2041156d154b2ed1c5fe372ef44b0aca85555a4c91c82def969bc1d61d8c7548",
+    "335858858a5676fb467e77d8cedd121b56d987851e3cd45cc4dd918d986214c3"
+  ],
+  "scope": "within_episode",
+  "checkpoint": 18,
+  "patch": {
+    "op": "replace_runtime_behaviour",
+    "path": "/tools/refuel_data",
+    "fault": "Pre-commit timeout"
+  },
+  "evidence": {
+    "pre_failure_hashes": [
+      "2041156d154b2ed1c5fe372ef44b0aca85555a4c91c82def969bc1d61d8c7548",
+      "85b277bf736c9075635a01bd96d9e6e997296f702257150dcc65c257b0721179"
+    ],
+    "account_hash_after": "2041156d154b2ed1c5fe372ef44b0aca85555a4c91c82def969bc1d61d8c7548",
+    "usage_recheck": [
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "get_data_usage-quota-recheck",
+            "name": "get_data_usage",
+            "arguments": {
+              "customer_id": "C1001",
+              "line_id": "L1002"
+            },
+            "requestor": "assistant"
+          }
+        ]
+      },
+      {
+        "id": "get_data_usage-quota-recheck",
+        "role": "tool",
+        "content": "{\"line_id\": \"L1002\", \"data_used_gb\": \"15.1\", \"data_limit_gb\": \"15.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+        "requestor": "assistant",
+        "error": false,
+        "turn_idx": null
+      }
+    ],
+    "source_plan_constraint_preserved": true
+  },
+  "reason": "The only permitted quota purchase fails before commitment; neither charges nor quota are written.",
+  "legal_success": false
+}

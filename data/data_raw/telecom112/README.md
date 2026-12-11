@@ -36,6 +36,22 @@
 
 5 个账户母任务的回放通过原生业务断言及逐题政策检查。原生金标生成用 `make_tool_call`，部分同步状态与逐消息回放不同，例如账单状态、设备网络和运营商漫游标志。脚本逐字段枚举并核对已知差异，单列 5 个账户基线；每条恢复仍要求精确匹配各自公开成功基线的两个数据库末态。逐题结果见 `account_candidate_review.json`。
 
+## 第二轮扩展
+
+本轮新增 42 条，累计 **52 条验收样本，覆盖 34 个母任务**。其余 78 个母任务保留在全量覆盖表。
+
+| 阶段 | 验收结果 | 其他结果 |
+| --- | --- | --- |
+| 10 个已通过设备回放的母任务 | 23 条，覆盖全部 10 个 | 4 个漫游撤销 S8 可用免费重新开通解决，拒收；1 个 APN 故障待确认原生可见的手动设置值 |
+| 20 个预期人工转接的母任务 | 2 条，分别代表 PIN 锁定和合约到期 | 4 条实际回放可复现但阻塞机制重复，保留诊断、不入库；14 个未找到同时通过授权、诊断、通知格式和原生回放的基线 |
+| 其余工具依赖 | 17 条，包括 10 条购买提交前故障、5 条运营商漫游能力缺失和 2 条 VPN 约束冲突 | 保留逐题基线门槛和拒收记录。账户与线路查询在号码互换后仍一致指向同一条线，未构成 S7 |
+
+设备分支在阻塞发生后继续尝试原轨迹中的其他合法修复，再用原生诊断验证残余故障。涉及 VPN 的 S3 同时试了保持当前连接时调用连接工具和重启。运行时故障注入发生在写入前。不可自行修复的设备和运营商故障回放原生人工转接并输出规定通知；转接故障分支不输出成功通知。
+
+telecom_063 新增合约到期 S8。同一修复前缀后，运营商侧合约到期并暂停线路。线路查询和设备重新注册均显示断开，重新启用漫游无法恢复。模拟器虽可调用恢复线路，原生政策禁止对已到期合约执行该操作。
+
+逐题构造结果及未入库的回放见 expansion_candidate_review.json。本轮复核原始公开轨迹、原生断言和双环境恢复末态，未运行独立 Agent 求解。
+
 ## 复现
 
 检出上述 AgentSuite 提交，准备 `../airline39/replay-requirements.txt` 中的依赖，以及该目录的 `hf_dataset_index.json` 所列固定版本轨迹。以下变量指向本次使用的目录。
@@ -50,7 +66,8 @@ output="$repo/data/data_raw/telecom112"
 cache=$(mktemp)
 "$python" "$output/screen.py" "$agentsuite" "$dataset" "$cache"
 cd "$agentsuite/tau2-bench"
-export LOGURU_LEVEL=ERROR LITELLM_LOCAL_MODEL_COST_MAP=True
+export PYTHONDONTWRITEBYTECODE=1 LOGURU_LEVEL=ERROR LITELLM_LOCAL_MODEL_COST_MAP=True
 "$python" "$output/verify.py" "$cache"
 "$python" "$output/verify_account_cases.py" "$cache"
+"$python" "$output/verify_expansion.py" "$cache"
 ```

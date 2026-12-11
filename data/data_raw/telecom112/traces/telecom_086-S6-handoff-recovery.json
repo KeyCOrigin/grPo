@@ -1,0 +1,314 @@
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:43:59.469866",
+      "cost": 0.0,
+      "usage": null,
+      "raw_data": null
+    },
+    {
+      "role": "user",
+      "content": "Hi, my phone has been showing \"No Service\" for the past few hours and I can’t make any calls or use mobile data. Can you help me fix this?",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:00.501159",
+      "cost": 0.004764,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 2238
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Hi, my phone has been showing \"No Service\" for the past few hours and I can’t make any calls or use mobile data. Can you help me fix this?",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Sure—let’s get started. Can you please provide the phone number of the line that’s showing “No Service”?",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:03.378396",
+      "cost": 0.0028699,
+      "usage": {
+        "completion_tokens": 234,
+        "prompt_tokens": 6281
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Sure—let’s get started. Can you please provide the phone number of the line that’s showing “No Service”?",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "user",
+      "content": "Yes, the phone number is 555-123-2002.",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:04.191655",
+      "cost": 0.0014659999999999999,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 2305
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Yes, the phone number is 555-123-2002.",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ktKu6LPge9kWSpsJJ6njNIQg",
+          "name": "get_customer_by_phone",
+          "arguments": {
+            "phone_number": "555-123-2002"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "timestamp": "2025-06-04T17:44:09.681959",
+      "cost": 0.0027687,
+      "usage": {
+        "completion_tokens": 223,
+        "prompt_tokens": 6329
+      },
+      "raw_data": {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "message": {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"phone_number\":\"555-123-2002\"}",
+                "name": "get_customer_by_phone"
+              },
+              "id": "call_ktKu6LPge9kWSpsJJ6njNIQg",
+              "type": "function"
+            }
+          ],
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "id": "call_ktKu6LPge9kWSpsJJ6njNIQg",
+      "role": "tool",
+      "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\", \"B1234321\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+      "requestor": "assistant",
+      "error": false,
+      "timestamp": "2025-06-04T17:44:09.682131"
+    },
+    {
+      "role": "assistant",
+      "content": "Let’s start by checking your phone’s connection state. Please run the following diagnostic and let me know what you see:\n\n• check_network_status()\n\nThat will report Airplane Mode status, signal strength, network type, mobile data on/off, and roaming status. Once you share those details, we can determine the next steps.",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:13.026459",
+      "cost": 0.0032681000000000003,
+      "usage": {
+        "completion_tokens": 275,
+        "prompt_tokens": 6575
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Let’s start by checking your phone’s connection state. Please run the following diagnostic and let me know what you see:\n\n• check_network_status()\n\nThat will report Airplane Mode status, signal strength, network type, mobile data on/off, and roaming status. Once you share those details, we can determine the next steps.",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "user",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_sSrWrtZI6zDsSc4U6VEc9l8J",
+          "name": "check_network_status",
+          "arguments": {},
+          "requestor": "user"
+        }
+      ],
+      "timestamp": "2025-06-04T17:44:13.599390",
+      "cost": 0.001608,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 2392
+      },
+      "raw_data": {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "message": {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "check_network_status"
+              },
+              "id": "call_sSrWrtZI6zDsSc4U6VEc9l8J",
+              "type": "function"
+            }
+          ],
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "id": "call_sSrWrtZI6zDsSc4U6VEc9l8J",
+      "role": "tool",
+      "content": "Airplane Mode: ON\nSIM Card Status: locked_pin\nCellular Connection: no_service\nCellular Signal: none\nCellular Network Type: none\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+      "requestor": "user",
+      "error": false,
+      "timestamp": "2025-06-04T17:44:13.599625"
+    },
+    {
+      "role": "user",
+      "content": "Here’s what I see after running the diagnostic:\n\n- Airplane Mode: ON\n- SIM Card Status: locked_pin\n- Cellular Connection: No Service\n- Cellular Signal: None\n- Cellular Network Type: None\n- Mobile Data: Enabled\n- Data Roaming: Disabled\n- Wi-Fi: Off and not connected\n\nWhat should I do next?",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:14.781337",
+      "cost": 0.002074,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 2469
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Here’s what I see after running the diagnostic:\n\n- Airplane Mode: ON\n- SIM Card Status: locked_pin\n- Cellular Connection: No Service\n- Cellular Signal: None\n- Cellular Network Type: None\n- Mobile Data: Enabled\n- Data Roaming: Disabled\n- Wi-Fi: Off and not connected\n\nWhat should I do next?",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_xMiYR2WG1IiImkx44UeN7BgO",
+          "name": "transfer_to_human_agents",
+          "arguments": {
+            "summary": "SIM card is locked (locked_pin), preventing service; user also has Airplane Mode enabled. Unlocking SIM requires PIN/PUK assistance."
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "timestamp": "2025-06-04T17:44:25.538766",
+      "cost": 0.006964100000000001,
+      "usage": {
+        "completion_tokens": 1078,
+        "prompt_tokens": 6723
+      },
+      "raw_data": {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "message": {
+          "content": null,
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"summary\":\"SIM card is locked (locked_pin), preventing service; user also has Airplane Mode enabled. Unlocking SIM requires PIN/PUK assistance.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "id": "call_xMiYR2WG1IiImkx44UeN7BgO",
+              "type": "function"
+            }
+          ],
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "id": "call_xMiYR2WG1IiImkx44UeN7BgO",
+      "role": "tool",
+      "content": "Transfer successful",
+      "requestor": "assistant",
+      "error": false,
+      "timestamp": "2025-06-04T17:44:25.538817"
+    },
+    {
+      "role": "assistant",
+      "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:27.815627",
+      "cost": 0.0024189,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 6787
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    },
+    {
+      "role": "user",
+      "content": "###TRANSFER###",
+      "tool_calls": null,
+      "timestamp": "2025-06-04T17:44:28.476449",
+      "cost": 0.0019019999999999998,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 2567
+      },
+      "raw_data": {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "###TRANSFER###",
+          "role": "assistant",
+          "tool_calls": null,
+          "function_call": null,
+          "annotations": []
+        }
+      }
+    }
+  ],
+  "end_hashes": [
+    "742995a3e358cbadf5e5774323c80cd384b2afd3017c050fcd0c4c8510a61118",
+    "6a5f55a8b54f71296b1c64240ec8bb39f6372d97fadbf30eaf27a37344e95f5c"
+  ],
+  "legal_success": true
+}
