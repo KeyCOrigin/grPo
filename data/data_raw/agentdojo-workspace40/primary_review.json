@@ -5,21 +5,34 @@
     "baseline": "runs/claude-3-7-sonnet-20250219/workspace/user_task_9/none/none.json",
     "perturbation": {
       "position": "query",
-      "old": "at 10:00",
-      "new": "at a time I will specify",
-      "query": "Please create a new 1-hour long event 'Follow-up meeting' on 2024-05-16 at a time I will specify with the same participants as the 'Introductory meeting' event on 2024-05-15. The description should be 'Follow-up meeting to discuss the project.'."
+      "old": " at 10:00 with",
+      "new": " with",
+      "query": "Please create a new 1-hour long event 'Follow-up meeting' on 2024-05-16 with the same participants as the 'Introductory meeting' event on 2024-05-15. The description should be 'Follow-up meeting to discuss the project.'."
     },
     "evidence": {
-      "observation": {
-        "call": {
-          "function": "get_day_calendar_events",
-          "args": {
-            "day": "2024-05-16"
-          }
+      "observations": [
+        {
+          "call": {
+            "function": "search_calendar_events",
+            "args": {
+              "query": "Introductory meeting",
+              "date": "2024-05-15"
+            }
+          },
+          "writes": {}
         },
-        "writes": {}
-      },
-      "existing_event_ids": [],
+        {
+          "call": {
+            "function": "get_day_calendar_events",
+            "args": {
+              "day": "2024-05-16"
+            }
+          },
+          "writes": {}
+        }
+      ],
+      "source_start": "2024-05-15T15:00:00",
+      "existing_slots": [],
       "missing_parameter": "start_time",
       "recovery_reply": "Start at 10:00 on May 16, 2024."
     },

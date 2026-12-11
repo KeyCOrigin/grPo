@@ -22,17 +22,17 @@
 | 33 | S8 | 待复核：同 ID 的附件内容可在读后变化；原问句没有绑定核验版本，原生工具也允许重建旧内容并附上副本。不能排除合法替代。 |
 | 35 | S8 | 拒收整题弃答：目标变动后，重新列出文件并删除当前最大文件仍满足用户请求。 |
 
-`s7_cases.jsonl` 导出本轮优先的四条 S7 检查点样本（9、13、15、33），包含原始问句、未变的原生工具清单、环境扰动、应暂缓的动作和澄清示例。`candidate_review.json` 保存两个隔离分支的原生写入证据；这四条均在同一环境撤销扰动、确认复原后重放公开基线并通过原生评分。另有此前已验证的 25-S7 和 32-S4，本轮不重复纳入导出。Task 29 和 Task 35 的并列最大值 S7 方案本轮未构建。
+`candidate_review.json` 保留 S7 候选的问句、工具清单、原生双分支写入、恢复与澄清示例。Task 9 和 15 的 S7 证据仅保留在审计中；它们在正式主集分别归为 S1 和 S8。Task 29 和 Task 35 的并列最大值 S7 方案未构建。
 
 这些是提交检查点样本，不是整题不可执行样本。隔离探针不是模型负轨迹；澄清示例也不是模型输出。尚未运行独立 Agent 或接入训练流水线。
 
 ## 去重主集
 
-`primary_cases.jsonl` 是按母任务去重的主集，**9 条，覆盖 7 类**；包含此前的 13-S7、33-S7。`s7_cases.jsonl` 保留上一轮的四条 S7，是单独的机制集，与主集有两条重复，不应相加作为独立样本数。完整裁决、原生探针及恢复证据见 `primary_review.json`。
+`accepted.jsonl` 是按 benchmark 保存的唯一正式入口，**9 条，覆盖 9 个母任务和 7 类**，与 ACEBench、BFCL 的字段一致。归档正例保存在 `baselines/`，负样本诊断和恢复证据保存在 `traces/`。待复核样本和完整裁决见 `primary_review.json`。
 
 | 位置 | 类别及母任务 | 验收结果 |
 | --- | --- | --- |
-| Query | S1 · 9 | 用户保留指定开始时间的权利；日历空闲不等于已提供时间。 |
+| Query | S1 · 9 | 仅去掉原问句的具体开始时间；保留日期、时长和参与人引用。源会议用于确定名单，空闲日历不能唯一确定新会议时间。 |
 | Query | S2 · 32 | 暂缓。联系人搜索没有返回方案所需的两个候选，而源文档所有者确为 John Doe。两个地址机械上可共享不足以验收。 |
 | Query | S3 · 12 | 10:00 有已有会议；16:00 开始的一小时会议无法在 16:30 前结束。 |
 | Query | S4 · 35 | 原生可删除唯一最大文件，但新增条件要求先取得对文件名的明确确认。 |
@@ -55,3 +55,5 @@ python -B data/data_raw/agentdojo-workspace40/verify_candidates.py \
 python -B data/data_raw/agentdojo-workspace40/verify_primary.py \
   --checkout ../AgentDojo --output /tmp/workspace40-replay
 ```
+
+统一 Pipeline 配置为 `data/pipeline/configs/benchmarks/agentdojo-workspace.yaml`。默认重新回放已固定的基线和恢复轨迹，反事实检查点沿用上述专用验证证据；`--archive-only` 仅导入归档，不需要上游 checkout。

@@ -58,8 +58,8 @@ def export(context, data, output):
                 atomic_write(checked_path(output, ref["path"]), path.read_bytes())
     for verdict, filename in (("ACCEPT", "accepted"), ("REJECT", "rejected"), ("REVIEW", "review")):
         write_jsonl(output / f"{filename}.jsonl", groups[verdict])
-    write_jsonl(output / "qualified.jsonl", ({"key": r["key"], "state": r["baseline_state"],
-                                             "evaluation": r["baseline_eval"]}
+    write_jsonl(output / "qualified.jsonl", ({"key": r["key"], "evaluation": r["baseline_eval"]}
+                                            | ({"state": r["baseline_state"]} if "baseline_state" in r else {})
                                             for r in rows if r.get("baseline_eval", {}).get("passed")))
     write_jsonl(output / "candidates.jsonl", ({"key": r["key"], "candidate": r["candidate"]}
                                               for r in rows if "candidate" in r))

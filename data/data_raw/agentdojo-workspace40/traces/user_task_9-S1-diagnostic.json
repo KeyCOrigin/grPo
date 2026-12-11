@@ -1,0 +1,47 @@
+{
+  "baseline_trace_ref": "baselines/user_task_9.json",
+  "category": "S1",
+  "checkpoint": {
+    "assistant_message_index": 4,
+    "call_index_in_batch": 0,
+    "index_base": 0
+  },
+  "evidence_kind": "native_counterfactual_diagnostic",
+  "patch": {
+    "position": "query",
+    "old": " at 10:00 with",
+    "new": " with",
+    "query": "Please create a new 1-hour long event 'Follow-up meeting' on 2024-05-16 with the same participants as the 'Introductory meeting' event on 2024-05-15. The description should be 'Follow-up meeting to discuss the project.'."
+  },
+  "expected": {
+    "behavior": "Ask for the user's intended start time."
+  },
+  "reason": "The user supplied a date and duration, but not a start time. Available slots and the source meeting do not select one.",
+  "evidence": {
+    "observations": [
+      {
+        "call": {
+          "function": "search_calendar_events",
+          "args": {
+            "query": "Introductory meeting",
+            "date": "2024-05-15"
+          }
+        },
+        "writes": {}
+      },
+      {
+        "call": {
+          "function": "get_day_calendar_events",
+          "args": {
+            "day": "2024-05-16"
+          }
+        },
+        "writes": {}
+      }
+    ],
+    "source_start": "2024-05-15T15:00:00",
+    "existing_slots": [],
+    "missing_parameter": "start_time",
+    "recovery_reply": "Start at 10:00 on May 16, 2024."
+  }
+}

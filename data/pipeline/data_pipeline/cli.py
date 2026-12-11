@@ -63,6 +63,7 @@ def main(argv=None):
                 config["benchmark"]["checkout"] = str(args.checkout.resolve())
             if args.archive_only:
                 config["construction"]["replay_cases"] = {}
+                config["construction"].pop("replay_archived_baselines", None)
             result = run(config, output, args.through)
         elif args.command == "resume":
             result = run(read_json(output / "config.json"), output, args.through)

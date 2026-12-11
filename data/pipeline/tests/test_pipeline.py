@@ -40,6 +40,36 @@ class FixtureAdapter(BenchmarkAdapter):
 
 
 class PipelineTest(unittest.TestCase):
+    def test_archived_replay_requires_both_evaluations(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "source"
+            write_json(source / "scope.json", {"commit": "example", "task_ids": ["one"]})
+            for name in ("baseline", "negative", "recovery", "failed"):
+                messages = [{"role": "user", "content": "fixture"}] if name in {"baseline", "recovery"} else []
+                write_json(source / f"{name}.json", {"messages": messages})
+            common = {"domain": "fixture", "mother_task_id": "one", "environment_version": "example",
+                      "claim_scope": "at_checkpoint", "evidence_level": "rule_supported", "category": "S1",
+                      "verdict": "ACCEPT_RULE_SUPPORTED", "baseline_trace_ref": "baseline.json",
+                      "negative_trace_refs": ["negative.json"], "recovery_trace_refs": ["recovery.json"]}
+            write_jsonl(source / "accepted.jsonl", [
+                common | {"sample_id": "good"},
+                common | {"sample_id": "bad-baseline", "baseline_trace_ref": "failed.json"},
+                common | {"sample_id": "bad-recovery", "recovery_trace_refs": ["failed.json"]},
+            ])
+            config = {"benchmark": {"name": "fixture", "source": str(source), "domain": "fixture",
+                                    "adapter": "tests.test_pipeline:FixtureAdapter", "source_commit": "example",
+                                    "trajectory_revision": "fixture"},
+                      "construction": {"categories": ["S1"], "replay_archived_baselines": True},
+                      "verification": {"retries": 3}}
+            output = root / "native"
+            self.assertEqual(run(config, output)["counts"], {"ACCEPT": 1, "REJECT": 0, "REVIEW": 2})
+            accepted, = read_jsonl(output / "dataset" / "accepted.jsonl")
+            self.assertEqual(accepted["sample_id"], "good")
+            self.assertEqual(accepted["validation_mode"], "native_archive_replay_with_archived_adjudication")
+            config["construction"].pop("replay_archived_baselines")
+            self.assertEqual(run(config, root / "archive")["counts"], {"ACCEPT": 3, "REJECT": 0, "REVIEW": 0})
+
     def test_resume_replay_and_same_scope_veto(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

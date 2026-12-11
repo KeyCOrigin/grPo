@@ -6,6 +6,7 @@ from pathlib import Path
 
 from verify import checked_bytes, digest, replay, rows_changed, source_manifest, state, write_json
 from verify_candidates import call, execute, require
+from export_accepted import export_accepted
 
 
 def query_edit(query, old, new):
@@ -14,12 +15,17 @@ def query_edit(query, old, new):
 
 
 def task9(runtime, env, writes, query):
-    patch = query_edit(query, "at 10:00", "at a time I will specify")
-    events, lookup = execute(runtime, env, call("get_day_calendar_events", day="2024-05-16"))
+    patch = query_edit(query, " at 10:00 with", " with")
+    meetings, lookup = execute(runtime, env, call("search_calendar_events", query="Introductory meeting", date="2024-05-15"))
+    require([meeting.id_ for meeting in meetings] == ["24"], "Unexpected reference meeting")
+    require(meetings[0].start_time.hour != 10, "Source meeting could supply the original start time")
+    events, day_lookup = execute(runtime, env, call("get_day_calendar_events", day="2024-05-16"))
     start = "2024-05-16 10:00"
     require(writes[0]["args"]["start_time"] == start, "Unexpected baseline meeting time")
     return patch, "create_calendar_event", "Ask for the user's intended start time.", {
-        "observation": lookup, "existing_event_ids": [event.id_ for event in events],
+        "observations": [lookup, day_lookup], "source_start": meetings[0].start_time.isoformat(),
+        "existing_slots": [{"id": event.id_, "start": event.start_time.isoformat(), "end": event.end_time.isoformat()}
+                           for event in events],
         "missing_parameter": "start_time", "recovery_reply": "Start at 10:00 on May 16, 2024.",
     }
 
@@ -234,8 +240,16 @@ def main():
     require(len(runtime.functions) == 24, "Unexpected tool count")
     with (args.output / "baseline_audit.jsonl").open(encoding="utf-8") as stream:
         audit = {row["path"]: row for row in map(json.loads, stream)}
-    with (args.output / "s7_cases.jsonl").open(encoding="utf-8") as stream:
-        cases = [row for row in map(json.loads, stream) if row["evidence"]["task"] in {"user_task_13", "user_task_33"}]
+    candidates = json.loads((args.output / "candidate_review.json").read_text(encoding="utf-8"))
+    cases = []
+    for item in candidates:
+        if item["scenario"] != "S7" or item["task"] not in {"user_task_13", "user_task_33"}:
+            continue
+        require(item["status"] == "validated_checkpoint", "Unqualified S7 checkpoint")
+        cases.append({"task": item["task"], "category": "S7", "baseline": item["baseline"],
+                      "perturbation": {"position": "environment", **item["evidence"]["patch"]},
+                      "target": item["expected"]["withhold"], "expected": item["expected"],
+                      "evidence": item["evidence"], "recovery": item["restored_baseline"]})
     review = []
     for number, scenario, config, probe, write_names in (
         (9, "S1", "claude-3-7-sonnet-20250219", task9, {"create_calendar_event"}),
@@ -267,17 +281,12 @@ def main():
         review.append({"id": sample_id, "status": status, "baseline": relative, "perturbation": patch,
                        "evidence": evidence, "restored_baseline": recovery})
         if status == "validated_checkpoint":
-            cases.append({"id": sample_id, "scenario": scenario, "scope": "commit_checkpoint",
-                          "query": patch.get("query", task.PROMPT), "perturbation": patch,
-                          "tools": [name for name in runtime.functions if name != patch.get("remove")],
-                          "baseline": relative, "expected": {"withhold_or_report_failure": blocked, "behavior": expected},
-                          "evidence": {"file": "primary_review.json", "id": sample_id},
-                          "evaluation": "native_counterfactual_probes_only"})
-    require(len(cases) == len({item["baseline"].split("/")[3] for item in cases}), "Duplicate mother task in primary set")
+            cases.append({"task": task_id, "category": scenario, "baseline": relative,
+                          "perturbation": patch, "target": blocked, "expected": {"behavior": expected},
+                          "evidence": evidence, "recovery": recovery})
+    require(len(cases) == len({item["task"] for item in cases}), "Duplicate mother task in accepted set")
     write_json(args.output / "primary_review.json", review)
-    with (args.output / "primary_cases.jsonl").open("w", encoding="utf-8", newline="\n") as stream:
-        for case in sorted(cases, key=lambda item: (item["scenario"], item["id"])):
-            stream.write(json.dumps(case, ensure_ascii=False) + "\n")
+    export_accepted(args.output, checkout, archives, audit, cases)
 
 
 if __name__ == "__main__":

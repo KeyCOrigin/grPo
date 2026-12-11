@@ -248,7 +248,8 @@ def main():
         task_id = f"user_task_{number}"
         coverage[task_id] = Counter(record["status"] for record in records if record["task"] == task_id)
     scope = {
-        "benchmark": "agentdojo-workspace40", "upstream_commit": PIN, "suite": "workspace",
+        "benchmark": "agentdojo-workspace40", "commit": PIN, "suite": "workspace",
+        "task_ids": list(coverage),
         "tasks": 40, "tools": tools, "versions": VERSIONS, "archive_path_pattern": ARCHIVE_PATH.pattern,
         "configurations": sorted({record["configuration"] for record in records}),
         "archive_blobs_sha256": digest(archives), "source_blobs_sha256": digest(sources),
