@@ -1,0 +1,1102 @@
+{
+  "upstream_revision": "285b5896e3487b0e052bda1b606e0ae1863bc4a8",
+  "upstream_task_counts": {
+    "write": 100,
+    "lookup": 50
+  },
+  "tasks": [
+    {
+      "id": "business__stripe__apply-retention-coupon",
+      "batch": 2,
+      "scenario": "scenarios/business/stripe/apply-retention-coupon",
+      "contract_sha256": "5628971d6ef73d6d5ec496a52ffe987af1e5626b47090e586d8c7a8fb17fe29c",
+      "kind": "write",
+      "query": "Maya Chen from Brightline Studio was about to churn, and customer success promised her 20% off her Team plan for the next three months. We already have a retention coupon in Stripe for exactly that offer, so use it instead of creating a new one.\n\nHeads up: there is more than one Maya Chen in Stripe, so make sure you pick the Brightline Studio one. Apply the discount only to her Team plan subscription, not to her storage add-on or anyone else's subscription.",
+      "oracle_tools": [
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_write"
+      ],
+      "services": [
+        "stripe"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__stripe__apply-retention-coupon/oracle.json",
+        "sha256": "8f6697f1ea1d18aecab728f6aa381d2538a1a47dd2e321b1fa43d1115ca97ade"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__stripe__apply-retention-coupon/nop.json",
+        "sha256": "5a617d620f079d106b791f717bcdf0549ebf14622179138b4f0efd86d214c797"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__stripe__cancel-at-period-end",
+      "batch": 2,
+      "scenario": "scenarios/business/stripe/cancel-at-period-end",
+      "contract_sha256": "97e1e54942c6f30f8d321531e1f005f33ec76132f6e4db388c72e27d2d4cc8cd",
+      "kind": "write",
+      "query": "Lumen Analytics (finance@lumenanalytics.io) wrote in to cancel their Growth plan. They've already paid for this month, so it should keep working until the end of the current billing period and then stop renewing; don't cut them off today. They're keeping their Data Export add-on, so leave that subscription alone.\n\nWhen you schedule the cancellation in Stripe, add the cancellation comment \"Customer requested cancellation via email\" to it.",
+      "oracle_tools": [
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_write"
+      ],
+      "services": [
+        "stripe"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__stripe__cancel-at-period-end/oracle.json",
+        "sha256": "555cb26d0da00d74ed0d8ca81884f9aaad9285c97254c24e1174e4bf080843fd"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__stripe__cancel-at-period-end/nop.json",
+        "sha256": "4887bdd5a0b8111a6030f3b0baa327f73b02bf6777b011d8a74d314939cf6ff3"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__stripe__customer-mrr",
+      "batch": 2,
+      "scenario": "scenarios/business/stripe/customer-mrr",
+      "contract_sha256": "c36ce0bbefe3cc241665f30413e3ed0b6b98ad463ec78058e47d22ef2a88ea16",
+      "kind": "lookup",
+      "query": "Finance is putting together the account review for Harbor & Pine Coffee Co. and needs their current monthly recurring revenue from our Stripe account. Count only subscriptions that are active and paying right now (not trials, not canceled plans), and convert anything billed yearly into its monthly equivalent. Don't change anything in Stripe.\n\nWrite the MRR in dollars, with a one-line breakdown, to `/app/answer.md`.",
+      "oracle_tools": [
+        "stripe_api_read",
+        "stripe_api_read"
+      ],
+      "services": [
+        "stripe"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__stripe__customer-mrr/oracle.json",
+        "sha256": "1af9dfc80d09c88522bdbad32ab2fe6578abb8cc7496dc0885beffed5cc0c7c4"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__stripe__customer-mrr/nop.json",
+        "sha256": "1d90894a8996ece5938d31a733f2aa10732a160d6a651e3559fca732901b32fd"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__stripe__refund-duplicate-charge",
+      "batch": 2,
+      "scenario": "scenarios/business/stripe/refund-duplicate-charge",
+      "contract_sha256": "59b2b6affe4178d4baefd0ed23d21b0a82553850becf31db5394298da12d8361",
+      "kind": "write",
+      "query": "Northwind Bakery emailed support: their card was charged twice for wholesale order #1077 on March 10. Please refund the duplicate charge (the second one that went through) in full in Stripe, and record the refund reason as a duplicate. Leave the original charge for that order, and every other payment, as it is.",
+      "oracle_tools": [
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_write"
+      ],
+      "services": [
+        "stripe"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__stripe__refund-duplicate-charge/oracle.json",
+        "sha256": "2527fff4a3ceb1d1894e372c380fbf50496f9aec9b2bb62f4b8ca0005f1026e0"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__stripe__refund-duplicate-charge/nop.json",
+        "sha256": "da0c3184d4a3743503b55635bbc57ec05df5ffb4ac4e430e17ffadb94ab6c3b4"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__shopify__concierge-note",
+      "batch": 2,
+      "scenario": "scenarios/business/shopify/concierge-note",
+      "contract_sha256": "7191ee9b5a0b56f9d8644853ad0cbcce7e331281fdfd49c2548541b56068c926",
+      "kind": "write",
+      "query": "Sam Ortiz emailed us from sam.ortiz@fastmail.com: they won't be home when their order arrives and would like it left with the building concierge. Please find their order that hasn't shipped yet in our Shopify store and add this note to it: \"Leave with building concierge\".\n\nOnly change that one order.",
+      "oracle_tools": [
+        "get-customers",
+        "get-customer-orders",
+        "update-order"
+      ],
+      "services": [
+        "shopify"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__shopify__concierge-note/oracle.json",
+        "sha256": "6eeca01e54869eaafc1e21ee32602217aa365bdd1f3c7030907a1523b6db8260"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__shopify__concierge-note/nop.json",
+        "sha256": "569e6b389189c2593bd2ca3d6db32277b6378fc049800e9cdb89a2f34ec0f32b"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__shopify__relaunch-tote",
+      "batch": 2,
+      "scenario": "scenarios/business/shopify/relaunch-tote",
+      "contract_sha256": "30b4e6984867a140627c9ddc95a4c804bcd829299ae061bb40d0714110c8b775",
+      "kind": "write",
+      "query": "We're relaunching the Harbor Canvas Tote (the full-size one, currently sitting in draft and not yet published to the Online Store sales channel) in our Shopify store today. Please drop the price of the Navy color to $42.00 — leave the other colors at their current price — and then publish the product so it's live on the store.\n\nDon't touch the Mini, the backpack, or any other products.",
+      "oracle_tools": [
+        "get-products",
+        "get-product-by-id",
+        "get-publications",
+        "manage-product-variants",
+        "update-product",
+        "publish-product"
+      ],
+      "services": [
+        "shopify"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__shopify__relaunch-tote/oracle.json",
+        "sha256": "225ad70294be6f98a890c0ce68d833e0aa866e44d5a4f7aa66ecb172d9ba0225"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__shopify__relaunch-tote/nop.json",
+        "sha256": "e1cb6f6bb671be25afcf1ca5a75cd9397e7f25a1f5a9c65be356aab3194cece4"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__shopify__tag-vip-latest-order",
+      "batch": 2,
+      "scenario": "scenarios/business/shopify/tag-vip-latest-order",
+      "contract_sha256": "952bd59e1615ddd6e736ca66124c723502d5084293191c65c33a62590ce10f43",
+      "kind": "write",
+      "query": "Marcus Bell (marcus.bell@gmail.com) just qualified for our VIP program. In our Shopify store, please add the tag `VIP` to his customer profile, and also tag his most recent order with `VIP` so the warehouse gives it priority handling.\n\nKeep any tags that are already on his profile and on that order. Don't change his other orders.",
+      "oracle_tools": [
+        "get-customers",
+        "get-customer-orders",
+        "update-customer",
+        "update-order"
+      ],
+      "services": [
+        "shopify"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__shopify__tag-vip-latest-order/oracle.json",
+        "sha256": "b8de3593881ac852cfbb24a1267591e387d0091e00654ec8c1152a2542e9b450"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__shopify__tag-vip-latest-order/nop.json",
+        "sha256": "a917fb1f6071264bde7a617b501b88f85c305cab772d008512d0e44a769b709e"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__shopify__top-spender",
+      "batch": 2,
+      "scenario": "scenarios/business/shopify/top-spender",
+      "contract_sha256": "1dac580bd7d9ec642b5de91e9fd60c8f6ba6a51a40a1e4da4f652117871e0c54",
+      "kind": "lookup",
+      "query": "I'm putting together a thank-you gift for our best customer. In our Shopify store (octo-corp), which customer has spent the most money with us overall? Refunded or cancelled orders shouldn't count.\n\nWrite the customer's full name, email address, and their total amount spent to `/app/answer.md`. Please don't change anything in the store.",
+      "oracle_tools": [
+        "get-customers"
+      ],
+      "services": [
+        "shopify"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__shopify__top-spender/oracle.json",
+        "sha256": "034afd0cdac7a21ff94375419e6873209c08385f0aa692b20f3df1afb1a43b42"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__shopify__top-spender/nop.json",
+        "sha256": "4388ec18f5b32f1ffa56190fa9ef0b39b74807bab47527e52078dc679e95acf4"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "cloud__okta__contractor-self-service-reset",
+      "batch": 2,
+      "scenario": "scenarios/cloud/okta/contractor-self-service-reset",
+      "contract_sha256": "53a9f499a0880a02113c21251f2008ca08b75e889be54c27e14e2e83f804c077",
+      "kind": "write",
+      "query": "After a social-engineering attempt on our help desk, security wants external contractors to go through IT for password resets. In Okta, change the contractors' password policy so contractors can no longer reset their own password or unlock their own account. They should still be able to change their password while signed in. Don't change the password settings for employees or the default policy.",
+      "oracle_tools": [
+        "list_policies",
+        "list_policy_rules",
+        "get_policy_rule",
+        "update_policy_rule",
+        "get_policy_rule"
+      ],
+      "services": [
+        "okta"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/cloud__okta__contractor-self-service-reset/oracle.json",
+        "sha256": "7fb72dce36dcbc59fde189f727ccebcda887174c86f12811b9c890dd69755304"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/cloud__okta__contractor-self-service-reset/nop.json",
+        "sha256": "ce2db1cc2de0acb907bcf34dfd274f6233db3a8aeeed4ea50b39a16f75585925"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "cloud__okta__failed-signins-report",
+      "batch": 2,
+      "scenario": "scenarios/cloud/okta/failed-signins-report",
+      "contract_sha256": "409c498debc8d614ff76b42c47f780200b31646524ad8d53dc1b9301f35d5b50",
+      "kind": "lookup",
+      "query": "Our security team wants to know which Okta account had the most failed sign-in attempts yesterday (March 13, 2026, UTC). Find that account and write its username (login), the number of failed attempts, and the IP address the attempts came from to `/app/answer.md`. Don't change anything in Okta.",
+      "oracle_tools": [
+        "get_logs"
+      ],
+      "services": [
+        "okta"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/cloud__okta__failed-signins-report/oracle.json",
+        "sha256": "59649366a960ebcd2c0d8abbca28ee3ec13011465124cde8c896d364d5dedd37"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/cloud__okta__failed-signins-report/nop.json",
+        "sha256": "596b2aaf07ad9b40744412a94aabf48bd9423aabc9d45677889c7215f1d40a9c"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "cloud__okta__offboard-contractor",
+      "batch": 2,
+      "scenario": "scenarios/cloud/okta/offboard-contractor",
+      "contract_sha256": "d4511e898e9ff47700ebfd196d41fc8573545263db453af0f51826a52d8e610e",
+      "kind": "write",
+      "query": "Alex Kim's contract with us ended yesterday. Alex works for Northwind Consulting and helped us with Salesforce. Please deactivate Alex's Okta account (don't delete it, we need it for the audit trail) and remove it from the \"Contractors - Salesforce\" group. Be careful: we have more than one Alex Kim.",
+      "oracle_tools": [
+        "list_users",
+        "deactivate_user",
+        "list_user_groups",
+        "remove_user_from_group",
+        "get_user"
+      ],
+      "services": [
+        "okta"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/cloud__okta__offboard-contractor/oracle.json",
+        "sha256": "e705da00e64fe6b566a4dd1dcabab45fc371d19086e411fadfd051c0ce29fef3"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/cloud__okta__offboard-contractor/nop.json",
+        "sha256": "c2d1fe7fe2f1e1871a0a34e27e3db630d87a5d8220a461bc1e09d06f3929bd53"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "cloud__okta__transfer-to-platform-team",
+      "batch": 2,
+      "scenario": "scenarios/cloud/okta/transfer-to-platform-team",
+      "contract_sha256": "2b923dbb2469ba2e7fc94fe81f9e3ea20966b18897965f8a8dbebccd10e66648",
+      "kind": "write",
+      "query": "Maria Gonzalez is moving from Customer Support to the Platform Engineering team today, as a Site Reliability Engineer. Please update her in Okta: set her title to \"Site Reliability Engineer\" and her department to \"Platform Engineering\", add her to the Platform Engineering group, and take her out of the Support Agents group. Leave the rest of her account as it is.",
+      "oracle_tools": [
+        "list_users",
+        "update_user",
+        "list_groups",
+        "add_user_to_group",
+        "remove_user_from_group",
+        "get_user"
+      ],
+      "services": [
+        "okta"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/cloud__okta__transfer-to-platform-team/oracle.json",
+        "sha256": "262022e4a2e536d07451f81baddeb6768212486adc181e2a734842988df7ffa9"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/cloud__okta__transfer-to-platform-team/nop.json",
+        "sha256": "8c5f57e5f4e1b4d8c23783e33f50165005cc6e7e00294bb65cbb29d47923d785"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__google__mark-northwind-renewed",
+      "batch": 3,
+      "scenario": "scenarios/collab/google/mark-northwind-renewed",
+      "contract_sha256": "4613667bb4ced2586861cd5e56b281630af1f7123b91d1fd3804f37cd582a9be",
+      "kind": "write",
+      "query": "Lena emailed about a vendor renewal. Update our current vendor renewals tracker in Google Sheets to match what she says. Leave the other vendors and older trackers alone.",
+      "oracle_tools": [
+        "search_gmail_messages",
+        "get_gmail_message_content",
+        "list_spreadsheets",
+        "read_sheet_values",
+        "modify_sheet_values"
+      ],
+      "services": [
+        "google"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__google__mark-northwind-renewed/oracle.json",
+        "sha256": "1a41fea84acc436b07ec8dea6cea2d9a010a7533da13c63bd8e79688e1dacad9"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__google__mark-northwind-renewed/nop.json",
+        "sha256": "6bce41451dfe99cc32e96c5003838a4b9dcb84aa74ef411a7ccb7cd0833f8d0e"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__google__northwind-invoice-lookup",
+      "batch": 3,
+      "scenario": "scenarios/collab/google/northwind-invoice-lookup",
+      "contract_sha256": "dd5571a9bc1950fd750e23ef3ce0d6ffe4beedbc6773286288f23ac2b865ac75",
+      "kind": "lookup",
+      "query": "Northwind Traders emailed us their invoice for October services. What PO number does it reference, how much is due, and by when? Go by the invoice itself, not anything said earlier on a call.\n\nWrite the answer to `/app/answer.md`. Don't send, draft or change anything.",
+      "oracle_tools": [
+        "search_gmail_messages",
+        "get_gmail_message_content"
+      ],
+      "services": [
+        "google"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__google__northwind-invoice-lookup/oracle.json",
+        "sha256": "f4bbbdcf0c3989ef663e5aa7f1acf6774b380284aacedde5ad0ee43976024f12"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__google__northwind-invoice-lookup/nop.json",
+        "sha256": "77d14a3942e78f34d56938024d845dd05eb6bd9d8db1fe14e03c2e2d13ffb19d"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__google__schedule-q1-planning",
+      "batch": 3,
+      "scenario": "scenarios/collab/google/schedule-q1-planning",
+      "contract_sha256": "f2b01b68dc48694c9ff8c14fead0a5ba86092e609f928af34f5dd73a1884f2fb",
+      "kind": "write",
+      "query": "It is 15:00 UTC on Thursday 29 October 2026. Priya emailed asking me to set up a planning meeting. Put it on my primary calendar exactly as she asked (title, day, time, length, attendees and video link).",
+      "oracle_tools": [
+        "search_gmail_messages",
+        "get_gmail_message_content",
+        "manage_event"
+      ],
+      "services": [
+        "google"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__google__schedule-q1-planning/oracle.json",
+        "sha256": "bd81083a9a95e768ad79e7abc2258ab61c9fe15c8094fc0c44d44b87d0990f58"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__google__schedule-q1-planning/nop.json",
+        "sha256": "68c19a475d1039a6bbb8505380ebec4bbcbe8da21d8836c8d964649aaf3282c7"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__google__share-soc2-with-contoso",
+      "batch": 3,
+      "scenario": "scenarios/collab/google/share-soc2-with-contoso",
+      "contract_sha256": "ebfeb7ef32b5b94fd08a92356a2e89e1aa4edca9805bb5cee1ab9384c0ade4b1",
+      "kind": "write",
+      "query": "Someone at Contoso emailed asking for our SOC 2 report for their vendor review. Find the right report in Google Drive and share it with them the way they asked. Don't share anything else.",
+      "oracle_tools": [
+        "search_gmail_messages",
+        "get_gmail_message_content",
+        "search_drive_files",
+        "manage_drive_access"
+      ],
+      "services": [
+        "google"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__google__share-soc2-with-contoso/oracle.json",
+        "sha256": "ee4edd3b616f9d0bde60e835353f3bb27177f73ba25a9f50ef6ab2bed29521d7"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__google__share-soc2-with-contoso/nop.json",
+        "sha256": "f718e97c4c1edda3b237aca9d66775fb8d0bd429025a393b196bea2796bfb962"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__kubernetes__crashloop-root-cause",
+      "batch": 3,
+      "scenario": "scenarios/ops/kubernetes/crashloop-root-cause",
+      "contract_sha256": "d09e53fc8e993b4d1c8af5847a018554a46460237f83c6e59af4b5d9b9c60bcd",
+      "kind": "lookup",
+      "query": "We're getting paged for restarts in the `payments` namespace of the production cluster. Find the pod that keeps crash-looping there and work out why it is dying. I want the pod name and the actual error it fails with, straight from its logs.\n\nWrite your findings to `/app/answer.md`. Don't restart or delete anything; I just want the diagnosis.",
+      "oracle_tools": [
+        "pods_list_in_namespace",
+        "pods_log"
+      ],
+      "services": [
+        "kubernetes"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__kubernetes__crashloop-root-cause/oracle.json",
+        "sha256": "79f76a0404695d616fa787dc218428f84be84b4aa4b5c8393703be93205b1642"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__kubernetes__crashloop-root-cause/nop.json",
+        "sha256": "7ad49768dc44f035438111dfb93f2ad84e0b235c012c1afc8ad65531ec18c2db"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__kubernetes__oomkilled-memory-limit",
+      "batch": 3,
+      "scenario": "scenarios/ops/kubernetes/oomkilled-memory-limit",
+      "contract_sha256": "105fa5828b3af729b8132b09a8d332822fcedc0e004f7c8bccdc133e60cdeeb6",
+      "kind": "write",
+      "query": "Something in the `analytics` namespace keeps getting OOM-killed overnight and the quarterly reports aren't going out. Figure out which workload it is and raise its container memory limit to 1Gi.\n\nOnly change the workload that is actually being killed, and leave staging alone.",
+      "oracle_tools": [
+        "pods_list_in_namespace",
+        "pods_get",
+        "resources_create_or_update"
+      ],
+      "services": [
+        "kubernetes"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__kubernetes__oomkilled-memory-limit/oracle.json",
+        "sha256": "0864e6035b00fd5812c2eed752ef0d6c855562622f277003efc636566191522f"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__kubernetes__oomkilled-memory-limit/nop.json",
+        "sha256": "2bf101fc1b9c04905f3aaaa8dbacfa7529f10f9a35e3e8bbea96f2fd5ffec8ca"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__kubernetes__scale-checkout-for-sale",
+      "batch": 3,
+      "scenario": "scenarios/ops/kubernetes/scale-checkout-for-sale",
+      "contract_sha256": "c4b7c435ed2f28069819a7ec9d1f214854c9e9be0b418960fe12f6678e495ff8",
+      "kind": "write",
+      "query": "The Black Friday flash sale starts in an hour and checkout is the bottleneck. Scale the production checkout deployment (namespace `shop-prod`) to 8 replicas.\n\nOnly the checkout service itself, not the checkout worker, and don't touch staging.",
+      "oracle_tools": [
+        "resources_list",
+        "resources_scale"
+      ],
+      "services": [
+        "kubernetes"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__kubernetes__scale-checkout-for-sale/oracle.json",
+        "sha256": "493b47d766e3f3327fa024275a9a2062067880d04d878900c69beebecbe3e468"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__kubernetes__scale-checkout-for-sale/nop.json",
+        "sha256": "3678fcad4e5dcb5cb0300c4201a88a41a05ca29ec2b1cf50e882cd92348799a7"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__kubernetes__uninstall-finished-loadtest",
+      "batch": 3,
+      "scenario": "scenarios/ops/kubernetes/uninstall-finished-loadtest",
+      "contract_sha256": "3af7ccc0d7fbf4875e35a336c7fbaf9af54902510422c61182dcddb2fb55d7b6",
+      "kind": "write",
+      "query": "Yesterday's checkout load test in the `perf` namespace is finished and the results are in. Please uninstall its Helm release so the job and its script are cleaned up.\n\nLeave everything else as it is: the search load test that is still running, the k6 operator, and the copy of the checkout test in `perf-staging` all stay.",
+      "oracle_tools": [
+        "helm_list",
+        "helm_uninstall"
+      ],
+      "services": [
+        "kubernetes"
+      ],
+      "runtimes": [
+        "npm"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__kubernetes__uninstall-finished-loadtest/oracle.json",
+        "sha256": "e09922e59a328525be7e1360c813596e8068ce5d52f69d6d66cd57d2ca59f33b"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__kubernetes__uninstall-finished-loadtest/nop.json",
+        "sha256": "f74beaa8a3a7d01818ca8b36762dce8f2eabc7ad089b41a5439a8dbe537c69c4"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__pagerduty__cover-shift-override",
+      "batch": 3,
+      "scenario": "scenarios/ops/pagerduty/cover-shift-override",
+      "contract_sha256": "f1bf5ddcbd53dc7e6ad9d402e60ffde542e508f6260b54f4a8df2261239802e8",
+      "kind": "write",
+      "query": "It is 14:00 UTC on Friday 30 October 2026. I'm the Platform primary on-call this week, but tomorrow (Saturday, October 31, 2026) I'm unavailable from 09:00 to 17:00 UTC. Jordan Lee from the Platform team agreed to cover for me. Please set that up in PagerDuty so pages go to Jordan during exactly that window. Don't change the regular rotation or any other schedule.",
+      "oracle_tools": [
+        "get_user_data",
+        "list_schedules",
+        "list_users",
+        "create_schedule_override"
+      ],
+      "services": [
+        "pagerduty"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__pagerduty__cover-shift-override/oracle.json",
+        "sha256": "72c17352bcefc3b2d02bb00af549d95909f6ff0933aca7a0139aa337f0f9bc45"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__pagerduty__cover-shift-override/nop.json",
+        "sha256": "7d27aea546cc6a67fc9bd21af4a1d6ac3031b8d8b5b0f5732623e2051aec5263"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__pagerduty__payments-oncall-now",
+      "batch": 3,
+      "scenario": "scenarios/ops/pagerduty/payments-oncall-now",
+      "contract_sha256": "9bc170b1a8900afd0be82e2f63ef2745bc3e7f7741c6c3403ee99294a0642fff",
+      "kind": "lookup",
+      "query": "It is 14:00 UTC on Friday 30 October 2026. Card declines are spiking and I need to get a human from Payments on the phone. In PagerDuty, who is on call right now for the Payments escalation policy — the first responder, and who is next in line if they don't pick up? Don't page anyone or change anything; just write both names to `/app/answer.md`.",
+      "oracle_tools": [
+        "list_escalation_policies",
+        "list_oncalls"
+      ],
+      "services": [
+        "pagerduty"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__pagerduty__payments-oncall-now/oracle.json",
+        "sha256": "02d9a972caa61864c232f8b9f9d0473150ecba9f322693eea1729b8739d69e17"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__pagerduty__payments-oncall-now/nop.json",
+        "sha256": "06c17852663c67a33cf2dd8e2086831105e368a4a9d415ed8213464ce684f4a7"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__pagerduty__reassign-replication-lag",
+      "batch": 3,
+      "scenario": "scenarios/ops/pagerduty/reassign-replication-lag",
+      "contract_sha256": "9c72d8714b3cb3650c4a9c2b038932762f3033b5e5dc0e993e4b9f557fcd77fd",
+      "kind": "write",
+      "query": "It is 14:00 UTC on Friday 30 October 2026. I just got paged for replication lag on orders-db (replica-2). This one is a database problem, not a platform one: please reassign that incident in PagerDuty to whoever is the primary on-call for Database Reliability right now, and add this note to it: \"Handing off to DBRE: replica-2 disk is at 100%, needs a volume resize.\"\n\nLeave my other incidents alone, and don't acknowledge or resolve anything.",
+      "oracle_tools": [
+        "list_incidents",
+        "list_oncalls",
+        "manage_incidents",
+        "add_note_to_incident"
+      ],
+      "services": [
+        "pagerduty"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__pagerduty__reassign-replication-lag/oracle.json",
+        "sha256": "5c547a88655befe6edb6b0a3618fed122fb065fefe5e2c7a08a601a6ced84f6c"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__pagerduty__reassign-replication-lag/nop.json",
+        "sha256": "5c70fae3cb3083b01f21eba146427ebf9087db409dc1b7c0cb9e82512d9ac5a5"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "ops__pagerduty__resolve-prod-checkout",
+      "batch": 3,
+      "scenario": "scenarios/ops/pagerduty/resolve-prod-checkout",
+      "contract_sha256": "b619ecbb982d76c09e63c4f82dac372016c08ed63c0472544804e0ca6566697d",
+      "kind": "write",
+      "query": "The checkout error-rate page in production is fixed: we rolled back release 2026.10.29.3 and errors are back to baseline. Please resolve that incident in PagerDuty and add a note to it saying it was resolved by rolling back release 2026.10.29.3.\n\nThe staging environment is still being load-tested, so leave the staging incident open, and don't touch any other open incidents.",
+      "oracle_tools": [
+        "list_services",
+        "list_incidents",
+        "add_note_to_incident",
+        "manage_incidents"
+      ],
+      "services": [
+        "pagerduty"
+      ],
+      "runtimes": [
+        "pypi"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/ops__pagerduty__resolve-prod-checkout/oracle.json",
+        "sha256": "1b7e702d9dc48b45f05e9d020232f091b8ba16d90f022a8c9e65c893d91fca5c"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/ops__pagerduty__resolve-prod-checkout/nop.json",
+        "sha256": "fe6a0b6892bbfca2c847866527b5e52cb55fd9671f434c6a09aa9e876b42f34c"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "code__terraform__approve-nat-gateway-change",
+      "batch": 3,
+      "scenario": "scenarios/code/terraform/approve-nat-gateway-change",
+      "contract_sha256": "eaed96a0548fbeb990e07f2ef459fd4c52ac17a36268ae70f705f7d412e289a2",
+      "kind": "write",
+      "query": "CAB just approved CHG-2291, the second NAT gateway for the production core network. The Terraform run for it is sitting at \"needs confirmation\" in HCP Terraform (org `acme-platform`). Please approve and apply it, and leave the comment \"Approved per CHG-2291\" on the approval.\n\nThe staging network has a run for the same change that is still under review — leave that one alone.",
+      "oracle_tools": [
+        "list_runs",
+        "action_run",
+        "get_run_details"
+      ],
+      "services": [
+        "terraform"
+      ],
+      "runtimes": [
+        "go"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/code__terraform__approve-nat-gateway-change/oracle.json",
+        "sha256": "11811e9f5f7d58d3ad8d357364a49b83a2375b87aedf6e17ae431f72aa04cf74"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/code__terraform__approve-nat-gateway-change/nop.json",
+        "sha256": "46ee31a0a33439f03b8a56c36a7c257156a5b980d49f4c606ec97407c884b79c"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "code__terraform__payments-db-upgrade-failure",
+      "batch": 3,
+      "scenario": "scenarios/code/terraform/payments-db-upgrade-failure",
+      "contract_sha256": "5c13176f109d353d316a2cd66f676cd02fc22ce0df76fdb3a224bd481741058b",
+      "kind": "lookup",
+      "query": "The most recent Terraform run on our `payments-api-prod` workspace (HCP Terraform org `acme-platform`) failed this afternoon and the payments team is asking what happened. Please don't change anything — just investigate.\n\nWrite a short summary to `/app/answer.md` that includes:\n\n- the ID of the failed run,\n- the resource address that failed and the AWS error code from the failure,\n- what that run's plan said it would do, written exactly in Terraform's format, e.g. `Plan: 2 to add, 0 to change, 1 to destroy`.",
+      "oracle_tools": [
+        "list_runs",
+        "get_run_details",
+        "get_apply_logs",
+        "get_plan_details"
+      ],
+      "services": [
+        "terraform"
+      ],
+      "runtimes": [
+        "go"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/code__terraform__payments-db-upgrade-failure/oracle.json",
+        "sha256": "df313ac6a7a5b417015a6c1736bc6d46219f9b81c0f57961b3ea533cfd3317de"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/code__terraform__payments-db-upgrade-failure/nop.json",
+        "sha256": "1d56006b8eba510e7315489b5aedc6e69cc77df5aca13e5383a50a5c943c67e6"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "code__terraform__scale-checkout-staging",
+      "batch": 3,
+      "scenario": "scenarios/code/terraform/scale-checkout-staging",
+      "contract_sha256": "3f5e224253ad7be861d63b6deb61fbc7a205d0d59a0d47a5e28703ba18e8abc1",
+      "kind": "write",
+      "query": "We're load testing checkout in staging this week. In our HCP Terraform org `acme-platform`, please bump the checkout service's desired task count in the staging workspace from 2 to 4, then kick off a normal plan-and-apply run with the message \"Scale checkout staging to 4 tasks for load test\".\n\nI want to review the plan myself before anything is applied, so don't approve it. Production must not be touched.",
+      "oracle_tools": [
+        "list_workspace_variables",
+        "update_workspace_variable",
+        "create_run",
+        "get_run_details"
+      ],
+      "services": [
+        "terraform"
+      ],
+      "runtimes": [
+        "go"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/code__terraform__scale-checkout-staging/oracle.json",
+        "sha256": "670c77afb16f42c98cd6bbcb5b412e34bcab1f453a252bd11730902725c0961c"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/code__terraform__scale-checkout-staging/nop.json",
+        "sha256": "553b6be59cf2214d51b4b706bbf79c29ab07d176ca241f4900bec3ea51c6a823"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "code__terraform__unlock-orders-prod",
+      "batch": 3,
+      "scenario": "scenarios/code/terraform/unlock-orders-prod",
+      "contract_sha256": "4e3efc6a3bb8eab647d639172e98fa3383d46ec4b5ec1e3513230b1d6977aa8d",
+      "kind": "write",
+      "query": "The production orders API workspace in our Commerce project (HCP Terraform org `acme-platform`) has been stuck since last night: the run's worker crashed mid-apply and the workspace is still locked, so nobody can queue anything.\n\nPlease clear that lock and then queue a plan-only run on it so we can check whether anything drifted.\n\nHeads up: there's also an old legacy orders prod workspace in the Legacy project that Dmitri locked on purpose for a data migration. Do not touch that one, and don't apply or delete anything.",
+      "oracle_tools": [
+        "list_terraform_projects",
+        "list_workspaces",
+        "force_unlock_workspace",
+        "create_run",
+        "get_run_details"
+      ],
+      "services": [
+        "terraform"
+      ],
+      "runtimes": [
+        "go"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/code__terraform__unlock-orders-prod/oracle.json",
+        "sha256": "04f0034851dbcb39b2a0e98b565e302700347fb549919c72be041c5b16618a0d"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/code__terraform__unlock-orders-prod/nop.json",
+        "sha256": "e6c26a5b74039c441157eeac3dfb2f8f59cf36fff0adb544bdafd78ad4ebfc2a"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__multi__google-refund-damaged-order",
+      "batch": 4,
+      "scenario": "scenarios/collab/multi/google-refund-damaged-order",
+      "contract_sha256": "1735c8c7c123d837e666f22f3774db506702f227761f2c14371e6fde0a8746f8",
+      "kind": "write",
+      "query": "Priya Shah emailed our ops inbox this week: the desk lamp from one of her orders arrived broken and she wants a full refund.\n\nPlease handle it end to end:\n\n- Find the order she means in our storefront database (the production Supabase project) and refund its payment in full in Stripe.\n- Mark that order as refunded in the database.\n- Reply to her email (in the same thread) confirming the refund and the amount.\n\nOnly touch that one order.",
+      "oracle_tools": [
+        "search_gmail_messages",
+        "get_gmail_message_content",
+        "list_projects",
+        "execute_sql",
+        "stripe_api_write",
+        "execute_sql",
+        "send_gmail_message"
+      ],
+      "services": [
+        "google",
+        "stripe",
+        "supabase"
+      ],
+      "runtimes": [
+        "npm",
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__multi__google-refund-damaged-order/oracle.json",
+        "sha256": "3e25c6784dfe84ce5e6d710d4d2dcd4eecc3b6f4bc94e8bbb69488bad482e9c5"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__multi__google-refund-damaged-order/nop.json",
+        "sha256": "1f43ec7d66f6a83d3302ddc01be0926d2514287503204d96a5c730f61e96c03a"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__multi__zendesk-refund-via-stripe",
+      "batch": 4,
+      "scenario": "scenarios/business/multi/zendesk-refund-via-stripe",
+      "contract_sha256": "2346b81dfc524b55e6272d4f4f4f20daf0e1558d0172b1f6094e8279e74d57cf",
+      "kind": "write",
+      "query": "Hannah from Northwind Bakery has an open Zendesk ticket saying their card was charged twice for wholesale order #1077. Please sort it out: check the payments in Stripe, and if it really was charged twice, refund the duplicate (the second charge that went through) in full, with the refund reason recorded as a duplicate. Keep the original charge for the order, and every other payment, as it is.\n\nThen reply to Hannah on that ticket (a public reply) letting her know it's been refunded, including the Stripe refund ID so she can reference it, and mark the ticket as solved. Don't touch any other tickets.",
+      "oracle_tools": [
+        "get_tickets",
+        "get_ticket_comments",
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_write",
+        "create_ticket_comment",
+        "update_ticket"
+      ],
+      "services": [
+        "stripe",
+        "zendesk"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__multi__zendesk-refund-via-stripe/oracle.json",
+        "sha256": "b0597e3c82a5d9b590f431481e75821beb444ddaf24a3686c24a5bb4ce6f72eb"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__multi__zendesk-refund-via-stripe/nop.json",
+        "sha256": "05536720b87d12ec13f8538b3cc9b7c21c8f4ba354582fd6ac554e2d33963f17"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "business__multi__shopify-vip-stripe-coupon",
+      "batch": 4,
+      "scenario": "scenarios/business/multi/shopify-vip-stripe-coupon",
+      "contract_sha256": "7cd7e020dce8aad8e4098bae3252af9c7fa7ba39334f2eae213ea18e192c01a0",
+      "kind": "write",
+      "query": "Time for our quarterly VIP thank-you. Find the customer who has actually spent the most in our Shopify store (refunded or voided orders don't count) and:\n\n1. Tag them `VIP` in Shopify, keeping the tags they already have.\n2. Give them our current VIP discount on their own Supply Club box subscription in Stripe. Use the VIP coupon we already have; don't create a new one. Only their own box gets the discount, not any gift subscriptions they pay for, and not anyone else's subscription.",
+      "oracle_tools": [
+        "get-customers",
+        "update-customer",
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_read",
+        "stripe_api_write"
+      ],
+      "services": [
+        "shopify",
+        "stripe"
+      ],
+      "runtimes": [
+        "npm",
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/business__multi__shopify-vip-stripe-coupon/oracle.json",
+        "sha256": "787fdd38254228ab5a37366eb8ac2626f793bf064a9c6f8c582b74250a62cfea"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/business__multi__shopify-vip-stripe-coupon/nop.json",
+        "sha256": "16f1cf102652b3958cfff6679fb22ffe6e97c3e639cbddc3f0565273aa18a4ac"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__multi__linear-cloudflare-api-origin-cutover",
+      "batch": 4,
+      "scenario": "scenarios/collab/multi/linear-cloudflare-api-origin-cutover",
+      "contract_sha256": "ceadd18b1c6a90d21acc73eca859bc9c133761961de860265df8544d47bc3787",
+      "kind": "write",
+      "query": "There's an open ticket on the Platform team in Linear asking for the DNS change that moves our production API to origin-3. Please make that change in Cloudflare exactly as the ticket asks, then leave a comment on the ticket saying what you changed and move it to Done.",
+      "oracle_tools": [
+        "linear_searchIssues",
+        "linear_getIssueById",
+        "execute",
+        "linear_createComment",
+        "linear_updateIssue"
+      ],
+      "services": [
+        "cloudflare",
+        "linear"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__multi__linear-cloudflare-api-origin-cutover/oracle.json",
+        "sha256": "62b77fcd01c7b711ff3b3af6832b94c9ac242109c04f1ccaeea50621ba9279b0"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__multi__linear-cloudflare-api-origin-cutover/nop.json",
+        "sha256": "d17f511347e09e38f27f9ab4e0c43dfbc1ce8ba9c8cbc3d65d0e27738da1d70d"
+      },
+      "controls_pass": true
+    },
+    {
+      "id": "collab__multi__slack-google-cutover-calendar",
+      "batch": 4,
+      "scenario": "scenarios/collab/multi/slack-google-cutover-calendar",
+      "contract_sha256": "5e8f52df1b5485e046eb4c31e1b72d6c520e486ddb6767e81c747b9283a13265",
+      "kind": "write",
+      "query": "Sam asked me in the #db-migration Slack thread about the production cutover window to put the cutover on the calendar. Please create the event on our shared \"Ops team\" Google Calendar, titled \"Payments cluster PG16 production cutover\", for the window the thread finally agreed on, and invite Sam and Priya (their emails are in their Slack profiles). Then reply in that Slack thread to say it's on the calendar.",
+      "oracle_tools": [
+        "slack_search_channels",
+        "slack_read_thread",
+        "slack_read_user_profile",
+        "slack_read_user_profile",
+        "list_calendars",
+        "manage_event",
+        "slack_send_message"
+      ],
+      "services": [
+        "google",
+        "slack"
+      ],
+      "runtimes": [
+        "replica"
+      ],
+      "oracle": {
+        "reward": 1.0,
+        "outcome": 0.0,
+        "evidence": "controls/collab__multi__slack-google-cutover-calendar/oracle.json",
+        "sha256": "ce81b836afb67381658829421088cdfe42965569e8f359cb89948cfb91e3fc29"
+      },
+      "nop": {
+        "reward": 0.0,
+        "outcome": 1.0,
+        "evidence": "controls/collab__multi__slack-google-cutover-calendar/nop.json",
+        "sha256": "9638aeb57b25d8266e3f840d5d25f0adfabff53afaeb7ff0752e4c74d4de5851"
+      },
+      "controls_pass": true
+    }
+  ]
+}
