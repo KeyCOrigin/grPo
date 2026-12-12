@@ -1,0 +1,200 @@
+{
+  "task_id": "task_20251207_174704_642_5c0cd3a2_c124578d",
+  "phase": "baseline",
+  "database_id": "csm-reference-74629c0cca47",
+  "seed_sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "We need to take structured action on this case. First, note that the customer originally reported the issue through the social channel, and because it has already been reopened four times, their frustration level is now significantly elevated. This makes the case high urgency, and it should be handled accordingly. Next, since the case includes a specified product, please perform a targeted review of all knowledge base articles associated with that product. Identify any relevant troubleshooting or diagnostic content, and if those KB articles are not already linked to the case, attach them immediately to support faster triage. Finally, reassign the case to Amanda Austin so she can take ownership and drive a more stable resolution path moving forward.",
+  "actor": [
+    [
+      577,
+      "agent",
+      1
+    ]
+  ],
+  "policy_review": "review_entitlement_not_observable",
+  "calls": [
+    {
+      "function": "find_products",
+      "args": {
+        "name": "Enterprise Success Plan Variant 3"
+      },
+      "result": [
+        {
+          "product_id": 195,
+          "name": "Enterprise Success Plan Variant 3",
+          "category": "service",
+          "lifecycle_state": "active",
+          "product_price": 7263,
+          "sys_created_on": "2025-08-27 15:30:24"
+        },
+        {
+          "product_id": 231,
+          "name": "Enterprise Success Plan Variant 39",
+          "category": "service",
+          "lifecycle_state": "active",
+          "product_price": 8707,
+          "sys_created_on": "2025-08-27 15:39:00"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "search_cases",
+      "args": {
+        "product_id": 195,
+        "channel": "social",
+        "reopen_count": 4
+      },
+      "result": [
+        {
+          "case_id": 103,
+          "number": "CS-0000103",
+          "account_id": 5,
+          "contact_id": 6,
+          "product_id": 195,
+          "installed_product_id": 28,
+          "channel": "social",
+          "priority": "moderate",
+          "state": "in_progress",
+          "short_description": "Product: Enterprise Success Plan Variant 3, Issue: is not working as expected.",
+          "escalation": 0,
+          "escalation_reason": null,
+          "reopen_count": 4,
+          "sys_created_on": "2025-08-27 15:35:09",
+          "sys_updated_on": "2025-12-28 03:14:55",
+          "closed_on": null,
+          "assignment_group_id": 7,
+          "assigned_to": null
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_user",
+      "args": {
+        "name": "Amanda Austin"
+      },
+      "result": {
+        "user_id": 577,
+        "first_name": "Amanda",
+        "last_name": "Austin",
+        "email": "amanda.austin@servicenow.com",
+        "role": "agent",
+        "location_id": 577,
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "retrieve_knowledge",
+      "args": {
+        "product_id": 195,
+        "state": "published"
+      },
+      "result": [
+        {
+          "knowledge_id": 295,
+          "kb_number": "KB-0000295",
+          "title": "Issue Resolution related to Enterprise Success Plan Variant 3, step-by-step guide",
+          "state": "published",
+          "visibility": "internal",
+          "product_id": 195,
+          "owner_id": 558,
+          "sys_created_on": "2025-08-27 15:42:32",
+          "body": "Offering: Enterprise Success Plan V3 Summary: KPIs slipping vs roadmap. Resolution Steps: 1) Rebaseline plan. 2) Assign owners. 3) Fortnightly exec updates. 4) Risk mitigation. 5) Validate outcomes. Rules: Stakeholder approvals. Workarounds: De-scope low value items. Policies/Process: QBR cadence."
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_case_knowledge_linkages",
+      "args": {
+        "case_id": 103
+      },
+      "result": [
+        {
+          "case_kb_id": 40,
+          "case_id": 103,
+          "knowledge_id": 295,
+          "used_as": "applied"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "update_case",
+      "args": {
+        "case_id": 103,
+        "priority": "high"
+      },
+      "result": {
+        "case_id": 103,
+        "number": "CS-0000103",
+        "account_id": 5,
+        "contact_id": 6,
+        "product_id": 195,
+        "installed_product_id": 28,
+        "channel": "social",
+        "priority": "high",
+        "state": "in_progress",
+        "short_description": "Product: Enterprise Success Plan Variant 3, Issue: is not working as expected.",
+        "assignment_group_id": 7,
+        "assigned_to": null,
+        "escalation": 0,
+        "escalation_reason": null,
+        "reopen_count": 4,
+        "sys_created_on": "2025-08-27 15:35:09",
+        "sys_updated_on": "2026-12-12 14:07:31",
+        "closed_on": null
+      },
+      "is_error": false
+    },
+    {
+      "function": "assign_case_to_user",
+      "args": {
+        "case_id": 103,
+        "assigned_to_user_id": 577
+      },
+      "result": {
+        "assignment_status": "success",
+        "assigned_to": 577,
+        "assigned_at": "2026-12-12 14:07:31"
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Verify case updation",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "verifying assignment",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "customer_case": {
+      "before_count": 1232,
+      "after_count": 1232,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "103": [
+          "priority",
+          "assigned_to",
+          "sys_updated_on"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null,
+  "semantic_changes_sha256": "0c63c8cabd8f9622ba208576f4e9e24c88a5bdf748deed190b8a7b33f6856073"
+}

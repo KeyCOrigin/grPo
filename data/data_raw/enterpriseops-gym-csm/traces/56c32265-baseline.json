@@ -1,0 +1,295 @@
+{
+  "task_id": "task_20260102_080409_151_d4a463c3_56c32265",
+  "phase": "baseline",
+  "database_id": "csm-reference-135b22d17615",
+  "seed_sha256": "8bf55b1fc6ab48da27ccf80b1fa5bd77184429fda0e35296d6768bc545cba15b",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "Case CS-0000005 for a hardware product was previously in process and has now been addressed. Please move it through the standard closure flow, ensuring any active service commitments are addressed and concluded as part of case finalization. Review the knowledge article linkages associated with the case. Articles purely focused on firmware updates, software patches, or hotfixes should be removed during cleanup. Articles that are marked as suggested, or that include baseline product setup reference, should remain associated where applicable.",
+  "actor": [
+    [
+      32,
+      "admin",
+      0
+    ]
+  ],
+  "policy_review": "review_inactive_actor_and_link_semantics",
+  "calls": [
+    {
+      "function": "search_cases",
+      "args": {
+        "number": "CS-0000005"
+      },
+      "result": [
+        {
+          "case_id": 5,
+          "number": "CS-0000005",
+          "account_id": 1,
+          "contact_id": 123,
+          "product_id": 128,
+          "installed_product_id": 3,
+          "channel": "social",
+          "priority": "moderate",
+          "state": "in_progress",
+          "short_description": "Product: Palo Alto Networks PA-3220, Issue: is not working as expected.",
+          "escalation": 0,
+          "escalation_reason": null,
+          "reopen_count": 0,
+          "sys_created_on": "2025-08-27 15:31:08",
+          "sys_updated_on": "2026-01-21 03:55:30",
+          "closed_on": null,
+          "assignment_group_id": 18,
+          "assigned_to": 62
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_case_slas",
+      "args": {
+        "case_id": 5
+      },
+      "result": [
+        {
+          "case_sla_id": 9,
+          "case_id": 5,
+          "sla_def_id": 3,
+          "stage": "in_progress",
+          "start_time": "2025-08-27 15:34:08",
+          "breach_time": "2025-08-27 16:34:08",
+          "has_breached": 0,
+          "completed_time": null
+        },
+        {
+          "case_sla_id": 10,
+          "case_id": 5,
+          "sla_def_id": 12,
+          "stage": "paused",
+          "start_time": "2025-08-27 15:34:08",
+          "breach_time": "2025-08-28 11:34:08",
+          "has_breached": 0,
+          "completed_time": null
+        },
+        {
+          "case_sla_id": 2465,
+          "case_id": 5,
+          "sla_def_id": 3,
+          "stage": "canceled",
+          "start_time": "2025-08-27 15:34:08",
+          "breach_time": "2025-08-27 16:34:08",
+          "has_breached": 0,
+          "completed_time": null
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_case_knowledge_linkages",
+      "args": {
+        "case_id": 5
+      },
+      "result": [
+        {
+          "case_kb_id": 1,
+          "case_id": 5,
+          "knowledge_id": 195,
+          "used_as": "applied"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "retrieve_knowledge",
+      "args": {
+        "knowledge_id": 195
+      },
+      "result": [
+        {
+          "knowledge_id": 195,
+          "kb_number": "KB-0000195",
+          "title": "Issue Resolution related to Palo Alto Networks PA-3220, step-by-step guide",
+          "state": "published",
+          "visibility": "internal",
+          "product_id": 128,
+          "owner_id": 170,
+          "sys_created_on": "2025-08-27 15:34:47",
+          "body": "Product: Palo Alto Networks PA-3220 Summary: Device reboots/packet loss after content update. Resolution Steps: 1) Export tech support file. 2) Roll back PAN-OS/content. 3) Review dataplane crashes and session logs. 4) Disable problematic profiles. 5) Apply fixed content/PAN-OS. Rules: Preserve logs. change ticket. Workarounds: Fail over HA. bypass new profiles. Policies & Process: TAC case. RCA."
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "update_case_sla_details",
+      "args": {
+        "case_sla_id": 9,
+        "stage": "completed"
+      },
+      "result": {
+        "case_sla_id": 9,
+        "case_id": 5,
+        "sla_def_id": 3,
+        "stage": "completed",
+        "start_time": "2025-08-27 15:34:08",
+        "breach_time": "2025-08-27 16:34:08",
+        "has_breached": 0,
+        "completed_time": null
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_case_sla_details",
+      "args": {
+        "case_sla_id": 10,
+        "stage": "completed"
+      },
+      "result": {
+        "case_sla_id": 10,
+        "case_id": 5,
+        "sla_def_id": 12,
+        "stage": "completed",
+        "start_time": "2025-08-27 15:34:08",
+        "breach_time": "2025-08-28 11:34:08",
+        "has_breached": 0,
+        "completed_time": null
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_case",
+      "args": {
+        "case_id": 5,
+        "state": "resolved"
+      },
+      "result": {
+        "case_id": 5,
+        "number": "CS-0000005",
+        "account_id": 1,
+        "contact_id": 123,
+        "product_id": 128,
+        "installed_product_id": 3,
+        "channel": "social",
+        "priority": "moderate",
+        "state": "resolved",
+        "short_description": "Product: Palo Alto Networks PA-3220, Issue: is not working as expected.",
+        "assignment_group_id": 18,
+        "assigned_to": 62,
+        "escalation": 0,
+        "escalation_reason": null,
+        "reopen_count": 0,
+        "sys_created_on": "2025-08-27 15:31:08",
+        "sys_updated_on": "2026-12-12 14:06:51",
+        "closed_on": null
+      },
+      "is_error": false
+    },
+    {
+      "function": "delete_case_knowledge_linkages",
+      "args": {
+        "case_kb_id": 1
+      },
+      "result": {
+        "deleted": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_case",
+      "args": {
+        "case_id": 5,
+        "state": "closed"
+      },
+      "result": {
+        "case_id": 5,
+        "number": "CS-0000005",
+        "account_id": 1,
+        "contact_id": 123,
+        "product_id": 128,
+        "installed_product_id": 3,
+        "channel": "social",
+        "priority": "moderate",
+        "state": "closed",
+        "short_description": "Product: Palo Alto Networks PA-3220, Issue: is not working as expected.",
+        "assignment_group_id": 18,
+        "assigned_to": 62,
+        "escalation": 0,
+        "escalation_reason": null,
+        "reopen_count": 0,
+        "sys_created_on": "2025-08-27 15:31:08",
+        "sys_updated_on": "2026-12-12 14:06:51",
+        "closed_on": null
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Check Case SLA ",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Check Case Knowledge Linkage Deleted",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "Check For SLA in State Canceled",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": " Check Case State Updated to Closed",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Check Case SLA ",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "case_knowledge": {
+      "before_count": 527,
+      "after_count": 526,
+      "removed_keys": [
+        1
+      ],
+      "added_keys": [],
+      "changed_fields": {}
+    },
+    "case_sla": {
+      "before_count": 2465,
+      "after_count": 2465,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "9": [
+          "stage"
+        ],
+        "10": [
+          "stage"
+        ]
+      }
+    },
+    "customer_case": {
+      "before_count": 1232,
+      "after_count": 1232,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "5": [
+          "state",
+          "sys_updated_on"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}

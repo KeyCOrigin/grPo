@@ -1,0 +1,281 @@
+{
+  "task_id": "task_20251203_064555_149_66392a82_d124b805",
+  "phase": "baseline",
+  "database_id": "csm-reference-fd0e2373a700",
+  "seed_sha256": "5023223f95462aff5d7547a621d23771575f416682f19dee37e20438ae7be0ce",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "We're restructuring our field operations to support a new enterprise engagement for Horizon Fleet Services and need both the customer record and field ownership to be set up correctly. Please register Horizon Fleet Services as an active customer in the system and create a dedicated field coordination group named \"Horizon Field Response Coordination\" to oversee on-site activities. Select one manager with Field Service Coordination experience and move them to the new field group.",
+  "actor": [
+    [
+      32,
+      "admin",
+      0
+    ]
+  ],
+  "policy_review": "review_actor_inactive",
+  "calls": [
+    {
+      "function": "list_user_groups",
+      "args": {
+        "name": "Field Service Coordination_3"
+      },
+      "result": [
+        {
+          "group_id": 54,
+          "name": "Field Service Coordination_3",
+          "type": "field",
+          "active": 1,
+          "sys_created_on": "2025-08-27 15:41:49"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "list_group_members",
+      "args": {
+        "group_id": 54
+      },
+      "result": [
+        {
+          "member_id": 54,
+          "group_id": 54,
+          "user_id": 518,
+          "sys_created_on": "2025-08-27 15:42:57"
+        },
+        {
+          "member_id": 150,
+          "group_id": 54,
+          "user_id": 310,
+          "sys_created_on": "2025-08-27 15:39:29"
+        },
+        {
+          "member_id": 399,
+          "group_id": 54,
+          "user_id": 747,
+          "sys_created_on": "2025-08-27 15:46:16"
+        },
+        {
+          "member_id": 618,
+          "group_id": 54,
+          "user_id": 633,
+          "sys_created_on": "2025-08-27 15:40:55"
+        },
+        {
+          "member_id": 671,
+          "group_id": 54,
+          "user_id": 162,
+          "sys_created_on": "2025-08-27 15:38:40"
+        },
+        {
+          "member_id": 689,
+          "group_id": 54,
+          "user_id": 630,
+          "sys_created_on": "2025-08-27 15:32:53"
+        },
+        {
+          "member_id": 881,
+          "group_id": 54,
+          "user_id": 708,
+          "sys_created_on": "2025-08-27 15:45:55"
+        },
+        {
+          "member_id": 897,
+          "group_id": 54,
+          "user_id": 181,
+          "sys_created_on": "2025-08-27 15:44:59"
+        },
+        {
+          "member_id": 900,
+          "group_id": 54,
+          "user_id": 584,
+          "sys_created_on": "2025-08-27 15:44:29"
+        },
+        {
+          "member_id": 956,
+          "group_id": 54,
+          "user_id": 357,
+          "sys_created_on": "2025-08-27 15:33:43"
+        },
+        {
+          "member_id": 957,
+          "group_id": 54,
+          "user_id": 422,
+          "sys_created_on": "2025-08-27 15:36:20"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "list_users",
+      "args": {
+        "user_id": 518
+      },
+      "result": [
+        {
+          "user_id": 518,
+          "first_name": "Jennifer",
+          "last_name": "Vasquez",
+          "email": "jennifer.vasquez@servicenow.com",
+          "role": "manager",
+          "location_id": 518,
+          "active": 1,
+          "sys_created_on": "2025-08-27 15:32:07"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "create_new_account",
+      "args": {
+        "name": "Horizon Fleet Services",
+        "account_type": "customer",
+        "active": true
+      },
+      "result": {
+        "account_id": 53,
+        "name": "Horizon Fleet Services",
+        "account_type": "customer",
+        "email_domain": null,
+        "active": 1,
+        "sys_created_on": "2026-12-12 14:06:47",
+        "sys_updated_on": "2026-12-12 14:06:47"
+      },
+      "is_error": false
+    },
+    {
+      "function": "add_new_user_group",
+      "args": {
+        "name": "Horizon Field Response Coordination",
+        "type": "field",
+        "active": true
+      },
+      "result": {
+        "group_id": 81,
+        "name": "Horizon Field Response Coordination",
+        "type": "field",
+        "active": 1,
+        "sys_created_on": "2026-12-12 14:06:47",
+        "sys_updated_on": "2026-12-12 14:06:47"
+      },
+      "is_error": false
+    },
+    {
+      "function": "list_user_groups",
+      "args": {
+        "name": "Horizon Field Response Coordination"
+      },
+      "result": [
+        {
+          "group_id": 81,
+          "name": "Horizon Field Response Coordination",
+          "type": "field",
+          "active": 1,
+          "sys_created_on": "2026-12-12 14:06:47"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "add_new_group_member",
+      "args": {
+        "group_id": 81,
+        "user_id": 518
+      },
+      "result": {
+        "member_id": 960,
+        "group_id": 81,
+        "user_id": 518,
+        "sys_created_on": "2026-12-12 14:06:47"
+      },
+      "is_error": false
+    },
+    {
+      "function": "remove_group_membership",
+      "args": {
+        "group_id": 54,
+        "user_id": 518
+      },
+      "result": {
+        "deleted": 1
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Verify Horizon Fleet Services Customer Account Creation",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Verify Horizon Field Response Coordination Group Creation",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Verify Manager 518 is Assigned to Horizon Field Response Coordination",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Verify Manager 518 is Removed from Field Service Coordination_3",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "account": {
+      "before_count": 52,
+      "after_count": 53,
+      "removed_keys": [],
+      "added_keys": [
+        53
+      ],
+      "changed_fields": {}
+    },
+    "sqlite_sequence": {
+      "before_count": 17,
+      "after_count": 17,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "user_group": [
+          "seq"
+        ],
+        "user_group_member": [
+          "seq"
+        ],
+        "account": [
+          "seq"
+        ]
+      }
+    },
+    "user_group": {
+      "before_count": 80,
+      "after_count": 81,
+      "removed_keys": [],
+      "added_keys": [
+        81
+      ],
+      "changed_fields": {}
+    },
+    "user_group_member": {
+      "before_count": 959,
+      "after_count": 959,
+      "removed_keys": [
+        54
+      ],
+      "added_keys": [
+        960
+      ],
+      "changed_fields": {}
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}

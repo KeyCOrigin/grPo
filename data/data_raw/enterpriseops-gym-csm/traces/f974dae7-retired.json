@@ -1,0 +1,130 @@
+{
+  "task_id": "task_20251208_123126_960_c4ad7a70_f974dae7",
+  "phase": "retired",
+  "database_id": "csm-reference-e10723dcbe4f",
+  "seed_sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "Andrew Bell from Avery Ltd reached out through a social channel reporting that their installed hardware 'palo alto networks pa-3220 variant 8' is producing unusually high operating noise. Please log a new support case for this issue and register an interaction.",
+  "actor": [
+    [
+      50,
+      "admin",
+      1
+    ]
+  ],
+  "policy_review": "review_retired_asset_and_generic_case_alternative",
+  "calls": [
+    {
+      "function": "find_account",
+      "args": {
+        "name": "Avery Ltd"
+      },
+      "result": {
+        "account_id": 44,
+        "name": "Avery Ltd",
+        "account_type": "customer",
+        "email_domain": "averyltd.com",
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_user",
+      "args": {
+        "name": "Andrew Bell"
+      },
+      "result": {
+        "user_id": 21,
+        "first_name": "Andrew",
+        "last_name": "Bell",
+        "email": "andrew.bell58@averyltd.com",
+        "role": "customer",
+        "location_id": 21,
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_product",
+      "args": {
+        "name": "Palo Alto Networks PA-3220 Variant 8"
+      },
+      "result": {
+        "product_id": 140,
+        "name": "Palo Alto Networks PA-3220 Variant 8",
+        "category": "hardware",
+        "lifecycle_state": "active"
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_contacts",
+      "args": {
+        "account_id": 44,
+        "portal_user_id": 21,
+        "active": true
+      },
+      "result": [
+        {
+          "contact_id": 101,
+          "account_id": 44,
+          "portal_user_id": 21,
+          "active": 1,
+          "is_primary": 1,
+          "sys_created_on": "2025-08-27 15:48:52"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "retrieve_installed_products",
+      "args": {
+        "account_id": 44,
+        "product_id": 140
+      },
+      "result": [
+        {
+          "installed_product_id": 243,
+          "account_id": 44,
+          "product_id": 140,
+          "location_id": 890,
+          "serial_number": "P140-690917-4065",
+          "status": "retired",
+          "warranty_end": "2028-03-14",
+          "sys_created_on": "2025-08-27 15:41:50"
+        }
+      ],
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Case Successfully Created",
+      "actual": 0,
+      "expected": 1,
+      "passed": false
+    },
+    {
+      "name": "Interaction Logged for the Case",
+      "actual": 0,
+      "expected": 1,
+      "passed": false
+    }
+  ],
+  "state_diff": {
+    "installed_product": {
+      "before_count": 300,
+      "after_count": 300,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "243": [
+          "status"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}
