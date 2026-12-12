@@ -1,0 +1,156 @@
+{
+  "task_id": "task_20251221_150109_770_e5bf1251_93959046",
+  "execution_mode": "native_preflight",
+  "policy_audit": "not_adjudicated",
+  "services": {
+    "gym-email-mcp": {
+      "database_id": "hybrid-a1f262b72045",
+      "seed": "seeds/gym-email-mcp/db_1765361971944_6ld5uejbx.sql",
+      "native_tools": 79
+    },
+    "sn-csm-server": {
+      "database_id": "hybrid-a1f262b72045",
+      "seed": "seeds/sn-csm-server/db_1765911128077_1id62vdcy.sql",
+      "native_tools": 89
+    }
+  },
+  "oracle_schemas": {
+    "delete_message": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the message to delete"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "find_contact_by_portal_user": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "portal_user_id": {
+            "type": "integer",
+            "description": "Unique identifier of the portal user associated with this record. This value references the primary key of the user in the User table."
+          }
+        },
+        "required": [
+          "portal_user_id"
+        ]
+      }
+    },
+    "list_messages": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Maximum number of messages to return. This field defaults to 100",
+            "default": 100
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "Page token to retrieve a specific page of results in the list"
+          },
+          "q": {
+            "type": "string",
+            "description": "Only return messages matching the specified query. Supports the same query format as the Email search box"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only return messages with labels that match all of the specified label IDs",
+            "default": []
+          },
+          "includeSpamTrash": {
+            "type": "boolean",
+            "description": "Include messages from SPAM and TRASH in the results",
+            "default": false
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    },
+    "update_contact": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "Unique identifier of the contact to update."
+          },
+          "account_id": {
+            "type": "integer",
+            "description": "Account ID to update for this contact."
+          },
+          "portal_user_id": {
+            "type": "integer",
+            "description": "Updated Unique identifier of the portal user associated with this record. This value references the primary key of the user in the User table."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Update the active status of the contact."
+          },
+          "is_primary": {
+            "type": "boolean",
+            "description": "Update whether this is the primary contact."
+          }
+        },
+        "required": [
+          "contact_id"
+        ]
+      }
+    }
+  },
+  "verification": [
+    {
+      "gym": "gym-email-mcp",
+      "name": "Verify message deletion",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Contact update",
+      "expected": 1,
+      "actual": 0,
+      "passed": false
+    },
+    {
+      "gym": "gym-email-mcp",
+      "name": "Verify message deletion",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Contact update",
+      "expected": 1,
+      "actual": 0,
+      "passed": false
+    }
+  ],
+  "status": "preflight_only"
+}

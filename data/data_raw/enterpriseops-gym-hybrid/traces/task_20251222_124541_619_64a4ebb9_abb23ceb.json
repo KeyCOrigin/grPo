@@ -1,0 +1,1010 @@
+{
+  "task_id": "task_20251222_124541_619_64a4ebb9_abb23ceb",
+  "execution_mode": "native_mcp_reference",
+  "policy_audit": "not_adjudicated",
+  "services": {
+    "gym-google-drive-mcp": {
+      "database_id": "hybrid-273d51933b9c",
+      "seed": "seeds/gym-google-drive-mcp/db_1765211066177_klym6f8bt.sql",
+      "native_tools": 55
+    },
+    "gym-itsm-mcp": {
+      "database_id": "hybrid-273d51933b9c",
+      "seed": "seeds/gym-itsm-mcp/db_1766050008542_4gw043g58.sql",
+      "native_tools": 93
+    }
+  },
+  "oracle_schemas": {
+    "create_comments": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "The ID of the file to comment on (required)",
+            "minLength": 1,
+            "examples": [
+              "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+              "1mGSuea-bkBcvWaakJdZnjGpVN3rUw1cBG7XWLXj9M8s"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "The plain text content of the comment (required)",
+            "minLength": 1,
+            "maxLength": 8192,
+            "examples": [
+              "Please review this section",
+              "Great work on this document!",
+              "Could you clarify this point?"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "description": "A region of the document represented as a JSON string (optional). For anchored comments on supported file types.",
+            "examples": [
+              "{\"r\":\"kix.abc123\"}",
+              "{\"line\": {\"startLineNumber\": 5, \"endLineNumber\": 7}}"
+            ]
+          }
+        },
+        "required": [
+          "fileId",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_file": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "ignoreDefaultVisibility": {
+            "type": "boolean",
+            "description": "Ignore the domain's default visibility for the file.",
+            "default": false
+          },
+          "keepRevisionForever": {
+            "type": "boolean",
+            "description": "Whether to set the keepForever field in the new head revision.",
+            "default": false
+          },
+          "ocrLanguage": {
+            "type": "string",
+            "description": "Hint for OCR language (ISO 639-1 code)"
+          },
+          "supportsAllDrives": {
+            "type": "boolean",
+            "description": "Whether the request supports both My Drives and shared drives"
+          },
+          "uploadType": {
+            "type": "string",
+            "enum": [
+              "media",
+              "multipart",
+              "resumable"
+            ],
+            "description": "The type of upload request to the /upload URI.",
+            "default": "media"
+          },
+          "useContentAsIndexableText": {
+            "type": "boolean",
+            "description": "Whether to use the uploaded content as indexable text"
+          },
+          "includePermissionsForView": {
+            "type": "string",
+            "description": "Specifies which additional view's permissions to include in the response. Only 'published' is supported"
+          },
+          "includeLabels": {
+            "type": "string",
+            "description": "A comma-separated list of IDs of labels to include in the labelInfo part of the response"
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The permissions to set for the file."
+          },
+          "properties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are private to the requesting app"
+          },
+          "appProperties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are visible to all apps"
+          },
+          "permissionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the permissions to set for the file."
+          },
+          "contentRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "readOnly": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is read-only."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "The reason for the content restriction."
+                },
+                "ownerRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the owner."
+                },
+                "systemRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the system."
+                }
+              }
+            },
+            "description": "Content restriction details"
+          },
+          "copyRequiresWriterPermission": {
+            "type": "boolean",
+            "description": "Whether the options to copy, print, or download this file, should be disabled for readers and commenters"
+          },
+          "contentHints": {
+            "type": "object",
+            "properties": {
+              "indexableText": {
+                "type": "string",
+                "description": "Text to be indexed for the file to improve fullText queries"
+              },
+              "thumbnail": {
+                "type": "object",
+                "description": "Thumbnail image and metadata"
+              }
+            },
+            "description": "Content hints for the file"
+          },
+          "writersCanShare": {
+            "type": "boolean",
+            "description": "Whether writers can share the document with other users"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The MIME type of the file",
+            "examples": [
+              "text/plain",
+              "image/jpeg",
+              "application/pdf"
+            ]
+          },
+          "folderColorRgb": {
+            "type": "string",
+            "description": "The color for a folder or a shortcut to a folder"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the file",
+            "examples": [
+              "document.txt",
+              "photo.jpg"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the file"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Whether the user has starred the file"
+          },
+          "trashed": {
+            "type": "boolean",
+            "description": "Whether the file has been trashed"
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "The time at which the file was created"
+          },
+          "modifiedTime": {
+            "type": "string",
+            "description": "The last time the file was modified by anyone"
+          },
+          "originalFilename": {
+            "type": "string",
+            "description": "The original filename of the uploaded file"
+          },
+          "shortcutDetails": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "description": "The ID of the file that this shortcut points to"
+              }
+            },
+            "description": "Shortcut file details"
+          },
+          "inheritedPermissionsDisabled": {
+            "type": "boolean",
+            "description": "Whether the permissions of this file are inherited from a parent folder"
+          },
+          "downloadRestrictions": {
+            "type": "object",
+            "properties": {
+              "restricted": {
+                "type": "boolean",
+                "description": "Whether the file is restricted from download"
+              },
+              "reason": {
+                "type": "string",
+                "description": "The reason for the download restriction"
+              }
+            },
+            "description": "Download restrictions metadata"
+          }
+        },
+        "required": [
+          "name",
+          "mimeType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "find_location_by_given_name": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the location to find"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "get_user_using_email": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User's email address",
+            "format": "email"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    "register_configuration_item": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "CI name (required, 1-120 characters)",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "owner_id": {
+            "type": "string",
+            "description": "User ID who owns the CI"
+          },
+          "location_id": {
+            "type": "string",
+            "description": "Location ID where CI is located"
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Serial number (unique, 1-60 characters)",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "status": {
+            "type": "string",
+            "description": "CI status (in_use, in_stock, maintenance, retired, disposed)",
+            "enum": [
+              "in_use",
+              "in_stock",
+              "maintenance",
+              "retired",
+              "disposed"
+            ]
+          },
+          "cost": {
+            "type": "number",
+            "description": "Cost of the CI (must be >= 0)",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "owner_id",
+          "location_id",
+          "serial_number",
+          "status",
+          "cost"
+        ]
+      }
+    },
+    "update_configuration_item": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "configuration_item_id": {
+            "type": "string",
+            "description": "Unique identifier of the CI to update"
+          },
+          "owner_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Updated owner user ID"
+          },
+          "location_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Updated location ID"
+          },
+          "serial_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Updated serial number (must remain unique)",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Updated CI status (in_use, in_stock, maintenance, retired, disposed)",
+            "enum": [
+              "in_use",
+              "in_stock",
+              "maintenance",
+              "retired",
+              "disposed"
+            ]
+          },
+          "cost": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Updated cost (must be >= 0)",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Updated CI name",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "configuration_item_id"
+        ]
+      }
+    },
+    "update_files": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "The ID of the file to update (required). This is the unique identifier for the file in Google Drive.",
+            "minLength": 1,
+            "examples": [
+              "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+              "1mGSuea-bkBcvWaakJdZnjGpVN3rUw1cBG7XWLXj9M8s",
+              "1abc123def456ghi789jkl012mno345pqr678stu901vwx"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the file (optional)",
+            "examples": [
+              "Updated Document Name",
+              "My New File"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the file (optional)",
+            "examples": [
+              "Updated description",
+              "This is my updated file"
+            ]
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The MIME type of the file (optional)",
+            "examples": [
+              "application/vnd.google-apps.document",
+              "application/pdf",
+              "text/plain"
+            ]
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Whether the user has starred the file (optional)",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "trashed": {
+            "type": "boolean",
+            "description": "Whether the file has been trashed (optional)",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are private to the requesting app (optional)",
+            "examples": [
+              {
+                "custom_field": "custom_value",
+                "priority": "high"
+              },
+              {
+                "department": "engineering",
+                "status": "active"
+              }
+            ]
+          },
+          "appProperties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are visible to all apps (optional)",
+            "examples": [
+              {
+                "app_version": "1.0",
+                "last_sync": "2024-01-16T10:00:00Z"
+              },
+              {
+                "category": "work",
+                "tags": [
+                  "important",
+                  "draft"
+                ]
+              }
+            ]
+          },
+          "addParents": {
+            "type": "string",
+            "description": "A comma-separated list of parent IDs to add (optional)",
+            "examples": [
+              "parent_folder_1",
+              "parent_folder_1,parent_folder_2"
+            ]
+          },
+          "removeParents": {
+            "type": "string",
+            "description": "A comma-separated list of parent IDs to remove (optional)",
+            "examples": [
+              "old_parent_1",
+              "old_parent_1,old_parent_2"
+            ]
+          },
+          "supportsAllDrives": {
+            "type": "boolean",
+            "description": "Whether the requesting application supports both My Drives and shared drives (optional, default: true)"
+          },
+          "includePermissionsForView": {
+            "type": "string",
+            "description": "Specifies which additional view's permissions to include in the response. Only 'published' is supported (optional)"
+          },
+          "includeLabels": {
+            "type": "string",
+            "description": "A comma-separated list of IDs of labels to include in the labelInfo part of the response (optional)",
+            "examples": [
+              "label_1,label_2",
+              "important,draft,review"
+            ]
+          }
+        },
+        "required": [
+          "fileId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "calls": [
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "get_user_using_email",
+      "args": {
+        "email": "joanne.simpson@servicenow.com"
+      },
+      "result": {
+        "user_id": "USER_004",
+        "user_name": "joanne.simpson",
+        "first_name": "Joanne",
+        "last_name": "Simpson",
+        "email": "joanne.simpson@servicenow.com",
+        "phone": "+916014562413",
+        "role": "manager",
+        "active": true,
+        "org_id": "ORG_001",
+        "location_id": "LOC_004",
+        "created_on": "2025-08-27T15:35:46",
+        "updated_on": "2026-02-01T00:17:24"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "find_location_by_given_name",
+      "args": {
+        "name": "NYC Sales Office"
+      },
+      "result": {
+        "location_id": "LOC_002",
+        "name": "NYC Sales Office",
+        "plot_no": "101",
+        "street": "Broadway",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "active": true,
+        "org_id": "ORG_001",
+        "created_on": "2023-01-05T09:00:00",
+        "updated_on": "2023-01-05T09:00:00"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "register_configuration_item",
+      "args": {
+        "name": "AI_Compute_Node_01",
+        "owner_id": "USER_004",
+        "location_id": "LOC_002",
+        "serial_number": "AI-SRV-2025-X99",
+        "status": "in_stock",
+        "cost": 15000
+      },
+      "result": {
+        "configuration_item_id": "CI_101",
+        "name": "AI_Compute_Node_01",
+        "serial_number": "AI-SRV-2025-X99",
+        "owner_id": "USER_004",
+        "location_id": "LOC_002",
+        "status": "in_stock",
+        "cost": 15000.0,
+        "created_on": "2026-12-12T06:44:05.375266",
+        "updated_on": "2026-12-12T06:44:05.375266"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Asset_Docs_AI_Node",
+        "mimeType": "application/vnd.google-apps.folder"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "DA7C946E9EC74A5B808DAEED00",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "application/vnd.google-apps.folder",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "1a68e1eb-6a02-420a-abf6-04bd6580406a",
+          "name": "Asset_Docs_AI_Node",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:44:05",
+          "modifiedTime": "2026-12-12T06:44:05",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Setup_Guide.txt",
+        "mimeType": "text/plain",
+        "parents": [
+          "1a68e1eb-6a02-420a-abf6-04bd6580406a"
+        ]
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [
+            "1a68e1eb-6a02-420a-abf6-04bd6580406a"
+          ],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "DA7C946E9EC74A5B808DAEED00",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "text/plain",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "ba283eae-15cc-4bf6-83a3-3b36afadb2bb",
+          "name": "Setup_Guide.txt",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:44:05",
+          "modifiedTime": "2026-12-12T06:44:05",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "update_files",
+      "args": {
+        "fileId": "ba283eae-15cc-4bf6-83a3-3b36afadb2bb",
+        "description": "Standard Operating Procedure"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "id": "ba283eae-15cc-4bf6-83a3-3b36afadb2bb",
+          "name": "Setup_Guide.txt",
+          "mimeType": "text/plain",
+          "description": "Standard Operating Procedure",
+          "fileExtension": null,
+          "fullFileExtension": null,
+          "originalFilename": null,
+          "size": "0",
+          "md5Checksum": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "createdTime": "2026-12-12T06:44:05Z",
+          "modifiedTime": "2026-12-12T06:44:05.467278Z",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "trashedTime": null,
+          "starred": false,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "viewedByMe": false,
+          "modifiedByMe": true,
+          "ownedByMe": true,
+          "shared": false,
+          "copyRequiresWriterPermission": false,
+          "writersCanShare": true,
+          "hasThumbnail": false,
+          "thumbnailVersion": null,
+          "thumbnailLink": null,
+          "iconLink": "https://drive.google.com/thumbnail?id=ba283eae-15cc-4bf6-83a3-3b36afadb2bb&sz=w16-h16",
+          "webViewLink": "https://drive.google.com/file/d/ba283eae-15cc-4bf6-83a3-3b36afadb2bb/view",
+          "webContentLink": "https://drive.google.com/uc?id=ba283eae-15cc-4bf6-83a3-3b36afadb2bb&export=download",
+          "folderColorRgb": null,
+          "contentRestricted": false,
+          "contentRestrictionReason": null,
+          "contentRestrictionTime": null,
+          "ownerRestricted": false,
+          "systemRestricted": false,
+          "downloadRestrictedForReaders": false,
+          "downloadRestrictedForWriters": false,
+          "resourceKey": null,
+          "securityUpdateEligible": false,
+          "securityUpdateEnabled": false,
+          "inheritedPermissionsDisabled": false,
+          "hasAugmentedPermissions": false,
+          "version": "1",
+          "headRevisionId": null,
+          "quotaBytesUsed": "0",
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "properties": null,
+          "appProperties": null,
+          "shortcutTargetId": null,
+          "shortcutTargetMimeType": null,
+          "shortcutTargetResourceKey": null,
+          "kind": "drive#file",
+          "owners": [
+            {
+              "kind": "drive#user",
+              "displayName": "Carmen Alvarez",
+              "photoLink": "https://lh3.googleusercontent.com/a-/IuHhgnjKtremXjk7_tCQKs_38uYwCsuc=s512-c",
+              "me": true,
+              "permissionId": "9e2a66d40a13450dbef56d074f",
+              "emailAddress": "carmenalvarez22@airbnb.com"
+            }
+          ],
+          "lastModifyingUser": {
+            "kind": "drive#user",
+            "displayName": "Carmen Alvarez",
+            "photoLink": "https://lh3.googleusercontent.com/a-/IuHhgnjKtremXjk7_tCQKs_38uYwCsuc=s512-c",
+            "me": true,
+            "permissionId": "9e2a66d40a13450dbef56d074f",
+            "emailAddress": "carmenalvarez22@airbnb.com"
+          },
+          "driveId": "DA7C946E9EC74A5B808DAEED00",
+          "sharingUser": null,
+          "trashingUser": null,
+          "parents": [
+            "1a68e1eb-6a02-420a-abf6-04bd6580406a"
+          ],
+          "permissions": null,
+          "labelInfo": null,
+          "exportLinks": null,
+          "spaces": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "contentHints": null,
+          "viewersCanCopyContent": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "linkShareMetadata": null,
+          "shortcutDetails": null,
+          "downloadRestrictions": null
+        },
+        "status": "success",
+        "message": "File updated successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_comments",
+      "args": {
+        "fileId": "ba283eae-15cc-4bf6-83a3-3b36afadb2bb",
+        "content": "Asset provisioning started"
+      },
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "id": "0ae91fb7-7467-4de5-85c3-d2dca3128d8f",
+          "content": "Asset provisioning started",
+          "author": {
+            "kind": "drive#user",
+            "me": true,
+            "displayName": "Carmen Alvarez",
+            "photoLink": "https://lh3.googleusercontent.com/a-/IuHhgnjKtremXjk7_tCQKs_38uYwCsuc=s512-c"
+          },
+          "createdTime": "2026-12-12T06:44:05.495135Z",
+          "modifiedTime": "2026-12-12T06:44:05.495135Z",
+          "resolved": false,
+          "deleted": false,
+          "anchor": null,
+          "htmlContent": "<p>Asset provisioning started</p>",
+          "quotedFileContent": null,
+          "kind": "drive#comment",
+          "replies": [],
+          "mentionedEmailAddresses": [],
+          "assigneeEmailAddress": null
+        }
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "update_configuration_item",
+      "args": {
+        "configuration_item_id": "CI_101",
+        "name": "AI_Compute_Node_01 [Docs Linked]"
+      },
+      "result": {
+        "configuration_item_id": "CI_101",
+        "name": "AI_Compute_Node_01 [Docs Linked]",
+        "serial_number": "AI-SRV-2025-X99",
+        "owner_id": "USER_004",
+        "location_id": "LOC_002",
+        "status": "in_stock",
+        "cost": 15000.0,
+        "created_on": "2026-12-12T06:44:05.375266",
+        "updated_on": "2026-12-12T06:44:05.524274"
+      },
+      "is_error": false
+    }
+  ],
+  "state_audit": {
+    "gym-google-drive-mcp": {
+      "comments": {
+        "before": {
+          "rows": 500,
+          "sha256": "67d608aad61357caee8f5ece07da7ca37fe6fef1fc70729a4f58909f578862de"
+        },
+        "after": {
+          "rows": 501,
+          "sha256": "21e4a62f15f0d7dc205979767b7850916f91be98e906849851a8a552babbcb7c"
+        }
+      },
+      "files": {
+        "before": {
+          "rows": 500,
+          "sha256": "faf6594b390e494124d69ce978744338cfeb96167c67683f7b7387222e95e9a7"
+        },
+        "after": {
+          "rows": 502,
+          "sha256": "dfecea4a6449ffbb7fd30871f6043fb525b7c306880c46c3c701e71ace3e2252"
+        }
+      }
+    },
+    "gym-itsm-mcp": {
+      "configuration_item": {
+        "before": {
+          "rows": 100,
+          "sha256": "ac9aac6ec26e298f220a52fa5e75631e12d7c4046a549acae5b2e641faa4f7bc"
+        },
+        "after": {
+          "rows": 101,
+          "sha256": "1d50c52d177b1fa8854675b825338054d51fa0b8045b68468442e15577b7bdb3"
+        }
+      }
+    }
+  },
+  "verification": [
+    {
+      "gym": "gym-itsm-mcp",
+      "name": "Verify Asset Registered",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "name": "Verify Asset Owner & Location",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Drive Folder",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Setup Guide",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Comment",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "status": "passed"
+}

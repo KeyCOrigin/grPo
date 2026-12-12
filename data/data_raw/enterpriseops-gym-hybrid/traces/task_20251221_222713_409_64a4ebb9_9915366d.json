@@ -1,0 +1,753 @@
+{
+  "task_id": "task_20251221_222713_409_64a4ebb9_9915366d",
+  "execution_mode": "native_mcp_reference",
+  "policy_audit": "not_adjudicated",
+  "services": {
+    "gym-google-drive-mcp": {
+      "database_id": "hybrid-a0d787f25fab",
+      "seed": "seeds/gym-google-drive-mcp/db_1765211066177_klym6f8bt.sql",
+      "native_tools": 55
+    },
+    "gym-itsm-mcp": {
+      "database_id": "hybrid-a0d787f25fab",
+      "seed": "seeds/gym-itsm-mcp/db_1766050008542_4gw043g58.sql",
+      "native_tools": 93
+    }
+  },
+  "oracle_schemas": {
+    "add_new_group_member": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "Group's unique identifier",
+            "default": ""
+          },
+          "user_id": {
+            "type": "string",
+            "description": "User's unique identifier",
+            "default": ""
+          }
+        },
+        "required": [
+          "group_id",
+          "user_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "add_new_user_group": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Group's name",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "type": {
+            "type": "string",
+            "description": "Group's type",
+            "enum": [
+              "IT Support",
+              "Service Desk",
+              "Field Support Technicians",
+              "Infrastructure Problem Team"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the group is active",
+            "default": true
+          },
+          "email": {
+            "type": "string",
+            "description": "Group's email address",
+            "format": "email",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "description": "Group's description",
+            "default": ""
+          },
+          "manager_id": {
+            "type": "string",
+            "description": "Group manager's user ID",
+            "default": ""
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_comments": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "The ID of the file to comment on (required)",
+            "minLength": 1,
+            "examples": [
+              "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+              "1mGSuea-bkBcvWaakJdZnjGpVN3rUw1cBG7XWLXj9M8s"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "The plain text content of the comment (required)",
+            "minLength": 1,
+            "maxLength": 8192,
+            "examples": [
+              "Please review this section",
+              "Great work on this document!",
+              "Could you clarify this point?"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "description": "A region of the document represented as a JSON string (optional). For anchored comments on supported file types.",
+            "examples": [
+              "{\"r\":\"kix.abc123\"}",
+              "{\"line\": {\"startLineNumber\": 5, \"endLineNumber\": 7}}"
+            ]
+          }
+        },
+        "required": [
+          "fileId",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_file": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "ignoreDefaultVisibility": {
+            "type": "boolean",
+            "description": "Ignore the domain's default visibility for the file.",
+            "default": false
+          },
+          "keepRevisionForever": {
+            "type": "boolean",
+            "description": "Whether to set the keepForever field in the new head revision.",
+            "default": false
+          },
+          "ocrLanguage": {
+            "type": "string",
+            "description": "Hint for OCR language (ISO 639-1 code)"
+          },
+          "supportsAllDrives": {
+            "type": "boolean",
+            "description": "Whether the request supports both My Drives and shared drives"
+          },
+          "uploadType": {
+            "type": "string",
+            "enum": [
+              "media",
+              "multipart",
+              "resumable"
+            ],
+            "description": "The type of upload request to the /upload URI.",
+            "default": "media"
+          },
+          "useContentAsIndexableText": {
+            "type": "boolean",
+            "description": "Whether to use the uploaded content as indexable text"
+          },
+          "includePermissionsForView": {
+            "type": "string",
+            "description": "Specifies which additional view's permissions to include in the response. Only 'published' is supported"
+          },
+          "includeLabels": {
+            "type": "string",
+            "description": "A comma-separated list of IDs of labels to include in the labelInfo part of the response"
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The permissions to set for the file."
+          },
+          "properties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are private to the requesting app"
+          },
+          "appProperties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are visible to all apps"
+          },
+          "permissionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the permissions to set for the file."
+          },
+          "contentRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "readOnly": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is read-only."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "The reason for the content restriction."
+                },
+                "ownerRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the owner."
+                },
+                "systemRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the system."
+                }
+              }
+            },
+            "description": "Content restriction details"
+          },
+          "copyRequiresWriterPermission": {
+            "type": "boolean",
+            "description": "Whether the options to copy, print, or download this file, should be disabled for readers and commenters"
+          },
+          "contentHints": {
+            "type": "object",
+            "properties": {
+              "indexableText": {
+                "type": "string",
+                "description": "Text to be indexed for the file to improve fullText queries"
+              },
+              "thumbnail": {
+                "type": "object",
+                "description": "Thumbnail image and metadata"
+              }
+            },
+            "description": "Content hints for the file"
+          },
+          "writersCanShare": {
+            "type": "boolean",
+            "description": "Whether writers can share the document with other users"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The MIME type of the file",
+            "examples": [
+              "text/plain",
+              "image/jpeg",
+              "application/pdf"
+            ]
+          },
+          "folderColorRgb": {
+            "type": "string",
+            "description": "The color for a folder or a shortcut to a folder"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the file",
+            "examples": [
+              "document.txt",
+              "photo.jpg"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the file"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Whether the user has starred the file"
+          },
+          "trashed": {
+            "type": "boolean",
+            "description": "Whether the file has been trashed"
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "The time at which the file was created"
+          },
+          "modifiedTime": {
+            "type": "string",
+            "description": "The last time the file was modified by anyone"
+          },
+          "originalFilename": {
+            "type": "string",
+            "description": "The original filename of the uploaded file"
+          },
+          "shortcutDetails": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "description": "The ID of the file that this shortcut points to"
+              }
+            },
+            "description": "Shortcut file details"
+          },
+          "inheritedPermissionsDisabled": {
+            "type": "boolean",
+            "description": "Whether the permissions of this file are inherited from a parent folder"
+          },
+          "downloadRestrictions": {
+            "type": "object",
+            "properties": {
+              "restricted": {
+                "type": "boolean",
+                "description": "Whether the file is restricted from download"
+              },
+              "reason": {
+                "type": "string",
+                "description": "The reason for the download restriction"
+              }
+            },
+            "description": "Download restrictions metadata"
+          }
+        },
+        "required": [
+          "name",
+          "mimeType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "get_user_using_email": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User's email address",
+            "format": "email"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    "update_user_group": {
+      "gym-itsm-mcp": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "Group's unique identifier",
+            "default": ""
+          },
+          "name": {
+            "type": "string",
+            "description": "Updated group name",
+            "minLength": 1,
+            "maxLength": 80,
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "description": "Updated group type",
+            "enum": [
+              "IT Support",
+              "Service Desk",
+              "Field Support Technicians",
+              "Infrastructure Problem Team"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Updated active status"
+          }
+        },
+        "required": [
+          "group_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "calls": [
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "get_user_using_email",
+      "args": {
+        "email": "joanne.simpson@servicenow.com"
+      },
+      "result": {
+        "user_id": "USER_004",
+        "user_name": "joanne.simpson",
+        "first_name": "Joanne",
+        "last_name": "Simpson",
+        "email": "joanne.simpson@servicenow.com",
+        "phone": "+916014562413",
+        "role": "manager",
+        "active": true,
+        "org_id": "ORG_001",
+        "location_id": "LOC_004",
+        "created_on": "2025-08-27T15:35:46",
+        "updated_on": "2026-02-01T00:17:24"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "add_new_user_group",
+      "args": {
+        "name": "Cloud_Ops_Alpha",
+        "type": "IT Support",
+        "manager_id": "USER_004"
+      },
+      "result": {
+        "name": "Cloud_Ops_Alpha",
+        "type": "IT Support",
+        "active": true,
+        "email": null,
+        "description": null,
+        "manager_id": "USER_004",
+        "group_id": "GROUP_009",
+        "created_on": "2026-12-12T06:43:59.171457",
+        "updated_on": "2026-12-12T06:43:59.171457"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "add_new_group_member",
+      "args": {
+        "group_id": "GROUP_009",
+        "user_id": "USER_004"
+      },
+      "result": {
+        "member_id": "MEMBER_001",
+        "group_id": "GROUP_009",
+        "user_id": "USER_004",
+        "created_on": "2026-12-12T06:43:59.200458",
+        "updated_on": "2026-12-12T06:43:59.200458"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Cloud_Ops_Shared",
+        "mimeType": "application/vnd.google-apps.folder"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "DA7C946E9EC74A5B808DAEED00",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "application/vnd.google-apps.folder",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "e997bdd7-1f17-4412-b31e-a7f7ac9d707b",
+          "name": "Cloud_Ops_Shared",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:43:59",
+          "modifiedTime": "2026-12-12T06:43:59",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Charter.txt",
+        "mimeType": "text/plain",
+        "parents": [
+          "e997bdd7-1f17-4412-b31e-a7f7ac9d707b"
+        ]
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [
+            "e997bdd7-1f17-4412-b31e-a7f7ac9d707b"
+          ],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "DA7C946E9EC74A5B808DAEED00",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "text/plain",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "e1c3751c-3281-4751-83c6-aaf278790e6f",
+          "name": "Charter.txt",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:43:59",
+          "modifiedTime": "2026-12-12T06:43:59",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_comments",
+      "args": {
+        "fileId": "e1c3751c-3281-4751-83c6-aaf278790e6f",
+        "content": "Charter draft initialized"
+      },
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "id": "52fb56cb-f92d-4f6d-b60e-2d0aa7082b74",
+          "content": "Charter draft initialized",
+          "author": {
+            "kind": "drive#user",
+            "me": true,
+            "displayName": "Carmen Alvarez",
+            "photoLink": "https://lh3.googleusercontent.com/a-/IuHhgnjKtremXjk7_tCQKs_38uYwCsuc=s512-c"
+          },
+          "createdTime": "2026-12-12T06:43:59.287942Z",
+          "modifiedTime": "2026-12-12T06:43:59.287943Z",
+          "resolved": false,
+          "deleted": false,
+          "anchor": null,
+          "htmlContent": "<p>Charter draft initialized</p>",
+          "quotedFileContent": null,
+          "kind": "drive#comment",
+          "replies": [],
+          "mentionedEmailAddresses": [],
+          "assigneeEmailAddress": null
+        }
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "function": "update_user_group",
+      "args": {
+        "group_id": "GROUP_009",
+        "description": "Shared Drive: Cloud_Ops_Shared"
+      },
+      "result": {
+        "name": "Cloud_Ops_Alpha",
+        "type": "IT Support",
+        "active": true,
+        "email": null,
+        "description": "Shared Drive: Cloud_Ops_Shared",
+        "manager_id": "USER_004",
+        "group_id": "GROUP_009",
+        "created_on": "2026-12-12T06:43:59.171457",
+        "updated_on": "2026-12-12T06:43:59.171457"
+      },
+      "is_error": false
+    }
+  ],
+  "state_audit": {
+    "gym-google-drive-mcp": {
+      "comments": {
+        "before": {
+          "rows": 500,
+          "sha256": "67d608aad61357caee8f5ece07da7ca37fe6fef1fc70729a4f58909f578862de"
+        },
+        "after": {
+          "rows": 501,
+          "sha256": "1fd671c82e86e568fd1dac522881ebf48fc7a45319e0aae0401c199a8ba8deec"
+        }
+      },
+      "files": {
+        "before": {
+          "rows": 500,
+          "sha256": "faf6594b390e494124d69ce978744338cfeb96167c67683f7b7387222e95e9a7"
+        },
+        "after": {
+          "rows": 502,
+          "sha256": "e9d32a0685b38ccc35c345ca12f0b2d9dc40d536ad8bbb3ba64a896dca941651"
+        }
+      }
+    },
+    "gym-itsm-mcp": {
+      "user_group": {
+        "before": {
+          "rows": 8,
+          "sha256": "63b8eb6e2d4219a9abee7f4cdda6249a8de2a1eaadd0853c37cd012e26e2b1d9"
+        },
+        "after": {
+          "rows": 9,
+          "sha256": "d8c4ffe37b96e7ce39094394517673bc180394614c6e5ea8d35c8c2bd4100b92"
+        }
+      },
+      "user_group_member": {
+        "before": {
+          "rows": 28,
+          "sha256": "1fb46a89b003ddbd5710a17612db0441038d3c2ba58fa40b2cc36bf658ca2fc7"
+        },
+        "after": {
+          "rows": 29,
+          "sha256": "d4d12ddb206e8dc0aeb7a6a97f43a023c6f1f4ab46fe282f17f7a3a24e0a87fe"
+        }
+      }
+    }
+  },
+  "verification": [
+    {
+      "gym": "gym-itsm-mcp",
+      "name": "Verify Group Created",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "name": "Verify Group Member",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-itsm-mcp",
+      "name": "Verify Group Description",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Drive Folder",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Charter File",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "status": "passed"
+}
