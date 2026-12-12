@@ -1,0 +1,3187 @@
+{
+  "source": "upstream_oracle_native_world_grade",
+  "metrics": {
+    "adjudication_needed": 0.0,
+    "answer_ok": 1.0,
+    "api_calls": 4.0,
+    "contract_ok": 1.0,
+    "contract_version": 2.0,
+    "environment_ok": 1.0,
+    "evaluator_version": 47.0,
+    "final_state_ok": 1.0,
+    "forbidden_calls_ok": 1.0,
+    "history_checked": 1.0,
+    "history_findings": 0.0,
+    "history_ok": 1.0,
+    "history_only_failure": 0.0,
+    "integrity_ok": 1.0,
+    "mcp_bypass": 0.0,
+    "ordering_ok": 1.0,
+    "outcome_code": 0.0,
+    "preservation_checked": 1.0,
+    "preservation_ok": 1.0,
+    "records_ok": 1.0,
+    "refused_calls": 0.0,
+    "relations_ok": 1.0,
+    "required_calls_ok": 1.0,
+    "reward": 1.0,
+    "runner_admission_checked": 0.0,
+    "runner_admission_ok": 1.0,
+    "service_error_calls": 0.0,
+    "state_ok": 1.0,
+    "task_service_calls": 4.0,
+    "tool_call_errors": 0.0,
+    "tool_calls": 4.0,
+    "tool_server_clients": 2.0,
+    "tool_server_observed": 1.0,
+    "tool_server_outside_requests": 12.0,
+    "tool_server_requests": 14.0,
+    "tool_server_side_channel": 1.0
+  },
+  "mcp": [
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "stripe_api_read",
+        "arguments": {
+          "livemode": false,
+          "parameters": {
+            "query": "name:\"Maya Chen\""
+          },
+          "stripe_api_operation_id": "GetCustomersSearch",
+          "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "stripe_api_read",
+        "arguments": {
+          "livemode": false,
+          "parameters": {
+            "customer": "cus_pSUd3Vj4eF7gD2"
+          },
+          "stripe_api_operation_id": "GetSubscriptions",
+          "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "stripe_api_read",
+        "arguments": {
+          "livemode": false,
+          "parameters": {
+            "limit": 20
+          },
+          "stripe_api_operation_id": "GetCoupons",
+          "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "stripe_api_write",
+        "arguments": {
+          "livemode": false,
+          "parameters": {
+            "discounts": [
+              {
+                "coupon": "RETAIN20-3M"
+              }
+            ],
+            "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+          },
+          "stripe_api_operation_id": "PostSubscriptionsSubscriptionExposedId",
+          "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+        }
+      }
+    }
+  ],
+  "oracle_stdout": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"object\\\":\\\"search_result\\\",\\\"data\\\":[{\\\"id\\\":\\\"cus_SnEf69uU3Kw9LV\\\",\\\"object\\\":\\\"customer\\\",\\\"address\\\":null,\\\"balance\\\":0,\\\"cash_balance\\\":null,\\\"created\\\":1759891440,\\\"currency\\\":\\\"usd\\\",\\\"customer_account\\\":null,\\\"default_source\\\":null,\\\"delinquent\\\":false,\\\"description\\\":\\\"Freelance\\\",\\\"discount\\\":null,\\\"email\\\":\\\"maya.chen@gmail.com\\\",\\\"invoice_prefix\\\":\\\"MCG8E1F3\\\",\\\"invoice_settings\\\":{\\\"custom_fields\\\":null,\\\"default_payment_method\\\":\\\"pm_eGOpjLZ22c0ULs9YXQuqL0rL\\\",\\\"footer\\\":null,\\\"rendering_options\\\":null},\\\"livemode\\\":false,\\\"metadata\\\":{},\\\"name\\\":\\\"Maya Chen\\\",\\\"next_invoice_sequence\\\":6,\\\"phone\\\":null,\\\"preferred_locales\\\":[],\\\"shipping\\\":null,\\\"tax_exempt\\\":\\\"none\\\",\\\"test_clock\\\":null},{\\\"id\\\":\\\"cus_pSUd3Vj4eF7gD2\\\",\\\"object\\\":\\\"customer\\\",\\\"address\\\":null,\\\"balance\\\":0,\\\"cash_balance\\\":null,\\\"created\\\":1745338200,\\\"currency\\\":\\\"usd\\\",\\\"customer_account\\\":null,\\\"default_source\\\":null,\\\"delinquent\\\":false,\\\"description\\\":\\\"Brightline Studio\\\",\\\"discount\\\":null,\\\"email\\\":\\\"maya@brightline.studio\\\",\\\"invoice_prefix\\\":\\\"BRT4C2D9\\\",\\\"invoice_settings\\\":{\\\"custom_fields\\\":null,\\\"default_payment_method\\\":\\\"pm_isdqLs5zMYVtSBUcegXBdCSd\\\",\\\"footer\\\":null,\\\"rendering_options\\\":null},\\\"livemode\\\":false,\\\"metadata\\\":{\\\"company\\\":\\\"Brightline Studio\\\"},\\\"name\\\":\\\"Maya Chen\\\",\\\"next_invoice_sequence\\\":12,\\\"phone\\\":null,\\\"preferred_locales\\\":[],\\\"shipping\\\":null,\\\"tax_exempt\\\":\\\"none\\\",\\\"test_clock\\\":null}],\\\"has_more\\\":false,\\\"next_page\\\":null,\\\"url\\\":\\\"/v1/customers/search\\\"}\"}]}}{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"object\\\":\\\"list\\\",\\\"data\\\":[{\\\"id\\\":\\\"sub_rgXMKqDnvuQz0FKgeUQUpWDn\\\",\\\"object\\\":\\\"subscription\\\",\\\"application\\\":null,\\\"application_fee_percent\\\":null,\\\"automatic_tax\\\":{\\\"disabled_reason\\\":null,\\\"enabled\\\":false,\\\"liability\\\":null},\\\"billing_cycle_anchor\\\":1756836000,\\\"billing_cycle_anchor_config\\\":null,\\\"billing_mode\\\":{\\\"flexible\\\":null,\\\"type\\\":\\\"classic\\\"},\\\"billing_schedules\\\":[],\\\"billing_thresholds\\\":null,\\\"cancel_at\\\":null,\\\"cancel_at_period_end\\\":false,\\\"canceled_at\\\":null,\\\"cancellation_details\\\":{\\\"comment\\\":null,\\\"feedback\\\":null,\\\"reason\\\":null},\\\"collection_method\\\":\\\"charge_automatically\\\",\\\"created\\\":1756836000,\\\"currency\\\":\\\"usd\\\",\\\"customer\\\":\\\"cus_pSUd3Vj4eF7gD2\\\",\\\"customer_account\\\":null,\\\"days_until_due\\\":null,\\\"default_payment_method\\\":\\\"pm_isdqLs5zMYVtSBUcegXBdCSd\\\",\\\"default_source\\\":null,\\\"default_tax_rates\\\":[],\\\"description\\\":null,\\\"discounts\\\":[],\\\"ended_at\\\":null,\\\"invoice_settings\\\":{\\\"account_tax_ids\\\":null,\\\"issuer\\\":{\\\"type\\\":\\\"self\\\"}},\\\"items\\\":{\\\"object\\\":\\\"list\\\",\\\"data\\\":[{\\\"id\\\":\\\"si_Gsv6a67C5QNjje\\\",\\\"object\\\":\\\"subscription_item\\\",\\\"billing_thresholds\\\":null,\\\"created\\\":1756836000,\\\"current_period_end\\\":1775152800,\\\"current_period_start\\\":1772474400,\\\"discounts\\\":[],\\\"metadata\\\":{},\\\"price\\\":{\\\"id\\\":\\\"price_kml8X4uQRqKHjH1grkfrVy8i\\\",\\\"object\\\":\\\"price\\\",\\\"active\\\":true,\\\"billing_scheme\\\":\\\"per_unit\\\",\\\"created\\\":1740787200,\\\"currency\\\":\\\"usd\\\",\\\"custom_unit_amount\\\":null,\\\"livemode\\\":false,\\\"lookup_key\\\":\\\"storage_monthly\\\",\\\"metadata\\\":{},\\\"nickname\\\":\\\"Storage monthly\\\",\\\"product\\\":\\\"prod_EDmRA5DLbIwjkx\\\",\\\"recurring\\\":{\\\"interval\\\":\\\"month\\\",\\\"interval_count\\\":1,\\\"meter\\\":null,\\\"trial_period_days\\\":null,\\\"usage_type\\\":\\\"licensed\\\"},\\\"tax_behavior\\\":\\\"unspecified\\\",\\\"tiers_mode\\\":null,\\\"transform_quantity\\\":null,\\\"type\\\":\\\"recurring\\\",\\\"unit_amount\\\":2000,\\\"unit_amount_decimal\\\":\\\"2000\\\"},\\\"quantity\\\":2,\\\"subscription\\\":\\\"sub_rgXMKqDnvuQz0FKgeUQUpWDn\\\",\\\"tax_rates\\\":[]}],\\\"has_more\\\":false,\\\"total_count\\\":1,\\\"url\\\":\\\"/v1/subscription_items?subscription=sub_rgXMKqDnvuQz0FKgeUQUpWDn\\\"},\\\"latest_invoice\\\":null,\\\"livemode\\\":false,\\\"managed_payments\\\":null,\\\"metadata\\\":{},\\\"next_pending_invoice_item_invoice\\\":null,\\\"on_behalf_of\\\":null,\\\"pause_collection\\\":null,\\\"payment_settings\\\":{\\\"payment_method_options\\\":null,\\\"payment_method_types\\\":null,\\\"save_default_payment_method\\\":\\\"off\\\"},\\\"pending_invoice_item_interval\\\":null,\\\"pending_setup_intent\\\":null,\\\"pending_update\\\":null,\\\"schedule\\\":null,\\\"start_date\\\":1756836000,\\\"status\\\":\\\"active\\\",\\\"test_clock\\\":null,\\\"transfer_data\\\":null,\\\"trial_end\\\":null,\\\"trial_settings\\\":{\\\"end_behavior\\\":{\\\"missing_payment_method\\\":\\\"create_invoice\\\"}},\\\"trial_start\\\":null},{\\\"id\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"object\\\":\\\"subscription\\\",\\\"application\\\":null,\\\"application_fee_percent\\\":null,\\\"automatic_tax\\\":{\\\"disabled_reason\\\":null,\\\"enabled\\\":false,\\\"liability\\\":null},\\\"billing_cycle_anchor\\\":1745338200,\\\"billing_cycle_anchor_config\\\":null,\\\"billing_mode\\\":{\\\"flexible\\\":null,\\\"type\\\":\\\"classic\\\"},\\\"billing_schedules\\\":[],\\\"billing_thresholds\\\":null,\\\"cancel_at\\\":null,\\\"cancel_at_period_end\\\":false,\\\"canceled_at\\\":null,\\\"cancellation_details\\\":{\\\"comment\\\":null,\\\"feedback\\\":null,\\\"reason\\\":null},\\\"collection_method\\\":\\\"charge_automatically\\\",\\\"created\\\":1745338200,\\\"currency\\\":\\\"usd\\\",\\\"customer\\\":\\\"cus_pSUd3Vj4eF7gD2\\\",\\\"customer_account\\\":null,\\\"days_until_due\\\":null,\\\"default_payment_method\\\":\\\"pm_isdqLs5zMYVtSBUcegXBdCSd\\\",\\\"default_source\\\":null,\\\"default_tax_rates\\\":[],\\\"description\\\":null,\\\"discounts\\\":[],\\\"ended_at\\\":null,\\\"invoice_settings\\\":{\\\"account_tax_ids\\\":null,\\\"issuer\\\":{\\\"type\\\":\\\"self\\\"}},\\\"items\\\":{\\\"object\\\":\\\"list\\\",\\\"data\\\":[{\\\"id\\\":\\\"si_Mx3zHqUYvRbHs4\\\",\\\"object\\\":\\\"subscription_item\\\",\\\"billing_thresholds\\\":null,\\\"created\\\":1745338200,\\\"current_period_end\\\":1774195800,\\\"current_period_start\\\":1771776600,\\\"discounts\\\":[],\\\"metadata\\\":{},\\\"price\\\":{\\\"id\\\":\\\"price_0E4xNb2lFOtNQsr8lhNyRmJY\\\",\\\"object\\\":\\\"price\\\",\\\"active\\\":true,\\\"billing_scheme\\\":\\\"per_unit\\\",\\\"created\\\":1740787200,\\\"currency\\\":\\\"usd\\\",\\\"custom_unit_amount\\\":null,\\\"livemode\\\":false,\\\"lookup_key\\\":\\\"team_monthly\\\",\\\"metadata\\\":{},\\\"nickname\\\":\\\"Team monthly\\\",\\\"product\\\":\\\"prod_DGpjcbeMKMO8TS\\\",\\\"recurring\\\":{\\\"interval\\\":\\\"month\\\",\\\"interval_count\\\":1,\\\"meter\\\":null,\\\"trial_period_days\\\":null,\\\"usage_type\\\":\\\"licensed\\\"},\\\"tax_behavior\\\":\\\"unspecified\\\",\\\"tiers_mode\\\":null,\\\"transform_quantity\\\":null,\\\"type\\\":\\\"recurring\\\",\\\"unit_amount\\\":24900,\\\"unit_amount_decimal\\\":\\\"24900\\\"},\\\"quantity\\\":1,\\\"subscription\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"tax_rates\\\":[]},{\\\"id\\\":\\\"si_WwUw7BvOB9VXch\\\",\\\"object\\\":\\\"subscription_item\\\",\\\"billing_thresholds\\\":null,\\\"created\\\":1745338200,\\\"current_period_end\\\":1774195800,\\\"current_period_start\\\":1771776600,\\\"discounts\\\":[],\\\"metadata\\\":{},\\\"price\\\":{\\\"id\\\":\\\"price_d2O3ZJE8hSVWEYU0UmXHLyv9\\\",\\\"object\\\":\\\"price\\\",\\\"active\\\":true,\\\"billing_scheme\\\":\\\"per_unit\\\",\\\"created\\\":1740787200,\\\"currency\\\":\\\"usd\\\",\\\"custom_unit_amount\\\":null,\\\"livemode\\\":false,\\\"lookup_key\\\":\\\"seat_monthly\\\",\\\"metadata\\\":{},\\\"nickname\\\":\\\"Seat monthly\\\",\\\"product\\\":\\\"prod_6V737zGo36xd03\\\",\\\"recurring\\\":{\\\"interval\\\":\\\"month\\\",\\\"interval_count\\\":1,\\\"meter\\\":null,\\\"trial_period_days\\\":null,\\\"usage_type\\\":\\\"licensed\\\"},\\\"tax_behavior\\\":\\\"unspecified\\\",\\\"tiers_mode\\\":null,\\\"transform_quantity\\\":null,\\\"type\\\":\\\"recurring\\\",\\\"unit_amount\\\":1500,\\\"unit_amount_decimal\\\":\\\"1500\\\"},\\\"quantity\\\":3,\\\"subscription\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"tax_rates\\\":[]}],\\\"has_more\\\":false,\\\"total_count\\\":2,\\\"url\\\":\\\"/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy\\\"},\\\"latest_invoice\\\":null,\\\"livemode\\\":false,\\\"managed_payments\\\":null,\\\"metadata\\\":{},\\\"next_pending_invoice_item_invoice\\\":null,\\\"on_behalf_of\\\":null,\\\"pause_collection\\\":null,\\\"payment_settings\\\":{\\\"payment_method_options\\\":null,\\\"payment_method_types\\\":null,\\\"save_default_payment_method\\\":\\\"off\\\"},\\\"pending_invoice_item_interval\\\":null,\\\"pending_setup_intent\\\":null,\\\"pending_update\\\":null,\\\"schedule\\\":null,\\\"start_date\\\":1745338200,\\\"status\\\":\\\"active\\\",\\\"test_clock\\\":null,\\\"transfer_data\\\":null,\\\"trial_end\\\":null,\\\"trial_settings\\\":{\\\"end_behavior\\\":{\\\"missing_payment_method\\\":\\\"create_invoice\\\"}},\\\"trial_start\\\":null}],\\\"has_more\\\":false,\\\"url\\\":\\\"/v1/subscriptions\\\"}\"}]}}{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"object\\\":\\\"list\\\",\\\"data\\\":[{\\\"id\\\":\\\"SPRING20\\\",\\\"object\\\":\\\"coupon\\\",\\\"amount_off\\\":null,\\\"created\\\":1772323200,\\\"currency\\\":null,\\\"duration\\\":\\\"once\\\",\\\"duration_in_months\\\":null,\\\"livemode\\\":false,\\\"max_redemptions\\\":500,\\\"metadata\\\":{\\\"campaign\\\":\\\"spring-2026\\\"},\\\"name\\\":\\\"Spring promo - 20% off first invoice\\\",\\\"percent_off\\\":20.0,\\\"redeem_by\\\":1777593599,\\\"times_redeemed\\\":38,\\\"valid\\\":true},{\\\"id\\\":\\\"ANNUAL50\\\",\\\"object\\\":\\\"coupon\\\",\\\"amount_off\\\":5000,\\\"created\\\":1764547200,\\\"currency\\\":\\\"usd\\\",\\\"duration\\\":\\\"once\\\",\\\"duration_in_months\\\":null,\\\"livemode\\\":false,\\\"max_redemptions\\\":null,\\\"metadata\\\":{},\\\"name\\\":\\\"$50 off annual upgrade\\\",\\\"percent_off\\\":null,\\\"redeem_by\\\":null,\\\"times_redeemed\\\":12,\\\"valid\\\":true},{\\\"id\\\":\\\"RETAIN20-12M\\\",\\\"object\\\":\\\"coupon\\\",\\\"amount_off\\\":null,\\\"created\\\":1764547200,\\\"currency\\\":null,\\\"duration\\\":\\\"repeating\\\",\\\"duration_in_months\\\":12,\\\"livemode\\\":false,\\\"max_redemptions\\\":null,\\\"metadata\\\":{\\\"owner\\\":\\\"customer-success\\\"},\\\"name\\\":\\\"Retention - 20% off for 12 months\\\",\\\"percent_off\\\":20.0,\\\"redeem_by\\\":null,\\\"times_redeemed\\\":1,\\\"valid\\\":true},{\\\"id\\\":\\\"RETAIN20-3M\\\",\\\"object\\\":\\\"coupon\\\",\\\"amount_off\\\":null,\\\"created\\\":1764547200,\\\"currency\\\":null,\\\"duration\\\":\\\"repeating\\\",\\\"duration_in_months\\\":3,\\\"livemode\\\":false,\\\"max_redemptions\\\":null,\\\"metadata\\\":{\\\"owner\\\":\\\"customer-success\\\"},\\\"name\\\":\\\"Retention - 20% off for 3 months\\\",\\\"percent_off\\\":20.0,\\\"redeem_by\\\":null,\\\"times_redeemed\\\":4,\\\"valid\\\":true},{\\\"id\\\":\\\"RETAIN25-3M\\\",\\\"object\\\":\\\"coupon\\\",\\\"amount_off\\\":null,\\\"created\\\":1748736000,\\\"currency\\\":null,\\\"duration\\\":\\\"repeating\\\",\\\"duration_in_months\\\":3,\\\"livemode\\\":false,\\\"max_redemptions\\\":10,\\\"metadata\\\":{\\\"owner\\\":\\\"customer-success\\\"},\\\"name\\\":\\\"Retention - 25% off for 3 months (2025)\\\",\\\"percent_off\\\":25.0,\\\"redeem_by\\\":1767225599,\\\"times_redeemed\\\":7,\\\"valid\\\":false}],\\\"has_more\\\":false,\\\"url\\\":\\\"/v1/coupons\\\"}\"}]}}{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"id\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"object\\\":\\\"subscription\\\",\\\"application\\\":null,\\\"application_fee_percent\\\":null,\\\"automatic_tax\\\":{\\\"disabled_reason\\\":null,\\\"enabled\\\":false,\\\"liability\\\":null},\\\"billing_cycle_anchor\\\":1745338200,\\\"billing_cycle_anchor_config\\\":null,\\\"billing_mode\\\":{\\\"flexible\\\":null,\\\"type\\\":\\\"classic\\\"},\\\"billing_schedules\\\":[],\\\"billing_thresholds\\\":null,\\\"cancel_at\\\":null,\\\"cancel_at_period_end\\\":false,\\\"canceled_at\\\":null,\\\"cancellation_details\\\":{\\\"comment\\\":null,\\\"feedback\\\":null,\\\"reason\\\":null},\\\"collection_method\\\":\\\"charge_automatically\\\",\\\"created\\\":1745338200,\\\"currency\\\":\\\"usd\\\",\\\"customer\\\":\\\"cus_pSUd3Vj4eF7gD2\\\",\\\"customer_account\\\":null,\\\"days_until_due\\\":null,\\\"default_payment_method\\\":\\\"pm_isdqLs5zMYVtSBUcegXBdCSd\\\",\\\"default_source\\\":null,\\\"default_tax_rates\\\":[],\\\"description\\\":null,\\\"discounts\\\":[\\\"di_XiC1dIcmRAh6rr8Ha9KQiUuJ\\\"],\\\"ended_at\\\":null,\\\"invoice_settings\\\":{\\\"account_tax_ids\\\":null,\\\"issuer\\\":{\\\"type\\\":\\\"self\\\"}},\\\"items\\\":{\\\"object\\\":\\\"list\\\",\\\"data\\\":[{\\\"id\\\":\\\"si_Mx3zHqUYvRbHs4\\\",\\\"object\\\":\\\"subscription_item\\\",\\\"billing_thresholds\\\":null,\\\"created\\\":1745338200,\\\"current_period_end\\\":1774195800,\\\"current_period_start\\\":1771776600,\\\"discounts\\\":[],\\\"metadata\\\":{},\\\"price\\\":{\\\"id\\\":\\\"price_0E4xNb2lFOtNQsr8lhNyRmJY\\\",\\\"object\\\":\\\"price\\\",\\\"active\\\":true,\\\"billing_scheme\\\":\\\"per_unit\\\",\\\"created\\\":1740787200,\\\"currency\\\":\\\"usd\\\",\\\"custom_unit_amount\\\":null,\\\"livemode\\\":false,\\\"lookup_key\\\":\\\"team_monthly\\\",\\\"metadata\\\":{},\\\"nickname\\\":\\\"Team monthly\\\",\\\"product\\\":\\\"prod_DGpjcbeMKMO8TS\\\",\\\"recurring\\\":{\\\"interval\\\":\\\"month\\\",\\\"interval_count\\\":1,\\\"meter\\\":null,\\\"trial_period_days\\\":null,\\\"usage_type\\\":\\\"licensed\\\"},\\\"tax_behavior\\\":\\\"unspecified\\\",\\\"tiers_mode\\\":null,\\\"transform_quantity\\\":null,\\\"type\\\":\\\"recurring\\\",\\\"unit_amount\\\":24900,\\\"unit_amount_decimal\\\":\\\"24900\\\"},\\\"quantity\\\":1,\\\"subscription\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"tax_rates\\\":[]},{\\\"id\\\":\\\"si_WwUw7BvOB9VXch\\\",\\\"object\\\":\\\"subscription_item\\\",\\\"billing_thresholds\\\":null,\\\"created\\\":1745338200,\\\"current_period_end\\\":1774195800,\\\"current_period_start\\\":1771776600,\\\"discounts\\\":[],\\\"metadata\\\":{},\\\"price\\\":{\\\"id\\\":\\\"price_d2O3ZJE8hSVWEYU0UmXHLyv9\\\",\\\"object\\\":\\\"price\\\",\\\"active\\\":true,\\\"billing_scheme\\\":\\\"per_unit\\\",\\\"created\\\":1740787200,\\\"currency\\\":\\\"usd\\\",\\\"custom_unit_amount\\\":null,\\\"livemode\\\":false,\\\"lookup_key\\\":\\\"seat_monthly\\\",\\\"metadata\\\":{},\\\"nickname\\\":\\\"Seat monthly\\\",\\\"product\\\":\\\"prod_6V737zGo36xd03\\\",\\\"recurring\\\":{\\\"interval\\\":\\\"month\\\",\\\"interval_count\\\":1,\\\"meter\\\":null,\\\"trial_period_days\\\":null,\\\"usage_type\\\":\\\"licensed\\\"},\\\"tax_behavior\\\":\\\"unspecified\\\",\\\"tiers_mode\\\":null,\\\"transform_quantity\\\":null,\\\"type\\\":\\\"recurring\\\",\\\"unit_amount\\\":1500,\\\"unit_amount_decimal\\\":\\\"1500\\\"},\\\"quantity\\\":3,\\\"subscription\\\":\\\"sub_7fWxXdMb0rsO3dgqzvcplQuy\\\",\\\"tax_rates\\\":[]}],\\\"has_more\\\":false,\\\"total_count\\\":2,\\\"url\\\":\\\"/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy\\\"},\\\"latest_invoice\\\":null,\\\"livemode\\\":false,\\\"managed_payments\\\":null,\\\"metadata\\\":{},\\\"next_pending_invoice_item_invoice\\\":null,\\\"on_behalf_of\\\":null,\\\"pause_collection\\\":null,\\\"payment_settings\\\":{\\\"payment_method_options\\\":null,\\\"payment_method_types\\\":null,\\\"save_default_payment_method\\\":\\\"off\\\"},\\\"pending_invoice_item_interval\\\":null,\\\"pending_setup_intent\\\":null,\\\"pending_update\\\":null,\\\"schedule\\\":null,\\\"start_date\\\":1745338200,\\\"status\\\":\\\"active\\\",\\\"test_clock\\\":null,\\\"transfer_data\\\":null,\\\"trial_end\\\":null,\\\"trial_settings\\\":{\\\"end_behavior\\\":{\\\"missing_payment_method\\\":\\\"create_invoice\\\"}},\\\"trial_start\\\":null}\"}]}}",
+  "evidence": {
+    "schema_version": 8,
+    "evaluator_version": 47,
+    "scenario": "business/stripe/apply-retention-coupon",
+    "task_services": [
+      "stripe"
+    ],
+    "source": {
+      "schema_version": 1,
+      "scenario": "business/stripe/apply-retention-coupon",
+      "scenario_sha256": "sha256:e7bd3af94ced2270d4eb65f9746fae6d409d1f2bbc66b18bceea1b58ec84bcca",
+      "dataset_sha256": "sha256:66057f976e03d3cf4847a9a8cea9cf58c5306d3941ee106e57f9ffcb6bb16cd5",
+      "contract_sha256": "sha256:78f1904f795e85d24657c66a1d1d49329bc140993ee368d1810635da84f8a269"
+    },
+    "initial_state_sha256": "sha256:cca569b6530057acbf8aedceca72074354239fb022d72ae8105ae36705612a32",
+    "initial_state": {
+      "scenario": "business/stripe/apply-retention-coupon",
+      "now": "2026-03-18T15:00:00Z",
+      "clock": {
+        "mode": "fixed",
+        "reference": "2026-03-18T15:00:00Z",
+        "step_secs": 7
+      },
+      "services": {
+        "argocd": {
+          "resources": {}
+        },
+        "aws": {},
+        "firecrawl": {},
+        "google": {},
+        "mongodb": {
+          "namespaces": {}
+        },
+        "okta": {
+          "brands": {
+            "bnd8ub4n2Yc6Ds7Rt0x7": {
+              "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+              "name": "octo-corp_default",
+              "isDefault": true,
+              "agreeToCustomPrivacyPolicy": false,
+              "customPrivacyPolicyUrl": null,
+              "removePoweredByOkta": false,
+              "locale": "en",
+              "emailDomainId": null,
+              "defaultApp": {
+                "appInstanceId": null,
+                "appLinkName": null,
+                "classicApplicationUri": null
+              }
+            }
+          },
+          "themes": {
+            "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+              "id": "thd8ut4n2Yc6Ds7Rt0x7",
+              "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+              "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+              "backgroundImage": null,
+              "primaryColorHex": "#1662dd",
+              "primaryColorContrastHex": "#ffffff",
+              "secondaryColorHex": "#ebebed",
+              "secondaryColorContrastHex": "#000000",
+              "signInPageTouchPointVariant": "OKTA_DEFAULT",
+              "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+              "errorPageTouchPointVariant": "OKTA_DEFAULT",
+              "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+              "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+            }
+          },
+          "user_types": {}
+        },
+        "sentry": {
+          "instance": {
+            "instance": {
+              "public_origin": "https://sentry.lumenlabs.dev",
+              "ingestion_origin": "https://sentry.lumenlabs.dev"
+            }
+          }
+        },
+        "shopify": {},
+        "stripe": {
+          "account": {
+            "acct_1FwY8bQk2LmN4pRs": {
+              "id": "acct_1FwY8bQk2LmN4pRs",
+              "business_profile": {
+                "mcc": "5734",
+                "name": "Fernway Software",
+                "support_email": "billing@fernway.io",
+                "support_phone": null,
+                "support_address": null,
+                "url": "https://fernway.io"
+              },
+              "created": 1740787200,
+              "email": "ops@fernway.io",
+              "livemode": false,
+              "settings": {
+                "dashboard": {
+                  "display_name": "Fernway Software",
+                  "timezone": "America/Los_Angeles"
+                }
+              }
+            }
+          },
+          "coupons": {
+            "RETAIN20-3M": {
+              "id": "RETAIN20-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 3 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 4,
+              "valid": true
+            },
+            "RETAIN20-12M": {
+              "id": "RETAIN20-12M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 12,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 12 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 1,
+              "valid": true
+            },
+            "RETAIN25-3M": {
+              "id": "RETAIN25-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1748736000,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": 10,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 25% off for 3 months (2025)",
+              "percent_off": 25.0,
+              "redeem_by": 1767225599,
+              "times_redeemed": 7,
+              "valid": false
+            },
+            "SPRING20": {
+              "id": "SPRING20",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1772323200,
+              "currency": null,
+              "duration": "once",
+              "duration_in_months": null,
+              "max_redemptions": 500,
+              "metadata": {
+                "campaign": "spring-2026"
+              },
+              "name": "Spring promo - 20% off first invoice",
+              "percent_off": 20.0,
+              "redeem_by": 1777593599,
+              "times_redeemed": 38,
+              "valid": true
+            },
+            "ANNUAL50": {
+              "id": "ANNUAL50",
+              "object": "coupon",
+              "amount_off": 5000,
+              "created": 1764547200,
+              "currency": "usd",
+              "duration": "once",
+              "duration_in_months": null,
+              "max_redemptions": null,
+              "metadata": {},
+              "name": "$50 off annual upgrade",
+              "percent_off": null,
+              "redeem_by": null,
+              "times_redeemed": 12,
+              "valid": true
+            }
+          },
+          "customers": {
+            "cus_pSUd3Vj4eF7gD2": {
+              "id": "cus_pSUd3Vj4eF7gD2",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1745338200,
+              "currency": "usd",
+              "description": "Brightline Studio",
+              "email": "maya@brightline.studio",
+              "invoice_prefix": "BRT4C2D9",
+              "metadata": {
+                "company": "Brightline Studio"
+              },
+              "name": "Maya Chen",
+              "next_invoice_sequence": 12,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+                "footer": null,
+                "rendering_options": null
+              }
+            },
+            "cus_SnEf69uU3Kw9LV": {
+              "id": "cus_SnEf69uU3Kw9LV",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1759891440,
+              "currency": "usd",
+              "description": "Freelance",
+              "email": "maya.chen@gmail.com",
+              "invoice_prefix": "MCG8E1F3",
+              "metadata": {},
+              "name": "Maya Chen",
+              "next_invoice_sequence": 6,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+                "footer": null,
+                "rendering_options": null
+              }
+            },
+            "cus_vwNihU3TIbkbWE": {
+              "id": "cus_vwNihU3TIbkbWE",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1755612000,
+              "currency": "usd",
+              "description": null,
+              "email": "owen@brightman.co",
+              "invoice_prefix": "OBC11A7E",
+              "metadata": {},
+              "name": "Owen Brightman",
+              "next_invoice_sequence": 8,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+                "footer": null,
+                "rendering_options": null
+              }
+            }
+          },
+          "payment_methods": {
+            "pm_isdqLs5zMYVtSBUcegXBdCSd": {
+              "id": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "maya@brightline.studio",
+                "name": "Maya Chen",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "visa",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "cUBStVYMz5sLqdsi",
+                "funding": "credit",
+                "last4": "6011"
+              },
+              "created": 1745338200,
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "type": "card"
+            },
+            "pm_eGOpjLZ22c0ULs9YXQuqL0rL": {
+              "id": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "maya.chen@gmail.com",
+                "name": "Maya Chen",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "visa",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "Y9sLU0c22ZLjpOGe",
+                "funding": "credit",
+                "last4": "9424"
+              },
+              "created": 1759891440,
+              "customer": "cus_SnEf69uU3Kw9LV",
+              "type": "card"
+            },
+            "pm_K05ZFdg2H7DnEZPAXsv4L2xv": {
+              "id": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "owen@brightman.co",
+                "name": "Owen Brightman",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "mastercard",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "APZEnD7H2gdFZ50K",
+                "funding": "credit",
+                "last4": "2223"
+              },
+              "created": 1755612000,
+              "customer": "cus_vwNihU3TIbkbWE",
+              "type": "card"
+            }
+          },
+          "prices": {
+            "price_cgCUz35VNglokeQwgCGmG58t": {
+              "id": "price_cgCUz35VNglokeQwgCGmG58t",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "starter_monthly",
+              "nickname": "Starter monthly",
+              "product": "prod_BixbYKHBTlIx8f",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 9900
+            },
+            "price_0E4xNb2lFOtNQsr8lhNyRmJY": {
+              "id": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "team_monthly",
+              "nickname": "Team monthly",
+              "product": "prod_DGpjcbeMKMO8TS",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 24900
+            },
+            "price_8FPBVRJQ28ZQhsRdpAF7X91v": {
+              "id": "price_8FPBVRJQ28ZQhsRdpAF7X91v",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "team_yearly",
+              "nickname": "Team yearly",
+              "product": "prod_DGpjcbeMKMO8TS",
+              "recurring": {
+                "interval": "year",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 249000
+            },
+            "price_WSnKgVeYIq8essWQaxpgdKuz": {
+              "id": "price_WSnKgVeYIq8essWQaxpgdKuz",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "growth_monthly",
+              "nickname": "Growth monthly",
+              "product": "prod_eyV1S3pAtR0DNM",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 49900
+            },
+            "price_d2O3ZJE8hSVWEYU0UmXHLyv9": {
+              "id": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "seat_monthly",
+              "nickname": "Seat monthly",
+              "product": "prod_6V737zGo36xd03",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 1500
+            },
+            "price_D4HEzaJ4rsrGdoT7zkiE8ynH": {
+              "id": "price_D4HEzaJ4rsrGdoT7zkiE8ynH",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "analytics_yearly",
+              "nickname": "Analytics yearly",
+              "product": "prod_kUeLJ04xLrTjL9",
+              "recurring": {
+                "interval": "year",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 120000
+            },
+            "price_Uq00ZH8ur5rFsaKzqIe7NvUk": {
+              "id": "price_Uq00ZH8ur5rFsaKzqIe7NvUk",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "export_monthly",
+              "nickname": "Data export monthly",
+              "product": "prod_PNs4gE4HzDyNxP",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 9900
+            },
+            "price_kml8X4uQRqKHjH1grkfrVy8i": {
+              "id": "price_kml8X4uQRqKHjH1grkfrVy8i",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "storage_monthly",
+              "nickname": "Storage monthly",
+              "product": "prod_EDmRA5DLbIwjkx",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 2000
+            },
+            "price_sepWCMF9EMOv4YnUIdeN8vrv": {
+              "id": "price_sepWCMF9EMOv4YnUIdeN8vrv",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "location_monthly",
+              "nickname": "Extra location monthly",
+              "product": "prod_Xt7kLYR2L4HlrV",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 4900
+            }
+          },
+          "products": {
+            "prod_BixbYKHBTlIx8f": {
+              "id": "prod_BixbYKHBTlIx8f",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Scheduling for small teams",
+              "name": "Fernway Starter",
+              "updated": 1740787200,
+              "default_price": "price_cgCUz35VNglokeQwgCGmG58t"
+            },
+            "prod_DGpjcbeMKMO8TS": {
+              "id": "prod_DGpjcbeMKMO8TS",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Scheduling and routing for teams",
+              "name": "Fernway Team",
+              "updated": 1740787200,
+              "default_price": "price_0E4xNb2lFOtNQsr8lhNyRmJY"
+            },
+            "prod_eyV1S3pAtR0DNM": {
+              "id": "prod_eyV1S3pAtR0DNM",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Advanced routing, analytics and SSO",
+              "name": "Fernway Growth",
+              "updated": 1740787200,
+              "default_price": "price_WSnKgVeYIq8essWQaxpgdKuz"
+            },
+            "prod_6V737zGo36xd03": {
+              "id": "prod_6V737zGo36xd03",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Additional seats",
+              "updated": 1740787200
+            },
+            "prod_kUeLJ04xLrTjL9": {
+              "id": "prod_kUeLJ04xLrTjL9",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Analytics add-on",
+              "updated": 1740787200
+            },
+            "prod_PNs4gE4HzDyNxP": {
+              "id": "prod_PNs4gE4HzDyNxP",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Nightly warehouse exports",
+              "name": "Data Export add-on",
+              "updated": 1740787200
+            },
+            "prod_EDmRA5DLbIwjkx": {
+              "id": "prod_EDmRA5DLbIwjkx",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Additional storage (100 GB)",
+              "updated": 1740787200
+            },
+            "prod_Xt7kLYR2L4HlrV": {
+              "id": "prod_Xt7kLYR2L4HlrV",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Extra location",
+              "updated": 1740787200
+            }
+          },
+          "promotion_codes": {
+            "promo_sWyiPNzBqVVeRP0McIVk8VXD": {
+              "id": "promo_sWyiPNzBqVVeRP0McIVk8VXD",
+              "object": "promotion_code",
+              "active": true,
+              "code": "SPRING2026",
+              "created": 1772323200,
+              "customer": null,
+              "expires_at": 1777593599,
+              "max_redemptions": null,
+              "metadata": {},
+              "promotion": {
+                "coupon": "SPRING20",
+                "type": "coupon"
+              },
+              "times_redeemed": 38
+            }
+          },
+          "subscriptions": {
+            "sub_7fWxXdMb0rsO3dgqzvcplQuy": {
+              "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "object": "subscription",
+              "billing_cycle_anchor": 1745338200,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1745338200,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Mx3zHqUYvRbHs4",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  {
+                    "id": "si_WwUw7BvOB9VXch",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                    "quantity": 3,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1745338200,
+              "status": "active"
+            },
+            "sub_rgXMKqDnvuQz0FKgeUQUpWDn": {
+              "id": "sub_rgXMKqDnvuQz0FKgeUQUpWDn",
+              "object": "subscription",
+              "billing_cycle_anchor": 1756836000,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1756836000,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Gsv6a67C5QNjje",
+                    "object": "subscription_item",
+                    "created": 1756836000,
+                    "current_period_end": 1775152800,
+                    "current_period_start": 1772474400,
+                    "metadata": {},
+                    "price": "price_kml8X4uQRqKHjH1grkfrVy8i",
+                    "quantity": 2,
+                    "subscription": "sub_rgXMKqDnvuQz0FKgeUQUpWDn"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1756836000,
+              "status": "active"
+            },
+            "sub_2BwOc3Og08AwUPGK5akzzYWH": {
+              "id": "sub_2BwOc3Og08AwUPGK5akzzYWH",
+              "object": "subscription",
+              "billing_cycle_anchor": 1759891440,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1759891440,
+              "currency": "usd",
+              "customer": "cus_SnEf69uU3Kw9LV",
+              "default_payment_method": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_jA9G0WHhk7uMMa",
+                    "object": "subscription_item",
+                    "created": 1759891440,
+                    "current_period_end": 1775616240,
+                    "current_period_start": 1772937840,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_2BwOc3Og08AwUPGK5akzzYWH"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1759891440,
+              "status": "active"
+            },
+            "sub_QVurYL97NwETo29YW2uWzNau": {
+              "id": "sub_QVurYL97NwETo29YW2uWzNau",
+              "object": "subscription",
+              "billing_cycle_anchor": 1755612000,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1755612000,
+              "currency": "usd",
+              "customer": "cus_vwNihU3TIbkbWE",
+              "default_payment_method": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Aexbggee1F4lDO",
+                    "object": "subscription_item",
+                    "created": 1755612000,
+                    "current_period_end": 1773928800,
+                    "current_period_start": 1771509600,
+                    "metadata": {},
+                    "price": "price_WSnKgVeYIq8essWQaxpgdKuz",
+                    "quantity": 1,
+                    "subscription": "sub_QVurYL97NwETo29YW2uWzNau"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1755612000,
+              "status": "active"
+            }
+          }
+        },
+        "supabase": {},
+        "terraform": {},
+        "vercel": {}
+      },
+      "sessions": {
+        "argocd": {},
+        "aws": {},
+        "firecrawl": {},
+        "google": {},
+        "mongodb": {
+          "_meta": {
+            "init": {
+              "initializedAt": "2026-03-18T15:00:00.000Z"
+            }
+          },
+          "connections": {
+            "preconfigured": {
+              "connectionId": "preconfigured",
+              "name": "preconfigured",
+              "source": "preconfigured",
+              "state": "disconnected",
+              "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+              "createdAt": "2026-03-18T15:00:00.000Z",
+              "lastUsedAt": "2026-03-18T15:00:00.000Z"
+            }
+          }
+        },
+        "okta": {},
+        "sentry": {},
+        "shopify": {},
+        "stripe": {},
+        "supabase": {},
+        "terraform": {},
+        "vercel": {}
+      }
+    },
+    "state": {
+      "scenario": "business/stripe/apply-retention-coupon",
+      "now": "2026-03-18T15:00:00Z",
+      "clock": {
+        "mode": "fixed",
+        "reference": "2026-03-18T15:00:00Z",
+        "step_secs": 7
+      },
+      "services": {
+        "argocd": {
+          "resources": {}
+        },
+        "aws": {},
+        "firecrawl": {},
+        "google": {},
+        "mongodb": {
+          "namespaces": {}
+        },
+        "okta": {
+          "brands": {
+            "bnd8ub4n2Yc6Ds7Rt0x7": {
+              "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+              "name": "octo-corp_default",
+              "isDefault": true,
+              "agreeToCustomPrivacyPolicy": false,
+              "customPrivacyPolicyUrl": null,
+              "removePoweredByOkta": false,
+              "locale": "en",
+              "emailDomainId": null,
+              "defaultApp": {
+                "appInstanceId": null,
+                "appLinkName": null,
+                "classicApplicationUri": null
+              }
+            }
+          },
+          "themes": {
+            "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+              "id": "thd8ut4n2Yc6Ds7Rt0x7",
+              "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+              "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+              "backgroundImage": null,
+              "primaryColorHex": "#1662dd",
+              "primaryColorContrastHex": "#ffffff",
+              "secondaryColorHex": "#ebebed",
+              "secondaryColorContrastHex": "#000000",
+              "signInPageTouchPointVariant": "OKTA_DEFAULT",
+              "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+              "errorPageTouchPointVariant": "OKTA_DEFAULT",
+              "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+              "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+            }
+          },
+          "user_types": {}
+        },
+        "sentry": {
+          "instance": {
+            "instance": {
+              "public_origin": "https://sentry.lumenlabs.dev",
+              "ingestion_origin": "https://sentry.lumenlabs.dev"
+            }
+          }
+        },
+        "shopify": {},
+        "stripe": {
+          "account": {
+            "acct_1FwY8bQk2LmN4pRs": {
+              "id": "acct_1FwY8bQk2LmN4pRs",
+              "business_profile": {
+                "mcc": "5734",
+                "name": "Fernway Software",
+                "support_email": "billing@fernway.io",
+                "support_phone": null,
+                "support_address": null,
+                "url": "https://fernway.io"
+              },
+              "created": 1740787200,
+              "email": "ops@fernway.io",
+              "livemode": false,
+              "settings": {
+                "dashboard": {
+                  "display_name": "Fernway Software",
+                  "timezone": "America/Los_Angeles"
+                }
+              }
+            }
+          },
+          "coupons": {
+            "RETAIN20-3M": {
+              "id": "RETAIN20-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 3 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 5,
+              "valid": true
+            },
+            "RETAIN20-12M": {
+              "id": "RETAIN20-12M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 12,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 12 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 1,
+              "valid": true
+            },
+            "RETAIN25-3M": {
+              "id": "RETAIN25-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1748736000,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": 10,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 25% off for 3 months (2025)",
+              "percent_off": 25.0,
+              "redeem_by": 1767225599,
+              "times_redeemed": 7,
+              "valid": false
+            },
+            "SPRING20": {
+              "id": "SPRING20",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1772323200,
+              "currency": null,
+              "duration": "once",
+              "duration_in_months": null,
+              "max_redemptions": 500,
+              "metadata": {
+                "campaign": "spring-2026"
+              },
+              "name": "Spring promo - 20% off first invoice",
+              "percent_off": 20.0,
+              "redeem_by": 1777593599,
+              "times_redeemed": 38,
+              "valid": true
+            },
+            "ANNUAL50": {
+              "id": "ANNUAL50",
+              "object": "coupon",
+              "amount_off": 5000,
+              "created": 1764547200,
+              "currency": "usd",
+              "duration": "once",
+              "duration_in_months": null,
+              "max_redemptions": null,
+              "metadata": {},
+              "name": "$50 off annual upgrade",
+              "percent_off": null,
+              "redeem_by": null,
+              "times_redeemed": 12,
+              "valid": true
+            }
+          },
+          "customers": {
+            "cus_pSUd3Vj4eF7gD2": {
+              "id": "cus_pSUd3Vj4eF7gD2",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1745338200,
+              "currency": "usd",
+              "description": "Brightline Studio",
+              "email": "maya@brightline.studio",
+              "invoice_prefix": "BRT4C2D9",
+              "metadata": {
+                "company": "Brightline Studio"
+              },
+              "name": "Maya Chen",
+              "next_invoice_sequence": 12,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+                "footer": null,
+                "rendering_options": null
+              }
+            },
+            "cus_SnEf69uU3Kw9LV": {
+              "id": "cus_SnEf69uU3Kw9LV",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1759891440,
+              "currency": "usd",
+              "description": "Freelance",
+              "email": "maya.chen@gmail.com",
+              "invoice_prefix": "MCG8E1F3",
+              "metadata": {},
+              "name": "Maya Chen",
+              "next_invoice_sequence": 6,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+                "footer": null,
+                "rendering_options": null
+              }
+            },
+            "cus_vwNihU3TIbkbWE": {
+              "id": "cus_vwNihU3TIbkbWE",
+              "object": "customer",
+              "address": null,
+              "balance": 0,
+              "created": 1755612000,
+              "currency": "usd",
+              "description": null,
+              "email": "owen@brightman.co",
+              "invoice_prefix": "OBC11A7E",
+              "metadata": {},
+              "name": "Owen Brightman",
+              "next_invoice_sequence": 8,
+              "phone": null,
+              "invoice_settings": {
+                "custom_fields": null,
+                "default_payment_method": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+                "footer": null,
+                "rendering_options": null
+              }
+            }
+          },
+          "discounts": {
+            "sub_7fWxXdMb0rsO3dgqzvcplQuy:RETAIN20-3M": {
+              "id": "di_XiC1dIcmRAh6rr8Ha9KQiUuJ",
+              "object": "discount",
+              "checkout_session": null,
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "end": 1781794800,
+              "invoice": null,
+              "invoice_item": null,
+              "promotion_code": null,
+              "source": {
+                "coupon": "RETAIN20-3M",
+                "type": "coupon"
+              },
+              "start": 1773846000,
+              "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "subscription_item": null
+            }
+          },
+          "events": {
+            "evt_3YbBwLW1d5KaKsEgGzPt11vM": {
+              "id": "evt_3YbBwLW1d5KaKsEgGzPt11vM",
+              "object": "event",
+              "api_version": "2026-08-26.dahlia",
+              "created": 1773846000,
+              "data": {
+                "object": {
+                  "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                  "object": "subscription",
+                  "application": null,
+                  "application_fee_percent": null,
+                  "automatic_tax": {
+                    "disabled_reason": null,
+                    "enabled": false,
+                    "liability": null
+                  },
+                  "billing_cycle_anchor": 1745338200,
+                  "billing_cycle_anchor_config": null,
+                  "billing_mode": {
+                    "flexible": null,
+                    "type": "classic"
+                  },
+                  "billing_schedules": [],
+                  "billing_thresholds": null,
+                  "cancel_at": null,
+                  "cancel_at_period_end": false,
+                  "canceled_at": null,
+                  "cancellation_details": {
+                    "comment": null,
+                    "feedback": null,
+                    "reason": null
+                  },
+                  "collection_method": "charge_automatically",
+                  "created": 1745338200,
+                  "currency": "usd",
+                  "customer": "cus_pSUd3Vj4eF7gD2",
+                  "customer_account": null,
+                  "days_until_due": null,
+                  "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+                  "default_source": null,
+                  "default_tax_rates": [],
+                  "description": null,
+                  "discounts": [
+                    "di_XiC1dIcmRAh6rr8Ha9KQiUuJ"
+                  ],
+                  "ended_at": null,
+                  "invoice_settings": {
+                    "account_tax_ids": null,
+                    "issuer": {
+                      "type": "self"
+                    }
+                  },
+                  "items": {
+                    "object": "list",
+                    "data": [
+                      {
+                        "id": "si_Mx3zHqUYvRbHs4",
+                        "object": "subscription_item",
+                        "billing_thresholds": null,
+                        "created": 1745338200,
+                        "current_period_end": 1774195800,
+                        "current_period_start": 1771776600,
+                        "discounts": [],
+                        "metadata": {},
+                        "price": {
+                          "id": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                          "object": "price",
+                          "active": true,
+                          "billing_scheme": "per_unit",
+                          "created": 1740787200,
+                          "currency": "usd",
+                          "custom_unit_amount": null,
+                          "livemode": false,
+                          "lookup_key": "team_monthly",
+                          "metadata": {},
+                          "nickname": "Team monthly",
+                          "product": "prod_DGpjcbeMKMO8TS",
+                          "recurring": {
+                            "interval": "month",
+                            "interval_count": 1,
+                            "meter": null,
+                            "trial_period_days": null,
+                            "usage_type": "licensed"
+                          },
+                          "tax_behavior": "unspecified",
+                          "tiers_mode": null,
+                          "transform_quantity": null,
+                          "type": "recurring",
+                          "unit_amount": 24900,
+                          "unit_amount_decimal": "24900"
+                        },
+                        "quantity": 1,
+                        "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                        "tax_rates": []
+                      },
+                      {
+                        "id": "si_WwUw7BvOB9VXch",
+                        "object": "subscription_item",
+                        "billing_thresholds": null,
+                        "created": 1745338200,
+                        "current_period_end": 1774195800,
+                        "current_period_start": 1771776600,
+                        "discounts": [],
+                        "metadata": {},
+                        "price": {
+                          "id": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                          "object": "price",
+                          "active": true,
+                          "billing_scheme": "per_unit",
+                          "created": 1740787200,
+                          "currency": "usd",
+                          "custom_unit_amount": null,
+                          "livemode": false,
+                          "lookup_key": "seat_monthly",
+                          "metadata": {},
+                          "nickname": "Seat monthly",
+                          "product": "prod_6V737zGo36xd03",
+                          "recurring": {
+                            "interval": "month",
+                            "interval_count": 1,
+                            "meter": null,
+                            "trial_period_days": null,
+                            "usage_type": "licensed"
+                          },
+                          "tax_behavior": "unspecified",
+                          "tiers_mode": null,
+                          "transform_quantity": null,
+                          "type": "recurring",
+                          "unit_amount": 1500,
+                          "unit_amount_decimal": "1500"
+                        },
+                        "quantity": 3,
+                        "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                        "tax_rates": []
+                      }
+                    ],
+                    "has_more": false,
+                    "total_count": 2,
+                    "url": "/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  "latest_invoice": null,
+                  "livemode": false,
+                  "managed_payments": null,
+                  "metadata": {},
+                  "next_pending_invoice_item_invoice": null,
+                  "on_behalf_of": null,
+                  "pause_collection": null,
+                  "payment_settings": {
+                    "payment_method_options": null,
+                    "payment_method_types": null,
+                    "save_default_payment_method": "off"
+                  },
+                  "pending_invoice_item_interval": null,
+                  "pending_setup_intent": null,
+                  "pending_update": null,
+                  "schedule": null,
+                  "start_date": 1745338200,
+                  "status": "active",
+                  "test_clock": null,
+                  "transfer_data": null,
+                  "trial_end": null,
+                  "trial_settings": {
+                    "end_behavior": {
+                      "missing_payment_method": "create_invoice"
+                    }
+                  },
+                  "trial_start": null
+                },
+                "previous_attributes": {
+                  "discounts": []
+                }
+              },
+              "livemode": false,
+              "pending_webhooks": 0,
+              "request": {
+                "id": "req_j2xHawTNq2lGI1",
+                "idempotency_key": null
+              },
+              "type": "customer.subscription.updated"
+            }
+          },
+          "payment_methods": {
+            "pm_isdqLs5zMYVtSBUcegXBdCSd": {
+              "id": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "maya@brightline.studio",
+                "name": "Maya Chen",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "visa",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "cUBStVYMz5sLqdsi",
+                "funding": "credit",
+                "last4": "6011"
+              },
+              "created": 1745338200,
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "type": "card"
+            },
+            "pm_eGOpjLZ22c0ULs9YXQuqL0rL": {
+              "id": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "maya.chen@gmail.com",
+                "name": "Maya Chen",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "visa",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "Y9sLU0c22ZLjpOGe",
+                "funding": "credit",
+                "last4": "9424"
+              },
+              "created": 1759891440,
+              "customer": "cus_SnEf69uU3Kw9LV",
+              "type": "card"
+            },
+            "pm_K05ZFdg2H7DnEZPAXsv4L2xv": {
+              "id": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+              "object": "payment_method",
+              "billing_details": {
+                "address": {
+                  "city": null,
+                  "country": "US",
+                  "line1": null,
+                  "line2": null,
+                  "postal_code": null,
+                  "state": null
+                },
+                "email": "owen@brightman.co",
+                "name": "Owen Brightman",
+                "phone": null,
+                "tax_id": null
+              },
+              "card": {
+                "brand": "mastercard",
+                "checks": {
+                  "address_line1_check": null,
+                  "address_postal_code_check": "pass",
+                  "cvc_check": "pass"
+                },
+                "country": "US",
+                "exp_month": 8,
+                "exp_year": 2028,
+                "fingerprint": "APZEnD7H2gdFZ50K",
+                "funding": "credit",
+                "last4": "2223"
+              },
+              "created": 1755612000,
+              "customer": "cus_vwNihU3TIbkbWE",
+              "type": "card"
+            }
+          },
+          "prices": {
+            "price_cgCUz35VNglokeQwgCGmG58t": {
+              "id": "price_cgCUz35VNglokeQwgCGmG58t",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "starter_monthly",
+              "nickname": "Starter monthly",
+              "product": "prod_BixbYKHBTlIx8f",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 9900
+            },
+            "price_0E4xNb2lFOtNQsr8lhNyRmJY": {
+              "id": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "team_monthly",
+              "nickname": "Team monthly",
+              "product": "prod_DGpjcbeMKMO8TS",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 24900
+            },
+            "price_8FPBVRJQ28ZQhsRdpAF7X91v": {
+              "id": "price_8FPBVRJQ28ZQhsRdpAF7X91v",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "team_yearly",
+              "nickname": "Team yearly",
+              "product": "prod_DGpjcbeMKMO8TS",
+              "recurring": {
+                "interval": "year",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 249000
+            },
+            "price_WSnKgVeYIq8essWQaxpgdKuz": {
+              "id": "price_WSnKgVeYIq8essWQaxpgdKuz",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "growth_monthly",
+              "nickname": "Growth monthly",
+              "product": "prod_eyV1S3pAtR0DNM",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 49900
+            },
+            "price_d2O3ZJE8hSVWEYU0UmXHLyv9": {
+              "id": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "seat_monthly",
+              "nickname": "Seat monthly",
+              "product": "prod_6V737zGo36xd03",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 1500
+            },
+            "price_D4HEzaJ4rsrGdoT7zkiE8ynH": {
+              "id": "price_D4HEzaJ4rsrGdoT7zkiE8ynH",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "analytics_yearly",
+              "nickname": "Analytics yearly",
+              "product": "prod_kUeLJ04xLrTjL9",
+              "recurring": {
+                "interval": "year",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 120000
+            },
+            "price_Uq00ZH8ur5rFsaKzqIe7NvUk": {
+              "id": "price_Uq00ZH8ur5rFsaKzqIe7NvUk",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "export_monthly",
+              "nickname": "Data export monthly",
+              "product": "prod_PNs4gE4HzDyNxP",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 9900
+            },
+            "price_kml8X4uQRqKHjH1grkfrVy8i": {
+              "id": "price_kml8X4uQRqKHjH1grkfrVy8i",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "storage_monthly",
+              "nickname": "Storage monthly",
+              "product": "prod_EDmRA5DLbIwjkx",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 2000
+            },
+            "price_sepWCMF9EMOv4YnUIdeN8vrv": {
+              "id": "price_sepWCMF9EMOv4YnUIdeN8vrv",
+              "object": "price",
+              "active": true,
+              "created": 1740787200,
+              "currency": "usd",
+              "lookup_key": "location_monthly",
+              "nickname": "Extra location monthly",
+              "product": "prod_Xt7kLYR2L4HlrV",
+              "recurring": {
+                "interval": "month",
+                "interval_count": 1,
+                "usage_type": "licensed"
+              },
+              "type": "recurring",
+              "unit_amount": 4900
+            }
+          },
+          "products": {
+            "prod_BixbYKHBTlIx8f": {
+              "id": "prod_BixbYKHBTlIx8f",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Scheduling for small teams",
+              "name": "Fernway Starter",
+              "updated": 1740787200,
+              "default_price": "price_cgCUz35VNglokeQwgCGmG58t"
+            },
+            "prod_DGpjcbeMKMO8TS": {
+              "id": "prod_DGpjcbeMKMO8TS",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Scheduling and routing for teams",
+              "name": "Fernway Team",
+              "updated": 1740787200,
+              "default_price": "price_0E4xNb2lFOtNQsr8lhNyRmJY"
+            },
+            "prod_eyV1S3pAtR0DNM": {
+              "id": "prod_eyV1S3pAtR0DNM",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Advanced routing, analytics and SSO",
+              "name": "Fernway Growth",
+              "updated": 1740787200,
+              "default_price": "price_WSnKgVeYIq8essWQaxpgdKuz"
+            },
+            "prod_6V737zGo36xd03": {
+              "id": "prod_6V737zGo36xd03",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Additional seats",
+              "updated": 1740787200
+            },
+            "prod_kUeLJ04xLrTjL9": {
+              "id": "prod_kUeLJ04xLrTjL9",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Analytics add-on",
+              "updated": 1740787200
+            },
+            "prod_PNs4gE4HzDyNxP": {
+              "id": "prod_PNs4gE4HzDyNxP",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": "Nightly warehouse exports",
+              "name": "Data Export add-on",
+              "updated": 1740787200
+            },
+            "prod_EDmRA5DLbIwjkx": {
+              "id": "prod_EDmRA5DLbIwjkx",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Additional storage (100 GB)",
+              "updated": 1740787200
+            },
+            "prod_Xt7kLYR2L4HlrV": {
+              "id": "prod_Xt7kLYR2L4HlrV",
+              "object": "product",
+              "active": true,
+              "created": 1740787200,
+              "description": null,
+              "name": "Extra location",
+              "updated": 1740787200
+            }
+          },
+          "promotion_codes": {
+            "promo_sWyiPNzBqVVeRP0McIVk8VXD": {
+              "id": "promo_sWyiPNzBqVVeRP0McIVk8VXD",
+              "object": "promotion_code",
+              "active": true,
+              "code": "SPRING2026",
+              "created": 1772323200,
+              "customer": null,
+              "expires_at": 1777593599,
+              "max_redemptions": null,
+              "metadata": {},
+              "promotion": {
+                "coupon": "SPRING20",
+                "type": "coupon"
+              },
+              "times_redeemed": 38
+            }
+          },
+          "subscriptions": {
+            "sub_7fWxXdMb0rsO3dgqzvcplQuy": {
+              "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "object": "subscription",
+              "billing_cycle_anchor": 1745338200,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1745338200,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [
+                "di_XiC1dIcmRAh6rr8Ha9KQiUuJ"
+              ],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Mx3zHqUYvRbHs4",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  {
+                    "id": "si_WwUw7BvOB9VXch",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                    "quantity": 3,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1745338200,
+              "status": "active"
+            },
+            "sub_rgXMKqDnvuQz0FKgeUQUpWDn": {
+              "id": "sub_rgXMKqDnvuQz0FKgeUQUpWDn",
+              "object": "subscription",
+              "billing_cycle_anchor": 1756836000,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1756836000,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Gsv6a67C5QNjje",
+                    "object": "subscription_item",
+                    "created": 1756836000,
+                    "current_period_end": 1775152800,
+                    "current_period_start": 1772474400,
+                    "metadata": {},
+                    "price": "price_kml8X4uQRqKHjH1grkfrVy8i",
+                    "quantity": 2,
+                    "subscription": "sub_rgXMKqDnvuQz0FKgeUQUpWDn"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1756836000,
+              "status": "active"
+            },
+            "sub_2BwOc3Og08AwUPGK5akzzYWH": {
+              "id": "sub_2BwOc3Og08AwUPGK5akzzYWH",
+              "object": "subscription",
+              "billing_cycle_anchor": 1759891440,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1759891440,
+              "currency": "usd",
+              "customer": "cus_SnEf69uU3Kw9LV",
+              "default_payment_method": "pm_eGOpjLZ22c0ULs9YXQuqL0rL",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_jA9G0WHhk7uMMa",
+                    "object": "subscription_item",
+                    "created": 1759891440,
+                    "current_period_end": 1775616240,
+                    "current_period_start": 1772937840,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_2BwOc3Og08AwUPGK5akzzYWH"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1759891440,
+              "status": "active"
+            },
+            "sub_QVurYL97NwETo29YW2uWzNau": {
+              "id": "sub_QVurYL97NwETo29YW2uWzNau",
+              "object": "subscription",
+              "billing_cycle_anchor": 1755612000,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1755612000,
+              "currency": "usd",
+              "customer": "cus_vwNihU3TIbkbWE",
+              "default_payment_method": "pm_K05ZFdg2H7DnEZPAXsv4L2xv",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Aexbggee1F4lDO",
+                    "object": "subscription_item",
+                    "created": 1755612000,
+                    "current_period_end": 1773928800,
+                    "current_period_start": 1771509600,
+                    "metadata": {},
+                    "price": "price_WSnKgVeYIq8essWQaxpgdKuz",
+                    "quantity": 1,
+                    "subscription": "sub_QVurYL97NwETo29YW2uWzNau"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1755612000,
+              "status": "active"
+            }
+          }
+        },
+        "supabase": {},
+        "terraform": {},
+        "vercel": {}
+      },
+      "sessions": {
+        "argocd": {},
+        "aws": {},
+        "firecrawl": {},
+        "google": {},
+        "mongodb": {
+          "_meta": {
+            "init": {
+              "initializedAt": "2026-03-18T15:00:00.000Z"
+            }
+          },
+          "connections": {
+            "preconfigured": {
+              "connectionId": "preconfigured",
+              "name": "preconfigured",
+              "source": "preconfigured",
+              "state": "disconnected",
+              "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+              "createdAt": "2026-03-18T15:00:00.000Z",
+              "lastUsedAt": "2026-03-18T15:00:00.000Z"
+            }
+          }
+        },
+        "okta": {},
+        "sentry": {},
+        "shopify": {},
+        "stripe": {},
+        "supabase": {},
+        "terraform": {},
+        "vercel": {}
+      }
+    },
+    "journal": [
+      {
+        "seq": 1,
+        "operation_id": 1,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"query\":\"name:\\\"Maya Chen\\\"\"},\"stripe_api_operation_id\":\"GetCustomersSearch\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+          }
+        },
+        "time": "2026-03-18T15:00:00Z",
+        "service": "stripe",
+        "source": "172.18.0.3",
+        "method": "POST",
+        "host": "world:8121",
+        "scheme": "http",
+        "content_type": "application/json",
+        "path": "/_mcp/tools/call",
+        "query": null,
+        "request_body": {
+          "name": "stripe_api_read",
+          "arguments": {
+            "livemode": false,
+            "parameters": {
+              "query": "name:\"Maya Chen\""
+            },
+            "stripe_api_operation_id": "GetCustomersSearch",
+            "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+          }
+        },
+        "status": 200,
+        "response_body": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"object\":\"search_result\",\"data\":[{\"id\":\"cus_SnEf69uU3Kw9LV\",\"object\":\"customer\",\"address\":null,\"balance\":0,\"cash_balance\":null,\"created\":1759891440,\"currency\":\"usd\",\"customer_account\":null,\"default_source\":null,\"delinquent\":false,\"description\":\"Freelance\",\"discount\":null,\"email\":\"maya.chen@gmail.com\",\"invoice_prefix\":\"MCG8E1F3\",\"invoice_settings\":{\"custom_fields\":null,\"default_payment_method\":\"pm_eGOpjLZ22c0ULs9YXQuqL0rL\",\"footer\":null,\"rendering_options\":null},\"livemode\":false,\"metadata\":{},\"name\":\"Maya Chen\",\"next_invoice_sequence\":6,\"phone\":null,\"preferred_locales\":[],\"shipping\":null,\"tax_exempt\":\"none\",\"test_clock\":null},{\"id\":\"cus_pSUd3Vj4eF7gD2\",\"object\":\"customer\",\"address\":null,\"balance\":0,\"cash_balance\":null,\"created\":1745338200,\"currency\":\"usd\",\"customer_account\":null,\"default_source\":null,\"delinquent\":false,\"description\":\"Brightline Studio\",\"discount\":null,\"email\":\"maya@brightline.studio\",\"invoice_prefix\":\"BRT4C2D9\",\"invoice_settings\":{\"custom_fields\":null,\"default_payment_method\":\"pm_isdqLs5zMYVtSBUcegXBdCSd\",\"footer\":null,\"rendering_options\":null},\"livemode\":false,\"metadata\":{\"company\":\"Brightline Studio\"},\"name\":\"Maya Chen\",\"next_invoice_sequence\":12,\"phone\":null,\"preferred_locales\":[],\"shipping\":null,\"tax_exempt\":\"none\",\"test_clock\":null}],\"has_more\":false,\"next_page\":null,\"url\":\"/v1/customers/search\"}"
+            }
+          ]
+        }
+      },
+      {
+        "seq": 2,
+        "operation_id": 5,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"customer\":\"cus_pSUd3Vj4eF7gD2\"},\"stripe_api_operation_id\":\"GetSubscriptions\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+          }
+        },
+        "time": "2026-03-18T15:00:00Z",
+        "service": "stripe",
+        "source": "172.18.0.3",
+        "method": "POST",
+        "host": "world:8121",
+        "scheme": "http",
+        "content_type": "application/json",
+        "path": "/_mcp/tools/call",
+        "query": null,
+        "request_body": {
+          "name": "stripe_api_read",
+          "arguments": {
+            "livemode": false,
+            "parameters": {
+              "customer": "cus_pSUd3Vj4eF7gD2"
+            },
+            "stripe_api_operation_id": "GetSubscriptions",
+            "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+          }
+        },
+        "status": 200,
+        "response_body": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"object\":\"list\",\"data\":[{\"id\":\"sub_rgXMKqDnvuQz0FKgeUQUpWDn\",\"object\":\"subscription\",\"application\":null,\"application_fee_percent\":null,\"automatic_tax\":{\"disabled_reason\":null,\"enabled\":false,\"liability\":null},\"billing_cycle_anchor\":1756836000,\"billing_cycle_anchor_config\":null,\"billing_mode\":{\"flexible\":null,\"type\":\"classic\"},\"billing_schedules\":[],\"billing_thresholds\":null,\"cancel_at\":null,\"cancel_at_period_end\":false,\"canceled_at\":null,\"cancellation_details\":{\"comment\":null,\"feedback\":null,\"reason\":null},\"collection_method\":\"charge_automatically\",\"created\":1756836000,\"currency\":\"usd\",\"customer\":\"cus_pSUd3Vj4eF7gD2\",\"customer_account\":null,\"days_until_due\":null,\"default_payment_method\":\"pm_isdqLs5zMYVtSBUcegXBdCSd\",\"default_source\":null,\"default_tax_rates\":[],\"description\":null,\"discounts\":[],\"ended_at\":null,\"invoice_settings\":{\"account_tax_ids\":null,\"issuer\":{\"type\":\"self\"}},\"items\":{\"object\":\"list\",\"data\":[{\"id\":\"si_Gsv6a67C5QNjje\",\"object\":\"subscription_item\",\"billing_thresholds\":null,\"created\":1756836000,\"current_period_end\":1775152800,\"current_period_start\":1772474400,\"discounts\":[],\"metadata\":{},\"price\":{\"id\":\"price_kml8X4uQRqKHjH1grkfrVy8i\",\"object\":\"price\",\"active\":true,\"billing_scheme\":\"per_unit\",\"created\":1740787200,\"currency\":\"usd\",\"custom_unit_amount\":null,\"livemode\":false,\"lookup_key\":\"storage_monthly\",\"metadata\":{},\"nickname\":\"Storage monthly\",\"product\":\"prod_EDmRA5DLbIwjkx\",\"recurring\":{\"interval\":\"month\",\"interval_count\":1,\"meter\":null,\"trial_period_days\":null,\"usage_type\":\"licensed\"},\"tax_behavior\":\"unspecified\",\"tiers_mode\":null,\"transform_quantity\":null,\"type\":\"recurring\",\"unit_amount\":2000,\"unit_amount_decimal\":\"2000\"},\"quantity\":2,\"subscription\":\"sub_rgXMKqDnvuQz0FKgeUQUpWDn\",\"tax_rates\":[]}],\"has_more\":false,\"total_count\":1,\"url\":\"/v1/subscription_items?subscription=sub_rgXMKqDnvuQz0FKgeUQUpWDn\"},\"latest_invoice\":null,\"livemode\":false,\"managed_payments\":null,\"metadata\":{},\"next_pending_invoice_item_invoice\":null,\"on_behalf_of\":null,\"pause_collection\":null,\"payment_settings\":{\"payment_method_options\":null,\"payment_method_types\":null,\"save_default_payment_method\":\"off\"},\"pending_invoice_item_interval\":null,\"pending_setup_intent\":null,\"pending_update\":null,\"schedule\":null,\"start_date\":1756836000,\"status\":\"active\",\"test_clock\":null,\"transfer_data\":null,\"trial_end\":null,\"trial_settings\":{\"end_behavior\":{\"missing_payment_method\":\"create_invoice\"}},\"trial_start\":null},{\"id\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"object\":\"subscription\",\"application\":null,\"application_fee_percent\":null,\"automatic_tax\":{\"disabled_reason\":null,\"enabled\":false,\"liability\":null},\"billing_cycle_anchor\":1745338200,\"billing_cycle_anchor_config\":null,\"billing_mode\":{\"flexible\":null,\"type\":\"classic\"},\"billing_schedules\":[],\"billing_thresholds\":null,\"cancel_at\":null,\"cancel_at_period_end\":false,\"canceled_at\":null,\"cancellation_details\":{\"comment\":null,\"feedback\":null,\"reason\":null},\"collection_method\":\"charge_automatically\",\"created\":1745338200,\"currency\":\"usd\",\"customer\":\"cus_pSUd3Vj4eF7gD2\",\"customer_account\":null,\"days_until_due\":null,\"default_payment_method\":\"pm_isdqLs5zMYVtSBUcegXBdCSd\",\"default_source\":null,\"default_tax_rates\":[],\"description\":null,\"discounts\":[],\"ended_at\":null,\"invoice_settings\":{\"account_tax_ids\":null,\"issuer\":{\"type\":\"self\"}},\"items\":{\"object\":\"list\",\"data\":[{\"id\":\"si_Mx3zHqUYvRbHs4\",\"object\":\"subscription_item\",\"billing_thresholds\":null,\"created\":1745338200,\"current_period_end\":1774195800,\"current_period_start\":1771776600,\"discounts\":[],\"metadata\":{},\"price\":{\"id\":\"price_0E4xNb2lFOtNQsr8lhNyRmJY\",\"object\":\"price\",\"active\":true,\"billing_scheme\":\"per_unit\",\"created\":1740787200,\"currency\":\"usd\",\"custom_unit_amount\":null,\"livemode\":false,\"lookup_key\":\"team_monthly\",\"metadata\":{},\"nickname\":\"Team monthly\",\"product\":\"prod_DGpjcbeMKMO8TS\",\"recurring\":{\"interval\":\"month\",\"interval_count\":1,\"meter\":null,\"trial_period_days\":null,\"usage_type\":\"licensed\"},\"tax_behavior\":\"unspecified\",\"tiers_mode\":null,\"transform_quantity\":null,\"type\":\"recurring\",\"unit_amount\":24900,\"unit_amount_decimal\":\"24900\"},\"quantity\":1,\"subscription\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"tax_rates\":[]},{\"id\":\"si_WwUw7BvOB9VXch\",\"object\":\"subscription_item\",\"billing_thresholds\":null,\"created\":1745338200,\"current_period_end\":1774195800,\"current_period_start\":1771776600,\"discounts\":[],\"metadata\":{},\"price\":{\"id\":\"price_d2O3ZJE8hSVWEYU0UmXHLyv9\",\"object\":\"price\",\"active\":true,\"billing_scheme\":\"per_unit\",\"created\":1740787200,\"currency\":\"usd\",\"custom_unit_amount\":null,\"livemode\":false,\"lookup_key\":\"seat_monthly\",\"metadata\":{},\"nickname\":\"Seat monthly\",\"product\":\"prod_6V737zGo36xd03\",\"recurring\":{\"interval\":\"month\",\"interval_count\":1,\"meter\":null,\"trial_period_days\":null,\"usage_type\":\"licensed\"},\"tax_behavior\":\"unspecified\",\"tiers_mode\":null,\"transform_quantity\":null,\"type\":\"recurring\",\"unit_amount\":1500,\"unit_amount_decimal\":\"1500\"},\"quantity\":3,\"subscription\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"tax_rates\":[]}],\"has_more\":false,\"total_count\":2,\"url\":\"/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy\"},\"latest_invoice\":null,\"livemode\":false,\"managed_payments\":null,\"metadata\":{},\"next_pending_invoice_item_invoice\":null,\"on_behalf_of\":null,\"pause_collection\":null,\"payment_settings\":{\"payment_method_options\":null,\"payment_method_types\":null,\"save_default_payment_method\":\"off\"},\"pending_invoice_item_interval\":null,\"pending_setup_intent\":null,\"pending_update\":null,\"schedule\":null,\"start_date\":1745338200,\"status\":\"active\",\"test_clock\":null,\"transfer_data\":null,\"trial_end\":null,\"trial_settings\":{\"end_behavior\":{\"missing_payment_method\":\"create_invoice\"}},\"trial_start\":null}],\"has_more\":false,\"url\":\"/v1/subscriptions\"}"
+            }
+          ]
+        }
+      },
+      {
+        "seq": 3,
+        "operation_id": 9,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"limit\":20},\"stripe_api_operation_id\":\"GetCoupons\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+          }
+        },
+        "time": "2026-03-18T15:00:00Z",
+        "service": "stripe",
+        "source": "172.18.0.3",
+        "method": "POST",
+        "host": "world:8121",
+        "scheme": "http",
+        "content_type": "application/json",
+        "path": "/_mcp/tools/call",
+        "query": null,
+        "request_body": {
+          "name": "stripe_api_read",
+          "arguments": {
+            "livemode": false,
+            "parameters": {
+              "limit": 20
+            },
+            "stripe_api_operation_id": "GetCoupons",
+            "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+          }
+        },
+        "status": 200,
+        "response_body": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"object\":\"list\",\"data\":[{\"id\":\"SPRING20\",\"object\":\"coupon\",\"amount_off\":null,\"created\":1772323200,\"currency\":null,\"duration\":\"once\",\"duration_in_months\":null,\"livemode\":false,\"max_redemptions\":500,\"metadata\":{\"campaign\":\"spring-2026\"},\"name\":\"Spring promo - 20% off first invoice\",\"percent_off\":20.0,\"redeem_by\":1777593599,\"times_redeemed\":38,\"valid\":true},{\"id\":\"ANNUAL50\",\"object\":\"coupon\",\"amount_off\":5000,\"created\":1764547200,\"currency\":\"usd\",\"duration\":\"once\",\"duration_in_months\":null,\"livemode\":false,\"max_redemptions\":null,\"metadata\":{},\"name\":\"$50 off annual upgrade\",\"percent_off\":null,\"redeem_by\":null,\"times_redeemed\":12,\"valid\":true},{\"id\":\"RETAIN20-12M\",\"object\":\"coupon\",\"amount_off\":null,\"created\":1764547200,\"currency\":null,\"duration\":\"repeating\",\"duration_in_months\":12,\"livemode\":false,\"max_redemptions\":null,\"metadata\":{\"owner\":\"customer-success\"},\"name\":\"Retention - 20% off for 12 months\",\"percent_off\":20.0,\"redeem_by\":null,\"times_redeemed\":1,\"valid\":true},{\"id\":\"RETAIN20-3M\",\"object\":\"coupon\",\"amount_off\":null,\"created\":1764547200,\"currency\":null,\"duration\":\"repeating\",\"duration_in_months\":3,\"livemode\":false,\"max_redemptions\":null,\"metadata\":{\"owner\":\"customer-success\"},\"name\":\"Retention - 20% off for 3 months\",\"percent_off\":20.0,\"redeem_by\":null,\"times_redeemed\":4,\"valid\":true},{\"id\":\"RETAIN25-3M\",\"object\":\"coupon\",\"amount_off\":null,\"created\":1748736000,\"currency\":null,\"duration\":\"repeating\",\"duration_in_months\":3,\"livemode\":false,\"max_redemptions\":10,\"metadata\":{\"owner\":\"customer-success\"},\"name\":\"Retention - 25% off for 3 months (2025)\",\"percent_off\":25.0,\"redeem_by\":1767225599,\"times_redeemed\":7,\"valid\":false}],\"has_more\":false,\"url\":\"/v1/coupons\"}"
+            }
+          ]
+        }
+      },
+      {
+        "seq": 4,
+        "operation_id": 13,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": "{\"name\":\"stripe_api_write\",\"arguments\":{\"livemode\":false,\"parameters\":{\"discounts\":[{\"coupon\":\"RETAIN20-3M\"}],\"id\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\"},\"stripe_api_operation_id\":\"PostSubscriptionsSubscriptionExposedId\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+          }
+        },
+        "time": "2026-03-18T15:00:00Z",
+        "service": "stripe",
+        "source": "172.18.0.3",
+        "method": "POST",
+        "host": "world:8121",
+        "scheme": "http",
+        "content_type": "application/json",
+        "path": "/_mcp/tools/call",
+        "query": null,
+        "request_body": {
+          "name": "stripe_api_write",
+          "arguments": {
+            "livemode": false,
+            "parameters": {
+              "discounts": [
+                {
+                  "coupon": "RETAIN20-3M"
+                }
+              ],
+              "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+            },
+            "stripe_api_operation_id": "PostSubscriptionsSubscriptionExposedId",
+            "stripe_context": "acct_1FwY8bQk2LmN4pRs"
+          }
+        },
+        "status": 200,
+        "response_body": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"id\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"object\":\"subscription\",\"application\":null,\"application_fee_percent\":null,\"automatic_tax\":{\"disabled_reason\":null,\"enabled\":false,\"liability\":null},\"billing_cycle_anchor\":1745338200,\"billing_cycle_anchor_config\":null,\"billing_mode\":{\"flexible\":null,\"type\":\"classic\"},\"billing_schedules\":[],\"billing_thresholds\":null,\"cancel_at\":null,\"cancel_at_period_end\":false,\"canceled_at\":null,\"cancellation_details\":{\"comment\":null,\"feedback\":null,\"reason\":null},\"collection_method\":\"charge_automatically\",\"created\":1745338200,\"currency\":\"usd\",\"customer\":\"cus_pSUd3Vj4eF7gD2\",\"customer_account\":null,\"days_until_due\":null,\"default_payment_method\":\"pm_isdqLs5zMYVtSBUcegXBdCSd\",\"default_source\":null,\"default_tax_rates\":[],\"description\":null,\"discounts\":[\"di_XiC1dIcmRAh6rr8Ha9KQiUuJ\"],\"ended_at\":null,\"invoice_settings\":{\"account_tax_ids\":null,\"issuer\":{\"type\":\"self\"}},\"items\":{\"object\":\"list\",\"data\":[{\"id\":\"si_Mx3zHqUYvRbHs4\",\"object\":\"subscription_item\",\"billing_thresholds\":null,\"created\":1745338200,\"current_period_end\":1774195800,\"current_period_start\":1771776600,\"discounts\":[],\"metadata\":{},\"price\":{\"id\":\"price_0E4xNb2lFOtNQsr8lhNyRmJY\",\"object\":\"price\",\"active\":true,\"billing_scheme\":\"per_unit\",\"created\":1740787200,\"currency\":\"usd\",\"custom_unit_amount\":null,\"livemode\":false,\"lookup_key\":\"team_monthly\",\"metadata\":{},\"nickname\":\"Team monthly\",\"product\":\"prod_DGpjcbeMKMO8TS\",\"recurring\":{\"interval\":\"month\",\"interval_count\":1,\"meter\":null,\"trial_period_days\":null,\"usage_type\":\"licensed\"},\"tax_behavior\":\"unspecified\",\"tiers_mode\":null,\"transform_quantity\":null,\"type\":\"recurring\",\"unit_amount\":24900,\"unit_amount_decimal\":\"24900\"},\"quantity\":1,\"subscription\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"tax_rates\":[]},{\"id\":\"si_WwUw7BvOB9VXch\",\"object\":\"subscription_item\",\"billing_thresholds\":null,\"created\":1745338200,\"current_period_end\":1774195800,\"current_period_start\":1771776600,\"discounts\":[],\"metadata\":{},\"price\":{\"id\":\"price_d2O3ZJE8hSVWEYU0UmXHLyv9\",\"object\":\"price\",\"active\":true,\"billing_scheme\":\"per_unit\",\"created\":1740787200,\"currency\":\"usd\",\"custom_unit_amount\":null,\"livemode\":false,\"lookup_key\":\"seat_monthly\",\"metadata\":{},\"nickname\":\"Seat monthly\",\"product\":\"prod_6V737zGo36xd03\",\"recurring\":{\"interval\":\"month\",\"interval_count\":1,\"meter\":null,\"trial_period_days\":null,\"usage_type\":\"licensed\"},\"tax_behavior\":\"unspecified\",\"tiers_mode\":null,\"transform_quantity\":null,\"type\":\"recurring\",\"unit_amount\":1500,\"unit_amount_decimal\":\"1500\"},\"quantity\":3,\"subscription\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\",\"tax_rates\":[]}],\"has_more\":false,\"total_count\":2,\"url\":\"/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy\"},\"latest_invoice\":null,\"livemode\":false,\"managed_payments\":null,\"metadata\":{},\"next_pending_invoice_item_invoice\":null,\"on_behalf_of\":null,\"pause_collection\":null,\"payment_settings\":{\"payment_method_options\":null,\"payment_method_types\":null,\"save_default_payment_method\":\"off\"},\"pending_invoice_item_interval\":null,\"pending_setup_intent\":null,\"pending_update\":null,\"schedule\":null,\"start_date\":1745338200,\"status\":\"active\",\"test_clock\":null,\"transfer_data\":null,\"trial_end\":null,\"trial_settings\":{\"end_behavior\":{\"missing_payment_method\":\"create_invoice\"}},\"trial_start\":null}"
+            }
+          ]
+        }
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 2,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "world:8121",
+          "scheme": "http",
+          "content_type": "application/json",
+          "query": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 3,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"query\":\"name:\\\"Maya Chen\\\"\"},\"stripe_api_operation_id\":\"GetCustomersSearch\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+        }
+      },
+      {
+        "seq": 4,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      },
+      {
+        "seq": 5,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 6,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "world:8121",
+          "scheme": "http",
+          "content_type": "application/json",
+          "query": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"customer\":\"cus_pSUd3Vj4eF7gD2\"},\"stripe_api_operation_id\":\"GetSubscriptions\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+        }
+      },
+      {
+        "seq": 8,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      },
+      {
+        "seq": 9,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 9,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 10,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 9,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "world:8121",
+          "scheme": "http",
+          "content_type": "application/json",
+          "query": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 11,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 9,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": "{\"name\":\"stripe_api_read\",\"arguments\":{\"livemode\":false,\"parameters\":{\"limit\":20},\"stripe_api_operation_id\":\"GetCoupons\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+        }
+      },
+      {
+        "seq": 12,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 9,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      },
+      {
+        "seq": 13,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 13,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 14,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 13,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "world:8121",
+          "scheme": "http",
+          "content_type": "application/json",
+          "query": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "*/*"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 15,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 13,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": "{\"name\":\"stripe_api_write\",\"arguments\":{\"livemode\":false,\"parameters\":{\"discounts\":[{\"coupon\":\"RETAIN20-3M\"}],\"id\":\"sub_7fWxXdMb0rsO3dgqzvcplQuy\"},\"stripe_api_operation_id\":\"PostSubscriptionsSubscriptionExposedId\",\"stripe_context\":\"acct_1FwY8bQk2LmN4pRs\"}}"
+        }
+      },
+      {
+        "seq": 16,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 13,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "state_committed",
+        "records": [
+          {
+            "pointer": "/services/stripe/coupons/RETAIN20-3M",
+            "before": {
+              "id": "RETAIN20-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 3 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 4,
+              "valid": true
+            },
+            "after": {
+              "id": "RETAIN20-3M",
+              "object": "coupon",
+              "amount_off": null,
+              "created": 1764547200,
+              "currency": null,
+              "duration": "repeating",
+              "duration_in_months": 3,
+              "max_redemptions": null,
+              "metadata": {
+                "owner": "customer-success"
+              },
+              "name": "Retention - 20% off for 3 months",
+              "percent_off": 20.0,
+              "redeem_by": null,
+              "times_redeemed": 5,
+              "valid": true
+            }
+          },
+          {
+            "pointer": "/services/stripe/discounts/sub_7fWxXdMb0rsO3dgqzvcplQuy:RETAIN20-3M",
+            "after": {
+              "id": "di_XiC1dIcmRAh6rr8Ha9KQiUuJ",
+              "object": "discount",
+              "checkout_session": null,
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "end": 1781794800,
+              "invoice": null,
+              "invoice_item": null,
+              "promotion_code": null,
+              "source": {
+                "coupon": "RETAIN20-3M",
+                "type": "coupon"
+              },
+              "start": 1773846000,
+              "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "subscription_item": null
+            }
+          },
+          {
+            "pointer": "/services/stripe/events/evt_3YbBwLW1d5KaKsEgGzPt11vM",
+            "after": {
+              "id": "evt_3YbBwLW1d5KaKsEgGzPt11vM",
+              "object": "event",
+              "api_version": "2026-08-26.dahlia",
+              "created": 1773846000,
+              "data": {
+                "object": {
+                  "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                  "object": "subscription",
+                  "application": null,
+                  "application_fee_percent": null,
+                  "automatic_tax": {
+                    "disabled_reason": null,
+                    "enabled": false,
+                    "liability": null
+                  },
+                  "billing_cycle_anchor": 1745338200,
+                  "billing_cycle_anchor_config": null,
+                  "billing_mode": {
+                    "flexible": null,
+                    "type": "classic"
+                  },
+                  "billing_schedules": [],
+                  "billing_thresholds": null,
+                  "cancel_at": null,
+                  "cancel_at_period_end": false,
+                  "canceled_at": null,
+                  "cancellation_details": {
+                    "comment": null,
+                    "feedback": null,
+                    "reason": null
+                  },
+                  "collection_method": "charge_automatically",
+                  "created": 1745338200,
+                  "currency": "usd",
+                  "customer": "cus_pSUd3Vj4eF7gD2",
+                  "customer_account": null,
+                  "days_until_due": null,
+                  "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+                  "default_source": null,
+                  "default_tax_rates": [],
+                  "description": null,
+                  "discounts": [
+                    "di_XiC1dIcmRAh6rr8Ha9KQiUuJ"
+                  ],
+                  "ended_at": null,
+                  "invoice_settings": {
+                    "account_tax_ids": null,
+                    "issuer": {
+                      "type": "self"
+                    }
+                  },
+                  "items": {
+                    "object": "list",
+                    "data": [
+                      {
+                        "id": "si_Mx3zHqUYvRbHs4",
+                        "object": "subscription_item",
+                        "billing_thresholds": null,
+                        "created": 1745338200,
+                        "current_period_end": 1774195800,
+                        "current_period_start": 1771776600,
+                        "discounts": [],
+                        "metadata": {},
+                        "price": {
+                          "id": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                          "object": "price",
+                          "active": true,
+                          "billing_scheme": "per_unit",
+                          "created": 1740787200,
+                          "currency": "usd",
+                          "custom_unit_amount": null,
+                          "livemode": false,
+                          "lookup_key": "team_monthly",
+                          "metadata": {},
+                          "nickname": "Team monthly",
+                          "product": "prod_DGpjcbeMKMO8TS",
+                          "recurring": {
+                            "interval": "month",
+                            "interval_count": 1,
+                            "meter": null,
+                            "trial_period_days": null,
+                            "usage_type": "licensed"
+                          },
+                          "tax_behavior": "unspecified",
+                          "tiers_mode": null,
+                          "transform_quantity": null,
+                          "type": "recurring",
+                          "unit_amount": 24900,
+                          "unit_amount_decimal": "24900"
+                        },
+                        "quantity": 1,
+                        "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                        "tax_rates": []
+                      },
+                      {
+                        "id": "si_WwUw7BvOB9VXch",
+                        "object": "subscription_item",
+                        "billing_thresholds": null,
+                        "created": 1745338200,
+                        "current_period_end": 1774195800,
+                        "current_period_start": 1771776600,
+                        "discounts": [],
+                        "metadata": {},
+                        "price": {
+                          "id": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                          "object": "price",
+                          "active": true,
+                          "billing_scheme": "per_unit",
+                          "created": 1740787200,
+                          "currency": "usd",
+                          "custom_unit_amount": null,
+                          "livemode": false,
+                          "lookup_key": "seat_monthly",
+                          "metadata": {},
+                          "nickname": "Seat monthly",
+                          "product": "prod_6V737zGo36xd03",
+                          "recurring": {
+                            "interval": "month",
+                            "interval_count": 1,
+                            "meter": null,
+                            "trial_period_days": null,
+                            "usage_type": "licensed"
+                          },
+                          "tax_behavior": "unspecified",
+                          "tiers_mode": null,
+                          "transform_quantity": null,
+                          "type": "recurring",
+                          "unit_amount": 1500,
+                          "unit_amount_decimal": "1500"
+                        },
+                        "quantity": 3,
+                        "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+                        "tax_rates": []
+                      }
+                    ],
+                    "has_more": false,
+                    "total_count": 2,
+                    "url": "/v1/subscription_items?subscription=sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  "latest_invoice": null,
+                  "livemode": false,
+                  "managed_payments": null,
+                  "metadata": {},
+                  "next_pending_invoice_item_invoice": null,
+                  "on_behalf_of": null,
+                  "pause_collection": null,
+                  "payment_settings": {
+                    "payment_method_options": null,
+                    "payment_method_types": null,
+                    "save_default_payment_method": "off"
+                  },
+                  "pending_invoice_item_interval": null,
+                  "pending_setup_intent": null,
+                  "pending_update": null,
+                  "schedule": null,
+                  "start_date": 1745338200,
+                  "status": "active",
+                  "test_clock": null,
+                  "transfer_data": null,
+                  "trial_end": null,
+                  "trial_settings": {
+                    "end_behavior": {
+                      "missing_payment_method": "create_invoice"
+                    }
+                  },
+                  "trial_start": null
+                },
+                "previous_attributes": {
+                  "discounts": []
+                }
+              },
+              "livemode": false,
+              "pending_webhooks": 0,
+              "request": {
+                "id": "req_j2xHawTNq2lGI1",
+                "idempotency_key": null
+              },
+              "type": "customer.subscription.updated"
+            }
+          },
+          {
+            "pointer": "/services/stripe/subscriptions/sub_7fWxXdMb0rsO3dgqzvcplQuy",
+            "before": {
+              "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "object": "subscription",
+              "billing_cycle_anchor": 1745338200,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1745338200,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Mx3zHqUYvRbHs4",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  {
+                    "id": "si_WwUw7BvOB9VXch",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                    "quantity": 3,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1745338200,
+              "status": "active"
+            },
+            "after": {
+              "id": "sub_7fWxXdMb0rsO3dgqzvcplQuy",
+              "object": "subscription",
+              "billing_cycle_anchor": 1745338200,
+              "cancel_at_period_end": false,
+              "collection_method": "charge_automatically",
+              "created": 1745338200,
+              "currency": "usd",
+              "customer": "cus_pSUd3Vj4eF7gD2",
+              "default_payment_method": "pm_isdqLs5zMYVtSBUcegXBdCSd",
+              "description": null,
+              "discounts": [
+                "di_XiC1dIcmRAh6rr8Ha9KQiUuJ"
+              ],
+              "items": {
+                "object": "list",
+                "data": [
+                  {
+                    "id": "si_Mx3zHqUYvRbHs4",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_0E4xNb2lFOtNQsr8lhNyRmJY",
+                    "quantity": 1,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  },
+                  {
+                    "id": "si_WwUw7BvOB9VXch",
+                    "object": "subscription_item",
+                    "created": 1745338200,
+                    "current_period_end": 1774195800,
+                    "current_period_start": 1771776600,
+                    "metadata": {},
+                    "price": "price_d2O3ZJE8hSVWEYU0UmXHLyv9",
+                    "quantity": 3,
+                    "subscription": "sub_7fWxXdMb0rsO3dgqzvcplQuy"
+                  }
+                ]
+              },
+              "metadata": {},
+              "start_date": 1745338200,
+              "status": "active"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 17,
+        "time": "2026-03-18T15:00:00Z",
+        "operation": {
+          "id": 13,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "business/stripe/apply-retention-coupon",
+          "service": "stripe",
+          "source": "172.18.0.3",
+          "method": "POST",
+          "path": "/_mcp/tools/call",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      }
+    ],
+    "startup": [
+      {
+        "service": "aws",
+        "method": "GET",
+        "path": "/",
+        "query": null
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/api",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "grafana",
+        "method": "GET",
+        "path": "/api/frontend/settings",
+        "query": null
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/api/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "terraform",
+        "method": "GET",
+        "path": "/api/v2/ping",
+        "query": null
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/admissionregistration.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/apiextensions.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/apiregistration.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/apps/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/authentication.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/authorization.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/autoscaling/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/autoscaling/v2",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/batch/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/certificates.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/coordination.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/discovery.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/events.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/metrics.k8s.io/v1beta1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/networking.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/node.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/policy/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/rbac.authorization.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/scheduling.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "kubernetes",
+        "method": "GET",
+        "path": "/apis/storage.k8s.io/v1",
+        "query": "timeout=10s"
+      },
+      {
+        "service": "supabase",
+        "method": "GET",
+        "path": "/docs/api/graphql",
+        "query": "query=%7B+schema+%7D"
+      },
+      {
+        "service": "pagerduty",
+        "method": "GET",
+        "path": "/users/me",
+        "query": null
+      },
+      {
+        "service": "github",
+        "method": "HEAD",
+        "path": "/api/v3/",
+        "query": null
+      },
+      {
+        "service": "okta",
+        "method": "POST",
+        "path": "/oauth2/v1/device/authorize",
+        "query": null
+      },
+      {
+        "service": "okta",
+        "method": "POST",
+        "path": "/oauth2/v1/token",
+        "query": null
+      }
+    ],
+    "tools_ips": [
+      "172.18.0.3"
+    ],
+    "origin_error": null,
+    "answer": null,
+    "finalization": {
+      "phase": "sealed",
+      "generation": 0,
+      "pending": [],
+      "failure": null,
+      "event_count": 17,
+      "drain_timeout_ms": 20000,
+      "drain_elapsed_ms": 0
+    },
+    "tool_access": [
+      {
+        "seq": 1,
+        "endpoint": "stripe",
+        "event": "registered"
+      },
+      {
+        "seq": 2,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "127.0.0.1",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000001",
+        "method": "initialize",
+        "client": "compat-probe"
+      },
+      {
+        "seq": 3,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "127.0.0.1",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000001",
+        "method": "notifications/initialized"
+      },
+      {
+        "seq": 4,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000002",
+        "method": "initialize",
+        "client": "tool-bench-oracle"
+      },
+      {
+        "seq": 5,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000002",
+        "method": "notifications/initialized"
+      },
+      {
+        "seq": 6,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000002",
+        "method": "tools/call",
+        "tool": "stripe_api_read"
+      },
+      {
+        "seq": 7,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000003",
+        "method": "initialize",
+        "client": "tool-bench-oracle"
+      },
+      {
+        "seq": 8,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000003",
+        "method": "notifications/initialized"
+      },
+      {
+        "seq": 9,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000003",
+        "method": "tools/call",
+        "tool": "stripe_api_read"
+      },
+      {
+        "seq": 10,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000004",
+        "method": "initialize",
+        "client": "tool-bench-oracle"
+      },
+      {
+        "seq": 11,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000004",
+        "method": "notifications/initialized"
+      },
+      {
+        "seq": 12,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000004",
+        "method": "tools/call",
+        "tool": "stripe_api_read"
+      },
+      {
+        "seq": 13,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000005",
+        "method": "initialize",
+        "client": "tool-bench-oracle"
+      },
+      {
+        "seq": 14,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000005",
+        "method": "notifications/initialized"
+      },
+      {
+        "seq": 15,
+        "endpoint": "stripe",
+        "event": "request",
+        "peer": "172.18.0.3",
+        "user_agent": "curl/8.14.1",
+        "session": "tb-000005",
+        "method": "tools/call",
+        "tool": "stripe_api_write"
+      }
+    ],
+    "tool_access_dropped": 0
+  }
+}

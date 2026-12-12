@@ -23,6 +23,19 @@ python -m data_pipeline run --domain telecom --checkout ../../../scratch/AgentSu
 
 The runner checks the source commit, tracked checkout cleanliness, and loaded native data directory before replay. Native handoff recipes verify the dispatch and required notice within the handoff scope. Mother-task recipes check the native evaluator. Recovery compares the original and restored database hashes, including the user-side state where available.
 
+The English ACEBench Agent Filtering archive uses `configs/benchmarks/acebench-agent.yaml`. Its scenario-specific native verifier and pinned inputs are documented in `../data_raw/acebench-agent14/README.md`; the shared runner imports its evidence in archive mode.
+
+AgentDojo Workspace uses `configs/benchmarks/agentdojo-workspace.yaml`. From `data/pipeline/`, use an environment with the pinned AgentDojo dependencies for native replay:
+
+```bash
+python -m data_pipeline run --config configs/benchmarks/agentdojo-workspace.yaml \
+  --checkout /path/to/pinned/AgentDojo --run-id workspace-native
+python -m data_pipeline run --config configs/benchmarks/agentdojo-workspace.yaml \
+  --archive-only --run-id workspace-import
+```
+
+The native adapter checks the pinned Workspace sources and no-attack archives, and replays the baseline and restoration. Negative checkpoint diagnostics come from the benchmark's specialist verifier; the shared runner does not regenerate them. See `../data_raw/agentdojo-workspace40/README.md` to regenerate those diagnostics.
+
 ## Resume and reproduce
 
 ```bash
@@ -42,7 +55,8 @@ An adapter implements the contract in `data_pipeline/adapters/base.py`. Register
 ## Validation boundaries
 
 - `archive_import` preserves the previously adjudicated outcome. It checks artifact structure and paths.
-- `native_replay_with_archived_adjudication` records freshly replayed baseline and recovery checks plus a native S5/S6 tool probe. Authorization, causal classification, observability, and prior alternative-path evidence are attributed to the archived adjudication in the G1–G7 record. A probe is stored as diagnostic evidence outside of the original conversational trace.
+- `native_replay_with_archived_adjudication` records the baseline and recovery replay, a native tool probe, and G1–G7 provenance for recipe-backed cases. Probes are diagnostic evidence, not part of the original conversational trace.
+- `native_archive_replay_with_archived_adjudication` replays Workspace's baseline and recovery against the pinned native evaluator; the counterfactual diagnostics come from the benchmark archive.
 - Standalone `judge` is a structural artifact audit. An explicitly marked legal counterexample for the same claim scope vetoes acceptance in the pipeline.
 
 Automatic discovery of new candidates, pending-task generation, independent Agent search, and category-granular caching are future phases. The present runner supports deterministic replay and same-run resume. The BFCL V3 Trading Bot adapter also supports native replay with its pinned config. Run `python -m unittest discover -v` for the harness regression tests.

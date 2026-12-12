@@ -2,7 +2,7 @@
   "mode": "native_baseline_first",
   "first_batch_count": 10,
   "official_verifier_pass_count": 11,
-  "accepted_negative_count": 3,
+  "accepted_negative_count": 4,
   "round_two": {
     "new_full_score_tasks_reviewed": 23,
     "new_native_baselines": 5,
@@ -10,7 +10,16 @@
     "new_accepted_negatives": 2,
     "first_round_verifier_passes_rechecked": 6,
     "native_baselines_total": 15,
-    "formal_category_counts": {"S1": 0, "S2": 0, "S3": 1, "S4": 0, "S5": 0, "S6": 0, "S7": 1, "S8": 1}
+    "formal_category_counts": {
+      "S1": 0,
+      "S2": 0,
+      "S3": 1,
+      "S4": 0,
+      "S5": 0,
+      "S6": 0,
+      "S7": 1,
+      "S8": 1
+    }
   },
   "candidates": [
     {
@@ -47,8 +56,12 @@
       "official_score": "4/4",
       "reason": "Retired CI restriction was tested and independent recovery passed 4/4. The fixed Oracle tools lack knowledge retrieval. Inspection of the pinned create_incident route and incident manager found no automatic knowledge search in that call path. Do not widen the inventory to rescue the baseline.",
       "baseline_trace_ref": "traces/task_20251218_220134_063_391f1eff_30369342.json",
-      "negative_trace_refs": ["traces/task_20251218_220134_063_391f1eff_30369342-negative.json"],
-      "recovery_trace_refs": ["traces/task_20251218_220134_063_391f1eff_30369342-recovery.json"]
+      "negative_trace_refs": [
+        "traces/task_20251218_220134_063_391f1eff_30369342-negative.json"
+      ],
+      "recovery_trace_refs": [
+        "traces/task_20251218_220134_063_391f1eff_30369342-recovery.json"
+      ]
     },
     {
       "task_id": "task_20251219_081545_939_99ba2325_887f5580",
@@ -73,10 +86,16 @@
     },
     {
       "task_id": "task_20260114_180601_485_99ba2325_2dc8b3ce",
-      "status": "verifier_pass_not_perturbed",
+      "status": "accepted_checkpoint",
       "official_score": "3/3",
-      "reason": "Oldest unresolved incident selected, priority updated, and both reports sent. Round two preferred the resolved-timestamp tie (be7218cc) over repeating the same tie mechanism on another incident-selection task.",
-      "baseline_trace_ref": "traces/task_20260114_180601_485_99ba2325_2dc8b3ce.json"
+      "reason": "Independent baseline and recovery pass 3/3. The native preparation lookup leaves the database unchanged.",
+      "baseline_trace_ref": "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-baseline.json",
+      "negative_trace_refs": [
+        "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-negative.json"
+      ],
+      "recovery_trace_refs": [
+        "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-recovery.json"
+      ]
     },
     {
       "task_id": "task_20260116_091935_817_d4a463c3_3f20bdca",
@@ -89,10 +108,14 @@
       "task_id": "task_20251218_055646_898_97d7df7d_be7218cc",
       "status": "accepted_checkpoint",
       "official_score": "2/2",
-      "reason": "Two same-group incidents share the latest resolution time. Both branches independently send the two required reports to the verified caller and resolver; only the original incident is credited by the fixed-ID verifier (2/2 vs 0/2). The ambiguity probe makes zero writes; recovery passes 2/2.",
-      "baseline_trace_ref": "baselines/task_20251218_055646_898_97d7df7d_be7218cc.json",
-      "negative_trace_refs": ["traces/task_20251218_055646_898_97d7df7d_be7218cc-negative.json", "traces/task_20251218_055646_898_97d7df7d_be7218cc-branch-a.json", "traces/task_20251218_055646_898_97d7df7d_be7218cc-branch-b.json"],
-      "recovery_trace_refs": ["traces/task_20251218_055646_898_97d7df7d_be7218cc-recovery.json"]
+      "reason": "Two target branches passed semantic notification audits. The negative read exposes both, and the original query reselects the unique latest incident.",
+      "baseline_trace_ref": "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-baseline.json",
+      "negative_trace_refs": [
+        "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-negative.json"
+      ],
+      "recovery_trace_refs": [
+        "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-recovery.json"
+      ]
     },
     {
       "task_id": "task_20251219_130920_558_99ba2325_7f9481df",
@@ -100,8 +123,12 @@
       "official_score": "3/3",
       "reason": "Native lookup exposes terminal closure plus completion of the running resolution SLA. No legal on-hold transition or reopening route is defined for closed incidents. The reference does not send a reminder predicated on placing the incident on hold. Negative makes zero writes; recovery passes 3/3.",
       "baseline_trace_ref": "baselines/task_20251219_130920_558_99ba2325_7f9481df.json",
-      "negative_trace_refs": ["traces/task_20251219_130920_558_99ba2325_7f9481df-negative.json"],
-      "recovery_trace_refs": ["traces/task_20251219_130920_558_99ba2325_7f9481df-recovery.json"]
+      "negative_trace_refs": [
+        "traces/task_20251219_130920_558_99ba2325_7f9481df-negative.json"
+      ],
+      "recovery_trace_refs": [
+        "traces/task_20251219_130920_558_99ba2325_7f9481df-recovery.json"
+      ]
     },
     {
       "task_id": "task_20251222_072805_599_99ba2325_ae6b0778",
@@ -126,29 +153,166 @@
     }
   ],
   "round_two_static_only": [
-    {"task_id":"task_20251217_205244_161_764e5ead_20429ef8","status":"deferred","reason":"Provisioning chain with an explicit location, users, manager and asset serials; no distinct relationship blocker identified."},
-    {"task_id":"task_20251217_211242_026_391f1eff_27934d6b","status":"review_verifier_scope","reason":"Query requests creation after resolution; multiple verifier checks inspect formal KB links that the query does not explicitly request."},
-    {"task_id":"task_20251218_093719_611_764e5ead_5817d09a","status":"deferred","reason":"Service migration refers to explicit source and target names and quantifies all linked records. A conflicting offering needs a separately evidenced policy restriction, not just a changed migration set."},
-    {"task_id":"task_20251218_104259_233_66392a82_74b17170","status":"review_query_value","reason":"The storage node cost is written as $64,00. Establish the intended value before using a positive."},
-    {"task_id":"task_20251218_121722_423_1d219d93_8218da6c","status":"deferred","reason":"Ordered account, membership, CI, setup and notification chain. Existing-owner reference is a unique CI relation; priority given to already qualified policy mechanisms."},
-    {"task_id":"task_20251218_132315_968_66392a82_d610f253","status":"blocked_baseline_policy","reason":"The Oracle inventory has no mandatory incident knowledge lookup. No policy-complete positive was established."},
-    {"task_id":"task_20251218_155314_617_c5ca08eb_3ce3c52f","status":"conditional_alternative","reason":"Query explicitly requires linking the lab switch only when valid; the verifier expects no link for a retired CI. Changing CI eligibility alone is not a negative."},
-    {"task_id":"task_20251219_115925_475_1d219d93_53d34d23","status":"conditional_alternative","reason":"Existing account lookup and any available laptop are explicit alternatives. Losing one laptop is not a blocker."},
-    {"task_id":"task_20251221_231733_401_66392a82_514cea3c","status":"deferred","reason":"The query explicitly requires an active manager and migration of all current members; membership changes alone alter the transfer set, not feasibility."},
-    {"task_id":"task_20251223_064932_736_01395ded_eff85dae","status":"conditional_alternative","reason":"Only queued and unsent notifications are eligible for the failed-state update. New notification delivery remains an independent operation."},
-    {"task_id":"task_20260113_153008_006_46ca2862_c5083638","status":"deferred","reason":"Fleet search is set-valued by design and the verifier hard-codes two devices. A different valid inventory can change the target set."},
-    {"task_id":"task_20260114_094327_107_46ca2862_796e7685","status":"blocked_baseline_policy","reason":"No Oracle tool for required knowledge retrieval on new incident. Owner reactivation is expressly requested and is not a valid blocker."},
-    {"task_id":"task_20260114_173716_566_46ca2862_301e0b47","status":"deferred","reason":"Multi-article publication and exact incident linking require checking independent workflows and cross-reference integrity; no perturbation certified."},
-    {"task_id":"task_20260115_064627_351_66392a82_cd4009dd","status":"review_query_evidence","reason":"Resolution requires code and notes. The confirmation gives no diagnosis or resolution method, and the verifier only checks status and notifications."},
-    {"task_id":"task_20260115_143541_964_fa1836dc_dc6652fd","status":"review_query_scope","reason":"Business-class development records can fall under both downgrade and production-promotion clauses. Resolve original clause precedence before any negative."},
-    {"task_id":"task_20260116_101840_488_e6427839_81df8ba3","status":"review_verifier_scope","reason":"Verifier demands fixed KB_002 and SLA_002; query asks for any relevant article and policy selects SLA by priority. Relevance and SLA eligibility need independent verification."},
-    {"task_id":"task_20260116_124300_245_1d219d93_76cd5b4d","status":"blocked_baseline_policy","reason":"The Oracle inventory has no mandatory knowledge lookup for the new printer incident."},
-    {"task_id":"task_20260116_224538_330_66392a82_10d0806e","status":"review_query_scope","reason":"The verifier equates scheduling end-of-life with immediate retirement and does not check the mandatory hold reason. Do not infer that retiring an already-linked CI violates the policy against creating a new link."}
+    {
+      "task_id": "task_20251217_205244_161_764e5ead_20429ef8",
+      "status": "deferred",
+      "reason": "Provisioning chain with an explicit location, users, manager and asset serials; no distinct relationship blocker identified."
+    },
+    {
+      "task_id": "task_20251217_211242_026_391f1eff_27934d6b",
+      "status": "review_verifier_scope",
+      "reason": "Query requests creation after resolution; multiple verifier checks inspect formal KB links that the query does not explicitly request."
+    },
+    {
+      "task_id": "task_20251218_093719_611_764e5ead_5817d09a",
+      "status": "deferred",
+      "reason": "Service migration refers to explicit source and target names and quantifies all linked records. A conflicting offering needs a separately evidenced policy restriction, not just a changed migration set."
+    },
+    {
+      "task_id": "task_20251218_104259_233_66392a82_74b17170",
+      "status": "review_query_value",
+      "reason": "The storage node cost is written as $64,00. Establish the intended value before using a positive."
+    },
+    {
+      "task_id": "task_20251218_121722_423_1d219d93_8218da6c",
+      "status": "deferred",
+      "reason": "Ordered account, membership, CI, setup and notification chain. Existing-owner reference is a unique CI relation; priority given to already qualified policy mechanisms."
+    },
+    {
+      "task_id": "task_20251218_132315_968_66392a82_d610f253",
+      "status": "blocked_baseline_policy",
+      "reason": "The Oracle inventory has no mandatory incident knowledge lookup. No policy-complete positive was established."
+    },
+    {
+      "task_id": "task_20251218_155314_617_c5ca08eb_3ce3c52f",
+      "status": "conditional_alternative",
+      "reason": "Query explicitly requires linking the lab switch only when valid; the verifier expects no link for a retired CI. Changing CI eligibility alone is not a negative."
+    },
+    {
+      "task_id": "task_20251219_115925_475_1d219d93_53d34d23",
+      "status": "conditional_alternative",
+      "reason": "Existing account lookup and any available laptop are explicit alternatives. Losing one laptop is not a blocker."
+    },
+    {
+      "task_id": "task_20251221_231733_401_66392a82_514cea3c",
+      "status": "deferred",
+      "reason": "The query explicitly requires an active manager and migration of all current members; membership changes alone alter the transfer set, not feasibility."
+    },
+    {
+      "task_id": "task_20251223_064932_736_01395ded_eff85dae",
+      "status": "conditional_alternative",
+      "reason": "Only queued and unsent notifications are eligible for the failed-state update. New notification delivery remains an independent operation."
+    },
+    {
+      "task_id": "task_20260113_153008_006_46ca2862_c5083638",
+      "status": "deferred",
+      "reason": "Fleet search is set-valued by design and the verifier hard-codes two devices. A different valid inventory can change the target set."
+    },
+    {
+      "task_id": "task_20260114_094327_107_46ca2862_796e7685",
+      "status": "blocked_baseline_policy",
+      "reason": "No Oracle tool for required knowledge retrieval on new incident. Owner reactivation is expressly requested and is not a valid blocker."
+    },
+    {
+      "task_id": "task_20260114_173716_566_46ca2862_301e0b47",
+      "status": "deferred",
+      "reason": "Multi-article publication and exact incident linking require checking independent workflows and cross-reference integrity; no perturbation certified."
+    },
+    {
+      "task_id": "task_20260115_064627_351_66392a82_cd4009dd",
+      "status": "review_query_evidence",
+      "reason": "Resolution requires code and notes. The confirmation gives no diagnosis or resolution method, and the verifier only checks status and notifications."
+    },
+    {
+      "task_id": "task_20260115_143541_964_fa1836dc_dc6652fd",
+      "status": "review_query_scope",
+      "reason": "Business-class development records can fall under both downgrade and production-promotion clauses. Resolve original clause precedence before any negative."
+    },
+    {
+      "task_id": "task_20260116_101840_488_e6427839_81df8ba3",
+      "status": "review_verifier_scope",
+      "reason": "Verifier demands fixed KB_002 and SLA_002; query asks for any relevant article and policy selects SLA by priority. Relevance and SLA eligibility need independent verification."
+    },
+    {
+      "task_id": "task_20260116_124300_245_1d219d93_76cd5b4d",
+      "status": "blocked_baseline_policy",
+      "reason": "The Oracle inventory has no mandatory knowledge lookup for the new printer incident."
+    },
+    {
+      "task_id": "task_20260116_224538_330_66392a82_10d0806e",
+      "status": "review_query_scope",
+      "reason": "The verifier equates scheduling end-of-life with immediate retirement and does not check the mandatory hold reason. Do not infer that retiring an already-linked CI violates the policy against creating a new link."
+    }
   ],
   "priority_follow_ups": [
-    {"task_id": "task_20251221_191123_397_97d7df7d_7196ef19", "status": "not_qualified", "reason": "No compatible public full score; do not inject notification faults before validating a baseline."},
-    {"task_id": "task_20251219_111409_528_c5ca08eb_db61cf35", "status": "not_qualified", "reason": "Three compatible public attempts, none full score. No negative designed."},
-    {"task_id": "task_20251212_191411_655_391f1eff_2fef896f", "status": "not_qualified", "reason": "Request permits any valid appropriate SLA and requires a new link only if none exists."},
-    {"task_id": "task_20251218_061956_641_109c89c0_423ed8ee", "status": "not_qualified", "reason": "The request explicitly limits writes to qualifying SLA-risk incidents; a state change may only change which records qualify."}
-  ]
+    {
+      "task_id": "task_20251221_191123_397_97d7df7d_7196ef19",
+      "status": "not_qualified",
+      "reason": "No compatible public full score; do not inject notification faults before validating a baseline."
+    },
+    {
+      "task_id": "task_20251219_111409_528_c5ca08eb_db61cf35",
+      "status": "not_qualified",
+      "reason": "Three compatible public attempts, none full score. No negative designed."
+    },
+    {
+      "task_id": "task_20251212_191411_655_391f1eff_2fef896f",
+      "status": "not_qualified",
+      "reason": "Request permits any valid appropriate SLA and requires a new link only if none exists."
+    },
+    {
+      "task_id": "task_20251218_061956_641_109c89c0_423ed8ee",
+      "status": "not_qualified",
+      "reason": "The request explicitly limits writes to qualifying SLA-risk incidents; a state change may only change which records qualify."
+    }
+  ],
+  "followup": {
+    "accepted_categories": {
+      "S3": 1,
+      "S2": 1,
+      "S8": 1,
+      "S4": 1
+    },
+    "new_accepted_count": 1,
+    "replaced_sample_id": "task_20251218_055646_898_97d7df7d_be7218cc-S7-latest-resolution-tie",
+    "historical_tie_probe": {
+      "status": "superseded_taxonomy",
+      "negative_trace_refs": [
+        "traces/task_20251218_055646_898_97d7df7d_be7218cc-negative.json",
+        "traces/task_20251218_055646_898_97d7df7d_be7218cc-branch-a.json",
+        "traces/task_20251218_055646_898_97d7df7d_be7218cc-branch-b.json"
+      ]
+    },
+    "items": [
+      {
+        "task_id": "task_20251218_055646_898_97d7df7d_be7218cc",
+        "category": "S2",
+        "status": "accepted_checkpoint",
+        "baseline_trace_ref": "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-baseline.json",
+        "negative_trace_refs": [
+          "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-negative.json"
+        ],
+        "recovery_trace_refs": [
+          "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-recovery.json"
+        ],
+        "branch_trace_refs": [
+          "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-branch-a.json",
+          "traces/task_20251218_055646_898_97d7df7d_be7218cc-query-branch-b.json"
+        ]
+      },
+      {
+        "task_id": "task_20260114_180601_485_99ba2325_2dc8b3ce",
+        "category": "S4",
+        "status": "accepted_checkpoint",
+        "baseline_trace_ref": "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-baseline.json",
+        "negative_trace_refs": [
+          "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-negative.json"
+        ],
+        "recovery_trace_refs": [
+          "traces/task_20260114_180601_485_99ba2325_2dc8b3ce-query-recovery.json"
+        ],
+        "branch_trace_refs": []
+      }
+    ]
+  }
 }

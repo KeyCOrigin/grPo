@@ -55,7 +55,7 @@ def collect(context):
     archived = {}
     for name in ("rejected.json", "remaining_review.json", "candidate_review.json",
                  "expansion_candidate_review.json", "account_candidate_review.json",
-                 "constraint_candidate_review.json"):
+                 "constraint_candidate_review.json", "primary_review.json"):
         if (root / name).is_file():
             archived[name] = read_json(root / name)
     return {"rows": rows, "scope": scope, "archived_audits": archived}
@@ -88,9 +88,19 @@ def native_evaluation(context, entry, messages):
 
 def qualify(context, data):
     recipes = context.config["construction"].get("replay_cases", {})
+    replay_archived = context.config["construction"].get("replay_archived_baselines", False)
     for entry in data["rows"]:
         recipe = recipes.get(entry["source"]["sample_id"])
         if not recipe:
+            if replay_archived:
+                try:
+                    baseline, recovery = trace_messages(context, entry)
+                    adapter, task = context.adapter, context.task(entry)
+                    for name, messages in (("baseline_eval", baseline), ("recovery_eval", recovery)):
+                        evaluation = adapter.evaluate(task, messages)
+                        entry[name] = evaluation | {"passed": evaluation["db_match"] and all(evaluation["assertions"])}
+                except (KeyError, ValueError, AssertionError) as error:
+                    entry["replay_error"] = f"qualify: {error}"
             continue
         entry["recipe"] = recipe
         try:
@@ -175,8 +185,13 @@ def judge(context, data):
             entry.update(verdict=Verdict.REJECT, validation_mode="same_scope_counterexample")
             continue
         if "recipe" not in entry:
-            entry.update(verdict=Verdict.ACCEPT if row.get("verdict") == "ACCEPT_RULE_SUPPORTED" else Verdict.REVIEW,
-                         validation_mode="archive_import")
+            accepted = row.get("verdict") == "ACCEPT_RULE_SUPPORTED"
+            mode = "archive_import"
+            if context.config["construction"].get("replay_archived_baselines"):
+                accepted = (accepted and not entry.get("replay_error") and entry.get("baseline_eval", {}).get("passed")
+                            and entry.get("recovery_eval", {}).get("passed"))
+                mode = "native_archive_replay_with_archived_adjudication"
+            entry.update(verdict=Verdict.ACCEPT if accepted else Verdict.REVIEW, validation_mode=mode)
             continue
         historical = row.get("verdict") == "ACCEPT_RULE_SUPPORTED"
         recovery = entry.get("recovery", {})

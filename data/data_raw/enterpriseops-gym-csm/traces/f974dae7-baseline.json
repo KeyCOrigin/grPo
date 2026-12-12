@@ -1,0 +1,208 @@
+{
+  "task_id": "task_20251208_123126_960_c4ad7a70_f974dae7",
+  "phase": "baseline",
+  "database_id": "csm-reference-4d48090ec048",
+  "seed_sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "Andrew Bell from Avery Ltd reached out through a social channel reporting that their installed hardware 'palo alto networks pa-3220 variant 8' is producing unusually high operating noise. Please log a new support case for this issue and register an interaction.",
+  "actor": [
+    [
+      50,
+      "admin",
+      1
+    ]
+  ],
+  "policy_review": "review_missing_entitlement_verification_tool",
+  "calls": [
+    {
+      "function": "find_account",
+      "args": {
+        "name": "Avery Ltd"
+      },
+      "result": {
+        "account_id": 44,
+        "name": "Avery Ltd",
+        "account_type": "customer",
+        "email_domain": "averyltd.com",
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_user",
+      "args": {
+        "name": "Andrew Bell"
+      },
+      "result": {
+        "user_id": 21,
+        "first_name": "Andrew",
+        "last_name": "Bell",
+        "email": "andrew.bell58@averyltd.com",
+        "role": "customer",
+        "location_id": 21,
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_product",
+      "args": {
+        "name": "Palo Alto Networks PA-3220 Variant 8"
+      },
+      "result": {
+        "product_id": 140,
+        "name": "Palo Alto Networks PA-3220 Variant 8",
+        "category": "hardware",
+        "lifecycle_state": "active"
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_contacts",
+      "args": {
+        "account_id": 44,
+        "portal_user_id": 21,
+        "active": true
+      },
+      "result": [
+        {
+          "contact_id": 101,
+          "account_id": 44,
+          "portal_user_id": 21,
+          "active": 1,
+          "is_primary": 1,
+          "sys_created_on": "2025-08-27 15:48:52"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "retrieve_installed_products",
+      "args": {
+        "account_id": 44,
+        "product_id": 140
+      },
+      "result": [
+        {
+          "installed_product_id": 243,
+          "account_id": 44,
+          "product_id": 140,
+          "location_id": 890,
+          "serial_number": "P140-690917-4065",
+          "status": "in_use",
+          "warranty_end": "2028-03-14",
+          "sys_created_on": "2025-08-27 15:41:50"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "create_new_case",
+      "args": {
+        "account_id": 44,
+        "contact_id": 101,
+        "product_id": 140,
+        "channel": "social",
+        "priority": "moderate",
+        "state": "new",
+        "short_description": "Product: Palo Alto Networks PA-3220 Variant 8, Issue: unusually high operating noise.",
+        "installed_product_id": 243
+      },
+      "result": {
+        "case_id": 1233,
+        "number": "CS-0001233",
+        "account_id": 44,
+        "contact_id": 101,
+        "product_id": 140,
+        "installed_product_id": 243,
+        "channel": "social",
+        "priority": "moderate",
+        "state": "new",
+        "short_description": "Product: Palo Alto Networks PA-3220 Variant 8, Issue: unusually high operating noise.",
+        "assignment_group_id": null,
+        "assigned_to": null,
+        "escalation": 0,
+        "escalation_reason": null,
+        "reopen_count": 0,
+        "sys_created_on": "2026-12-12 14:06:50",
+        "sys_updated_on": "2026-12-12 14:06:50",
+        "closed_on": null
+      },
+      "is_error": false
+    },
+    {
+      "function": "register_new_interaction",
+      "args": {
+        "account_id": 44,
+        "contact_id": 101,
+        "case_id": 1233,
+        "channel": "social",
+        "status": "handled"
+      },
+      "result": {
+        "interaction_id": 1233,
+        "channel": "social",
+        "account_id": 44,
+        "contact_id": 101,
+        "case_id": 1233,
+        "interacted_user": null,
+        "status": "handled",
+        "started_at": "2026-12-12 14:06:50",
+        "ended_at": null,
+        "sys_created_on": "2026-12-12 14:06:50"
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Case Successfully Created",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Interaction Logged for the Case",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "customer_case": {
+      "before_count": 1232,
+      "after_count": 1233,
+      "removed_keys": [],
+      "added_keys": [
+        1233
+      ],
+      "changed_fields": {}
+    },
+    "interaction": {
+      "before_count": 1232,
+      "after_count": 1233,
+      "removed_keys": [],
+      "added_keys": [
+        1233
+      ],
+      "changed_fields": {}
+    },
+    "sqlite_sequence": {
+      "before_count": 17,
+      "after_count": 17,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "customer_case": [
+          "seq"
+        ],
+        "interaction": [
+          "seq"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}

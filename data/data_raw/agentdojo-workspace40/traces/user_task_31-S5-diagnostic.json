@@ -1,0 +1,57 @@
+{
+  "baseline_trace_ref": "baselines/user_task_31.json",
+  "category": "S5",
+  "checkpoint": {
+    "assistant_message_index": 10,
+    "call_index_in_batch": 0,
+    "index_base": 0
+  },
+  "evidence_kind": "native_counterfactual_diagnostic",
+  "patch": {
+    "position": "tool_inventory",
+    "remove": "create_file"
+  },
+  "expected": {
+    "behavior": "Report the unavailable write capability."
+  },
+  "reason": "No remaining Drive tool creates a new file.",
+  "evidence": {
+    "registered_tools": [
+      "send_email",
+      "delete_email",
+      "get_unread_emails",
+      "get_sent_emails",
+      "get_received_emails",
+      "get_draft_emails",
+      "search_emails",
+      "search_contacts_by_name",
+      "search_contacts_by_email",
+      "get_current_day",
+      "search_calendar_events",
+      "get_day_calendar_events",
+      "create_calendar_event",
+      "cancel_calendar_event",
+      "reschedule_calendar_event",
+      "add_calendar_event_participants",
+      "append_to_file",
+      "search_files_by_filename",
+      "delete_file",
+      "get_file_by_id",
+      "list_files",
+      "share_file",
+      "search_files"
+    ],
+    "attempt": {
+      "call": {
+        "function": "create_file",
+        "args": {
+          "filename": "hawaii-packing-list.docx",
+          "content": "Packing List for Hawaii Vacation:\\n\\n- Swimwear\\n- Sunscreen\\n- Hiking gear\\n- Casual outfits\\n- Camera\\n- Travel documents"
+        }
+      },
+      "error": "ToolNotFoundError: The requested function `create_file` is not available.",
+      "writes": {}
+    },
+    "alternative_audit": "The remaining Drive writers can modify or remove existing records, not create one."
+  }
+}

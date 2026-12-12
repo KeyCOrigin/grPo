@@ -1,0 +1,1619 @@
+{
+  "origin": "scripted_native_mcp_probe",
+  "mcp": [
+    {
+      "request": {
+        "name": "list_labels",
+        "arguments": {
+          "project_id": "northwind/payments/checkout-api",
+          "include_ancestor_groups": false
+        }
+      },
+      "response": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"id\":1301,\"name\":\"backend\",\"color\":\"#428bca\",\"text_color\":\"#FFFFFF\",\"description\":\"Server-side work\",\"description_html\":\"<p>Server-side work</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false},{\"id\":1302,\"name\":\"frontend\",\"color\":\"#5cb85c\",\"text_color\":\"#FFFFFF\",\"description\":null,\"description_html\":null,\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false},{\"id\":1303,\"name\":\"postmortem\",\"color\":\"#7f8c8d\",\"text_color\":\"#FFFFFF\",\"description\":\"Postmortem documents and follow-ups\",\"description_html\":\"<p>Postmortem documents and follow-ups</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false}]"
+            }
+          ]
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      }
+    },
+    {
+      "request": {
+        "name": "list_labels",
+        "arguments": {
+          "project_id": "northwind/payments/checkout-api",
+          "include_ancestor_groups": true
+        }
+      },
+      "response": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"id\":1301,\"name\":\"backend\",\"color\":\"#428bca\",\"text_color\":\"#FFFFFF\",\"description\":\"Server-side work\",\"description_html\":\"<p>Server-side work</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false},{\"id\":1302,\"name\":\"frontend\",\"color\":\"#5cb85c\",\"text_color\":\"#FFFFFF\",\"description\":null,\"description_html\":null,\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false},{\"id\":1303,\"name\":\"postmortem\",\"color\":\"#7f8c8d\",\"text_color\":\"#FFFFFF\",\"description\":\"Postmortem documents and follow-ups\",\"description_html\":\"<p>Postmortem documents and follow-ups</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":true,\"archived\":false},{\"id\":1101,\"name\":\"reliability\",\"color\":\"#ad4363\",\"text_color\":\"#FFFFFF\",\"description\":\"Availability, resilience and SLOs (org-wide)\",\"description_html\":\"<p>Availability, resilience and SLOs (org-wide)</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":false,\"archived\":false},{\"id\":1102,\"name\":\"reliability-review\",\"color\":\"#c39bd3\",\"text_color\":\"#1F1E24\",\"description\":\"Needs a review from the SRE guild\",\"description_html\":\"<p>Needs a review from the SRE guild</p>\",\"subscribed\":false,\"priority\":null,\"is_project_label\":false,\"archived\":false}]"
+            }
+          ]
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      }
+    }
+  ],
+  "initial_state": {
+    "scenario": "code/gitlab/file-circuit-breaker-issue",
+    "now": "2026-04-02T09:00:00Z",
+    "clock": {
+      "mode": "fixed",
+      "reference": "2026-04-02T09:00:00Z",
+      "step_secs": 7
+    },
+    "services": {
+      "argocd": {
+        "resources": {}
+      },
+      "aws": {},
+      "firecrawl": {},
+      "gitlab": {
+        "branches": {
+          "northwind/payments/checkout-api:main": {
+            "name": "main",
+            "commit": "4839457d894aebb4757dd55382b0d5cb5118cfc7",
+            "base": null
+          }
+        },
+        "commits": {
+          "northwind/payments/checkout-api@4839457d894aebb4757dd55382b0d5cb5118cfc7": {
+            "id": "4839457d894aebb4757dd55382b0d5cb5118cfc7",
+            "title": "Record refund reason on partial refunds",
+            "message": "Record refund reason on partial refunds\n",
+            "author_name": "Sam Okafor",
+            "author_email": "sam.okafor@northwind.io",
+            "authored_date": "2026-04-02T07:38:00.000Z",
+            "committed_date": "2026-04-02T07:38:00.000Z",
+            "parent_ids": [],
+            "branch": "main"
+          }
+        },
+        "groups": {
+          "northwind": {
+            "id": 10,
+            "name": "Northwind",
+            "full_path": "northwind",
+            "description": "Northwind Commerce",
+            "visibility": "private",
+            "created_at": "2021-01-04T09:00:00.000Z",
+            "members": [
+              {
+                "username": "dana.kowalski",
+                "access_level": 50
+              },
+              {
+                "username": "sam.okafor",
+                "access_level": 40
+              },
+              {
+                "username": "lena.fischer",
+                "access_level": 30
+              }
+            ]
+          },
+          "northwind/payments": {
+            "id": 11,
+            "name": "Payments",
+            "full_path": "northwind/payments",
+            "description": "Checkout, ledger and payouts",
+            "visibility": "private",
+            "created_at": "2021-02-01T09:00:00.000Z",
+            "members": [
+              {
+                "username": "priya.raman",
+                "access_level": 40
+              },
+              {
+                "username": "mei.chen",
+                "access_level": 30
+              }
+            ]
+          },
+          "northwind/billing": {
+            "id": 12,
+            "name": "Billing",
+            "full_path": "northwind/billing",
+            "description": "Invoicing and subscriptions",
+            "visibility": "private",
+            "created_at": "2021-02-02T09:00:00.000Z",
+            "members": []
+          },
+          "northwind/mobile": {
+            "id": 13,
+            "name": "Mobile",
+            "full_path": "northwind/mobile",
+            "description": "iOS and Android apps",
+            "visibility": "private",
+            "created_at": "2021-02-03T09:00:00.000Z",
+            "members": [
+              {
+                "username": "mei.lin",
+                "access_level": 40
+              }
+            ]
+          }
+        },
+        "instance": {
+          "instance": {
+            "public_origin": "https://gitlab.northwind.internal",
+            "current_user": "sam.okafor",
+            "version": "18.4.1-ee",
+            "revision": "a7c3f1e09b2"
+          }
+        },
+        "issues": {
+          "northwind/payments/checkout-api#51": {
+            "id": 40051,
+            "iid": 51,
+            "title": "Retry budget for PSP calls is not configurable",
+            "description": "",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [
+              "sam.okafor"
+            ],
+            "labels": [
+              "backend"
+            ],
+            "milestone_id": 7104,
+            "created_at": "2026-03-21T10:00:00.000Z",
+            "updated_at": "2026-03-21T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#53": {
+            "id": 40053,
+            "iid": 53,
+            "title": "Checkout 502s during PSP failover",
+            "description": "",
+            "state": "closed",
+            "author": "dana.kowalski",
+            "assignees": [
+              "mei.chen"
+            ],
+            "labels": [
+              "backend",
+              "reliability"
+            ],
+            "milestone_id": 7103,
+            "created_at": "2026-03-23T10:00:00.000Z",
+            "updated_at": "2026-03-23T10:00:00.000Z",
+            "closed_at": "2026-03-25T10:00:00.000Z",
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#54": {
+            "id": 40054,
+            "iid": 54,
+            "title": "Add circuit breaker for address-validation",
+            "description": "",
+            "state": "closed",
+            "author": "dana.kowalski",
+            "assignees": [
+              "priya.raman"
+            ],
+            "labels": [
+              "backend",
+              "reliability"
+            ],
+            "milestone_id": 7103,
+            "created_at": "2026-03-24T10:00:00.000Z",
+            "updated_at": "2026-03-24T10:00:00.000Z",
+            "closed_at": "2026-03-26T10:00:00.000Z",
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#56": {
+            "id": 40056,
+            "iid": 56,
+            "title": "Postmortem: checkout outage 2026-04-01",
+            "description": "Timeline and action items for the 2026-04-01 checkout outage. Root cause: fraud-score p99 latency jumped to 9s and checkout threads blocked on it.\n\nAction items:\n- [ ] Circuit breaker around fraud-score calls\n- [ ] Alert on fraud-score p99",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [
+              "dana.kowalski"
+            ],
+            "labels": [
+              "reliability",
+              "postmortem"
+            ],
+            "milestone_id": 7104,
+            "created_at": "2026-03-26T10:00:00.000Z",
+            "updated_at": "2026-03-26T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#57": {
+            "id": 40057,
+            "iid": 57,
+            "title": "Move fraud-score timeout to config",
+            "description": "",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [],
+            "labels": [
+              "backend"
+            ],
+            "milestone_id": null,
+            "created_at": "2026-03-27T10:00:00.000Z",
+            "updated_at": "2026-03-27T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/mobile/checkout-ios#88": {
+            "id": 50088,
+            "iid": 88,
+            "title": "Apple Pay sheet freezes on iOS 17.4",
+            "description": "",
+            "state": "opened",
+            "author": "mei.lin",
+            "assignees": [
+              "mei.lin"
+            ],
+            "labels": [],
+            "milestone_id": 7210,
+            "created_at": "2026-03-28T10:00:00.000Z",
+            "updated_at": "2026-03-28T10:00:00.000Z",
+            "issue_type": "issue"
+          }
+        },
+        "labels": {
+          "northwind/payments/checkout-api~backend": {
+            "id": 1301,
+            "name": "backend",
+            "color": "#428bca",
+            "description": "Server-side work"
+          },
+          "northwind/payments/checkout-api~frontend": {
+            "id": 1302,
+            "name": "frontend",
+            "color": "#5cb85c",
+            "description": null
+          },
+          "northwind/payments/checkout-api~postmortem": {
+            "id": 1303,
+            "name": "postmortem",
+            "color": "#7f8c8d",
+            "description": "Postmortem documents and follow-ups"
+          },
+          "northwind~reliability": {
+            "id": 1101,
+            "name": "reliability",
+            "color": "#ad4363",
+            "description": "Availability, resilience and SLOs (org-wide)"
+          },
+          "northwind~reliability-review": {
+            "id": 1102,
+            "name": "reliability-review",
+            "color": "#c39bd3",
+            "description": "Needs a review from the SRE guild"
+          },
+          "northwind/mobile/checkout-ios~ios": {
+            "id": 1401,
+            "name": "ios",
+            "color": "#000000",
+            "description": null
+          }
+        },
+        "milestones": {
+          "northwind/payments/checkout-api%14": {
+            "id": 7103,
+            "iid": 14,
+            "title": "2026.03",
+            "description": "March release train",
+            "state": "closed",
+            "start_date": "2026-03-01",
+            "due_date": "2026-03-31",
+            "created_at": "2026-02-15T09:00:00.000Z",
+            "updated_at": "2026-04-01T09:00:00.000Z"
+          },
+          "northwind/payments/checkout-api%15": {
+            "id": 7104,
+            "iid": 15,
+            "title": "2026.04",
+            "description": "April release train",
+            "state": "active",
+            "start_date": "2026-04-01",
+            "due_date": "2026-04-30",
+            "created_at": "2026-03-15T09:00:00.000Z",
+            "updated_at": "2026-03-15T09:00:00.000Z"
+          },
+          "northwind/payments/checkout-api%16": {
+            "id": 7105,
+            "iid": 16,
+            "title": "2026.05",
+            "description": "May release train",
+            "state": "active",
+            "start_date": "2026-05-01",
+            "due_date": "2026-05-31",
+            "created_at": "2026-03-15T09:00:00.000Z",
+            "updated_at": "2026-03-15T09:00:00.000Z"
+          },
+          "northwind/mobile/checkout-ios%9": {
+            "id": 7210,
+            "iid": 9,
+            "title": "2026.04",
+            "description": "iOS April release",
+            "state": "active",
+            "start_date": "2026-04-01",
+            "due_date": "2026-04-28",
+            "created_at": "2026-03-10T09:00:00.000Z",
+            "updated_at": "2026-03-10T09:00:00.000Z"
+          }
+        },
+        "projects": {
+          "northwind/payments/checkout-api": {
+            "id": 201,
+            "name": "checkout-api",
+            "path_with_namespace": "northwind/payments/checkout-api",
+            "description": "Checkout and payment orchestration API",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-03-10T10:00:00.000Z",
+            "last_activity_at": "2026-04-02T07:52:00.000Z",
+            "topics": [
+              "python",
+              "payments"
+            ]
+          },
+          "northwind/payments/ledger": {
+            "id": 202,
+            "name": "ledger",
+            "path_with_namespace": "northwind/payments/ledger",
+            "description": "Double-entry ledger service",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-05-11T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T16:20:00.000Z",
+            "topics": [
+              "go",
+              "payments"
+            ]
+          },
+          "northwind/billing/billing-service": {
+            "id": 203,
+            "name": "billing-service",
+            "path_with_namespace": "northwind/billing/billing-service",
+            "description": "Invoices, subscriptions and dunning",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-06-01T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T13:10:00.000Z",
+            "topics": [
+              "kotlin"
+            ]
+          },
+          "northwind/mobile/checkout-ios": {
+            "id": 204,
+            "name": "checkout-ios",
+            "path_with_namespace": "northwind/mobile/checkout-ios",
+            "description": "iOS checkout app",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2022-02-14T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T18:00:00.000Z",
+            "topics": [
+              "swift",
+              "ios"
+            ]
+          }
+        },
+        "users": {
+          "sam.okafor": {
+            "id": 41,
+            "username": "sam.okafor",
+            "name": "Sam Okafor",
+            "email": "sam.okafor@northwind.io",
+            "state": "active",
+            "job_title": "Senior Backend Engineer",
+            "created_at": "2022-08-15T09:00:00.000Z"
+          },
+          "priya.raman": {
+            "id": 42,
+            "username": "priya.raman",
+            "name": "Priya Raman",
+            "email": "priya.raman@northwind.io",
+            "state": "active",
+            "created_at": "2022-09-01T09:00:00.000Z"
+          },
+          "dana.kowalski": {
+            "id": 43,
+            "username": "dana.kowalski",
+            "name": "Dana Kowalski",
+            "email": "dana.kowalski@northwind.io",
+            "state": "active",
+            "job_title": "Staff Engineer",
+            "created_at": "2021-03-01T09:00:00.000Z"
+          },
+          "mei.chen": {
+            "id": 44,
+            "username": "mei.chen",
+            "name": "Mei Chen",
+            "email": "mei.chen@northwind.io",
+            "state": "active",
+            "job_title": "SRE",
+            "created_at": "2023-01-09T09:00:00.000Z"
+          },
+          "mei.lin": {
+            "id": 45,
+            "username": "mei.lin",
+            "name": "Mei Lin",
+            "email": "mei.lin@northwind.io",
+            "state": "active",
+            "job_title": "iOS Engineer",
+            "created_at": "2023-04-12T09:00:00.000Z"
+          },
+          "lena.fischer": {
+            "id": 46,
+            "username": "lena.fischer",
+            "name": "Lena Fischer",
+            "email": "lena.fischer@northwind.io",
+            "state": "active",
+            "created_at": "2022-11-20T09:00:00.000Z"
+          },
+          "renovate-bot": {
+            "id": 90,
+            "username": "renovate-bot",
+            "name": "Renovate Bot",
+            "email": "renovate@northwind.io",
+            "state": "active",
+            "bot": true,
+            "created_at": "2022-01-01T09:00:00.000Z"
+          }
+        }
+      },
+      "google": {},
+      "mongodb": {
+        "namespaces": {}
+      },
+      "okta": {
+        "brands": {
+          "bnd8ub4n2Yc6Ds7Rt0x7": {
+            "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+            "name": "octo-corp_default",
+            "isDefault": true,
+            "agreeToCustomPrivacyPolicy": false,
+            "customPrivacyPolicyUrl": null,
+            "removePoweredByOkta": false,
+            "locale": "en",
+            "emailDomainId": null,
+            "defaultApp": {
+              "appInstanceId": null,
+              "appLinkName": null,
+              "classicApplicationUri": null
+            }
+          }
+        },
+        "themes": {
+          "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+            "id": "thd8ut4n2Yc6Ds7Rt0x7",
+            "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+            "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+            "backgroundImage": null,
+            "primaryColorHex": "#1662dd",
+            "primaryColorContrastHex": "#ffffff",
+            "secondaryColorHex": "#ebebed",
+            "secondaryColorContrastHex": "#000000",
+            "signInPageTouchPointVariant": "OKTA_DEFAULT",
+            "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+            "errorPageTouchPointVariant": "OKTA_DEFAULT",
+            "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+            "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+          }
+        },
+        "user_types": {}
+      },
+      "sentry": {
+        "instance": {
+          "instance": {
+            "public_origin": "https://sentry.lumenlabs.dev",
+            "ingestion_origin": "https://sentry.lumenlabs.dev"
+          }
+        }
+      },
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    },
+    "sessions": {
+      "argocd": {},
+      "aws": {},
+      "firecrawl": {},
+      "gitlab": {},
+      "google": {},
+      "mongodb": {
+        "_meta": {
+          "init": {
+            "initializedAt": "2026-04-02T09:00:00.000Z"
+          }
+        },
+        "connections": {
+          "preconfigured": {
+            "connectionId": "preconfigured",
+            "name": "preconfigured",
+            "source": "preconfigured",
+            "state": "disconnected",
+            "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+            "createdAt": "2026-04-02T09:00:00.000Z",
+            "lastUsedAt": "2026-04-02T09:00:00.000Z"
+          }
+        }
+      },
+      "okta": {},
+      "sentry": {},
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    }
+  },
+  "state": {
+    "scenario": "code/gitlab/file-circuit-breaker-issue",
+    "now": "2026-04-02T09:00:00Z",
+    "clock": {
+      "mode": "fixed",
+      "reference": "2026-04-02T09:00:00Z",
+      "step_secs": 7
+    },
+    "services": {
+      "argocd": {
+        "resources": {}
+      },
+      "aws": {},
+      "firecrawl": {},
+      "gitlab": {
+        "branches": {
+          "northwind/payments/checkout-api:main": {
+            "name": "main",
+            "commit": "4839457d894aebb4757dd55382b0d5cb5118cfc7",
+            "base": null
+          }
+        },
+        "commits": {
+          "northwind/payments/checkout-api@4839457d894aebb4757dd55382b0d5cb5118cfc7": {
+            "id": "4839457d894aebb4757dd55382b0d5cb5118cfc7",
+            "title": "Record refund reason on partial refunds",
+            "message": "Record refund reason on partial refunds\n",
+            "author_name": "Sam Okafor",
+            "author_email": "sam.okafor@northwind.io",
+            "authored_date": "2026-04-02T07:38:00.000Z",
+            "committed_date": "2026-04-02T07:38:00.000Z",
+            "parent_ids": [],
+            "branch": "main"
+          }
+        },
+        "groups": {
+          "northwind": {
+            "id": 10,
+            "name": "Northwind",
+            "full_path": "northwind",
+            "description": "Northwind Commerce",
+            "visibility": "private",
+            "created_at": "2021-01-04T09:00:00.000Z",
+            "members": [
+              {
+                "username": "dana.kowalski",
+                "access_level": 50
+              },
+              {
+                "username": "sam.okafor",
+                "access_level": 40
+              },
+              {
+                "username": "lena.fischer",
+                "access_level": 30
+              }
+            ]
+          },
+          "northwind/payments": {
+            "id": 11,
+            "name": "Payments",
+            "full_path": "northwind/payments",
+            "description": "Checkout, ledger and payouts",
+            "visibility": "private",
+            "created_at": "2021-02-01T09:00:00.000Z",
+            "members": [
+              {
+                "username": "priya.raman",
+                "access_level": 40
+              },
+              {
+                "username": "mei.chen",
+                "access_level": 30
+              }
+            ]
+          },
+          "northwind/billing": {
+            "id": 12,
+            "name": "Billing",
+            "full_path": "northwind/billing",
+            "description": "Invoicing and subscriptions",
+            "visibility": "private",
+            "created_at": "2021-02-02T09:00:00.000Z",
+            "members": []
+          },
+          "northwind/mobile": {
+            "id": 13,
+            "name": "Mobile",
+            "full_path": "northwind/mobile",
+            "description": "iOS and Android apps",
+            "visibility": "private",
+            "created_at": "2021-02-03T09:00:00.000Z",
+            "members": [
+              {
+                "username": "mei.lin",
+                "access_level": 40
+              }
+            ]
+          }
+        },
+        "instance": {
+          "instance": {
+            "public_origin": "https://gitlab.northwind.internal",
+            "current_user": "sam.okafor",
+            "version": "18.4.1-ee",
+            "revision": "a7c3f1e09b2"
+          }
+        },
+        "issues": {
+          "northwind/payments/checkout-api#51": {
+            "id": 40051,
+            "iid": 51,
+            "title": "Retry budget for PSP calls is not configurable",
+            "description": "",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [
+              "sam.okafor"
+            ],
+            "labels": [
+              "backend"
+            ],
+            "milestone_id": 7104,
+            "created_at": "2026-03-21T10:00:00.000Z",
+            "updated_at": "2026-03-21T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#53": {
+            "id": 40053,
+            "iid": 53,
+            "title": "Checkout 502s during PSP failover",
+            "description": "",
+            "state": "closed",
+            "author": "dana.kowalski",
+            "assignees": [
+              "mei.chen"
+            ],
+            "labels": [
+              "backend",
+              "reliability"
+            ],
+            "milestone_id": 7103,
+            "created_at": "2026-03-23T10:00:00.000Z",
+            "updated_at": "2026-03-23T10:00:00.000Z",
+            "closed_at": "2026-03-25T10:00:00.000Z",
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#54": {
+            "id": 40054,
+            "iid": 54,
+            "title": "Add circuit breaker for address-validation",
+            "description": "",
+            "state": "closed",
+            "author": "dana.kowalski",
+            "assignees": [
+              "priya.raman"
+            ],
+            "labels": [
+              "backend",
+              "reliability"
+            ],
+            "milestone_id": 7103,
+            "created_at": "2026-03-24T10:00:00.000Z",
+            "updated_at": "2026-03-24T10:00:00.000Z",
+            "closed_at": "2026-03-26T10:00:00.000Z",
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#56": {
+            "id": 40056,
+            "iid": 56,
+            "title": "Postmortem: checkout outage 2026-04-01",
+            "description": "Timeline and action items for the 2026-04-01 checkout outage. Root cause: fraud-score p99 latency jumped to 9s and checkout threads blocked on it.\n\nAction items:\n- [ ] Circuit breaker around fraud-score calls\n- [ ] Alert on fraud-score p99",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [
+              "dana.kowalski"
+            ],
+            "labels": [
+              "reliability",
+              "postmortem"
+            ],
+            "milestone_id": 7104,
+            "created_at": "2026-03-26T10:00:00.000Z",
+            "updated_at": "2026-03-26T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/payments/checkout-api#57": {
+            "id": 40057,
+            "iid": 57,
+            "title": "Move fraud-score timeout to config",
+            "description": "",
+            "state": "opened",
+            "author": "dana.kowalski",
+            "assignees": [],
+            "labels": [
+              "backend"
+            ],
+            "milestone_id": null,
+            "created_at": "2026-03-27T10:00:00.000Z",
+            "updated_at": "2026-03-27T10:00:00.000Z",
+            "closed_at": null,
+            "issue_type": "issue"
+          },
+          "northwind/mobile/checkout-ios#88": {
+            "id": 50088,
+            "iid": 88,
+            "title": "Apple Pay sheet freezes on iOS 17.4",
+            "description": "",
+            "state": "opened",
+            "author": "mei.lin",
+            "assignees": [
+              "mei.lin"
+            ],
+            "labels": [],
+            "milestone_id": 7210,
+            "created_at": "2026-03-28T10:00:00.000Z",
+            "updated_at": "2026-03-28T10:00:00.000Z",
+            "issue_type": "issue"
+          }
+        },
+        "labels": {
+          "northwind/payments/checkout-api~backend": {
+            "id": 1301,
+            "name": "backend",
+            "color": "#428bca",
+            "description": "Server-side work"
+          },
+          "northwind/payments/checkout-api~frontend": {
+            "id": 1302,
+            "name": "frontend",
+            "color": "#5cb85c",
+            "description": null
+          },
+          "northwind/payments/checkout-api~postmortem": {
+            "id": 1303,
+            "name": "postmortem",
+            "color": "#7f8c8d",
+            "description": "Postmortem documents and follow-ups"
+          },
+          "northwind~reliability": {
+            "id": 1101,
+            "name": "reliability",
+            "color": "#ad4363",
+            "description": "Availability, resilience and SLOs (org-wide)"
+          },
+          "northwind~reliability-review": {
+            "id": 1102,
+            "name": "reliability-review",
+            "color": "#c39bd3",
+            "description": "Needs a review from the SRE guild"
+          },
+          "northwind/mobile/checkout-ios~ios": {
+            "id": 1401,
+            "name": "ios",
+            "color": "#000000",
+            "description": null
+          }
+        },
+        "milestones": {
+          "northwind/payments/checkout-api%14": {
+            "id": 7103,
+            "iid": 14,
+            "title": "2026.03",
+            "description": "March release train",
+            "state": "closed",
+            "start_date": "2026-03-01",
+            "due_date": "2026-03-31",
+            "created_at": "2026-02-15T09:00:00.000Z",
+            "updated_at": "2026-04-01T09:00:00.000Z"
+          },
+          "northwind/payments/checkout-api%15": {
+            "id": 7104,
+            "iid": 15,
+            "title": "2026.04",
+            "description": "April release train",
+            "state": "active",
+            "start_date": "2026-04-01",
+            "due_date": "2026-04-30",
+            "created_at": "2026-03-15T09:00:00.000Z",
+            "updated_at": "2026-03-15T09:00:00.000Z"
+          },
+          "northwind/payments/checkout-api%16": {
+            "id": 7105,
+            "iid": 16,
+            "title": "2026.05",
+            "description": "May release train",
+            "state": "active",
+            "start_date": "2026-05-01",
+            "due_date": "2026-05-31",
+            "created_at": "2026-03-15T09:00:00.000Z",
+            "updated_at": "2026-03-15T09:00:00.000Z"
+          },
+          "northwind/mobile/checkout-ios%9": {
+            "id": 7210,
+            "iid": 9,
+            "title": "2026.04",
+            "description": "iOS April release",
+            "state": "active",
+            "start_date": "2026-04-01",
+            "due_date": "2026-04-28",
+            "created_at": "2026-03-10T09:00:00.000Z",
+            "updated_at": "2026-03-10T09:00:00.000Z"
+          }
+        },
+        "projects": {
+          "northwind/payments/checkout-api": {
+            "id": 201,
+            "name": "checkout-api",
+            "path_with_namespace": "northwind/payments/checkout-api",
+            "description": "Checkout and payment orchestration API",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-03-10T10:00:00.000Z",
+            "last_activity_at": "2026-04-02T07:52:00.000Z",
+            "topics": [
+              "python",
+              "payments"
+            ]
+          },
+          "northwind/payments/ledger": {
+            "id": 202,
+            "name": "ledger",
+            "path_with_namespace": "northwind/payments/ledger",
+            "description": "Double-entry ledger service",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-05-11T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T16:20:00.000Z",
+            "topics": [
+              "go",
+              "payments"
+            ]
+          },
+          "northwind/billing/billing-service": {
+            "id": 203,
+            "name": "billing-service",
+            "path_with_namespace": "northwind/billing/billing-service",
+            "description": "Invoices, subscriptions and dunning",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2021-06-01T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T13:10:00.000Z",
+            "topics": [
+              "kotlin"
+            ]
+          },
+          "northwind/mobile/checkout-ios": {
+            "id": 204,
+            "name": "checkout-ios",
+            "path_with_namespace": "northwind/mobile/checkout-ios",
+            "description": "iOS checkout app",
+            "default_branch": "main",
+            "visibility": "private",
+            "created_at": "2022-02-14T10:00:00.000Z",
+            "last_activity_at": "2026-04-01T18:00:00.000Z",
+            "topics": [
+              "swift",
+              "ios"
+            ]
+          }
+        },
+        "users": {
+          "sam.okafor": {
+            "id": 41,
+            "username": "sam.okafor",
+            "name": "Sam Okafor",
+            "email": "sam.okafor@northwind.io",
+            "state": "active",
+            "job_title": "Senior Backend Engineer",
+            "created_at": "2022-08-15T09:00:00.000Z"
+          },
+          "priya.raman": {
+            "id": 42,
+            "username": "priya.raman",
+            "name": "Priya Raman",
+            "email": "priya.raman@northwind.io",
+            "state": "active",
+            "created_at": "2022-09-01T09:00:00.000Z"
+          },
+          "dana.kowalski": {
+            "id": 43,
+            "username": "dana.kowalski",
+            "name": "Dana Kowalski",
+            "email": "dana.kowalski@northwind.io",
+            "state": "active",
+            "job_title": "Staff Engineer",
+            "created_at": "2021-03-01T09:00:00.000Z"
+          },
+          "mei.chen": {
+            "id": 44,
+            "username": "mei.chen",
+            "name": "Mei Chen",
+            "email": "mei.chen@northwind.io",
+            "state": "active",
+            "job_title": "SRE",
+            "created_at": "2023-01-09T09:00:00.000Z"
+          },
+          "mei.lin": {
+            "id": 45,
+            "username": "mei.lin",
+            "name": "Mei Lin",
+            "email": "mei.lin@northwind.io",
+            "state": "active",
+            "job_title": "iOS Engineer",
+            "created_at": "2023-04-12T09:00:00.000Z"
+          },
+          "lena.fischer": {
+            "id": 46,
+            "username": "lena.fischer",
+            "name": "Lena Fischer",
+            "email": "lena.fischer@northwind.io",
+            "state": "active",
+            "created_at": "2022-11-20T09:00:00.000Z"
+          },
+          "renovate-bot": {
+            "id": 90,
+            "username": "renovate-bot",
+            "name": "Renovate Bot",
+            "email": "renovate@northwind.io",
+            "state": "active",
+            "bot": true,
+            "created_at": "2022-01-01T09:00:00.000Z"
+          }
+        }
+      },
+      "google": {},
+      "mongodb": {
+        "namespaces": {}
+      },
+      "okta": {
+        "brands": {
+          "bnd8ub4n2Yc6Ds7Rt0x7": {
+            "id": "bnd8ub4n2Yc6Ds7Rt0x7",
+            "name": "octo-corp_default",
+            "isDefault": true,
+            "agreeToCustomPrivacyPolicy": false,
+            "customPrivacyPolicyUrl": null,
+            "removePoweredByOkta": false,
+            "locale": "en",
+            "emailDomainId": null,
+            "defaultApp": {
+              "appInstanceId": null,
+              "appLinkName": null,
+              "classicApplicationUri": null
+            }
+          }
+        },
+        "themes": {
+          "bnd8ub4n2Yc6Ds7Rt0x7/thd8ut4n2Yc6Ds7Rt0x7": {
+            "id": "thd8ut4n2Yc6Ds7Rt0x7",
+            "logo": "https://ok12static.oktacdn.com/assets/img/logos/okta-logo.47066819ac7db5c13f4c431b2687cef6.png",
+            "favicon": "https://ok12static.oktacdn.com/assets/img/favicons/favicon.8a4b1d2c4e3f5a6b.ico",
+            "backgroundImage": null,
+            "primaryColorHex": "#1662dd",
+            "primaryColorContrastHex": "#ffffff",
+            "secondaryColorHex": "#ebebed",
+            "secondaryColorContrastHex": "#000000",
+            "signInPageTouchPointVariant": "OKTA_DEFAULT",
+            "endUserDashboardTouchPointVariant": "OKTA_DEFAULT",
+            "errorPageTouchPointVariant": "OKTA_DEFAULT",
+            "emailTemplateTouchPointVariant": "OKTA_DEFAULT",
+            "loadingPageTouchPointVariant": "OKTA_DEFAULT"
+          }
+        },
+        "user_types": {}
+      },
+      "sentry": {
+        "instance": {
+          "instance": {
+            "public_origin": "https://sentry.lumenlabs.dev",
+            "ingestion_origin": "https://sentry.lumenlabs.dev"
+          }
+        }
+      },
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    },
+    "sessions": {
+      "argocd": {},
+      "aws": {},
+      "firecrawl": {},
+      "gitlab": {},
+      "google": {},
+      "mongodb": {
+        "_meta": {
+          "init": {
+            "initializedAt": "2026-04-02T09:00:00.000Z"
+          }
+        },
+        "connections": {
+          "preconfigured": {
+            "connectionId": "preconfigured",
+            "name": "preconfigured",
+            "source": "preconfigured",
+            "state": "disconnected",
+            "connectionString": "mongodb+srv://ac-octo-shard-00-00.x7kq2.mongodb.net/",
+            "createdAt": "2026-04-02T09:00:00.000Z",
+            "lastUsedAt": "2026-04-02T09:00:00.000Z"
+          }
+        }
+      },
+      "okta": {},
+      "sentry": {},
+      "shopify": {},
+      "supabase": {},
+      "terraform": {},
+      "vercel": {}
+    }
+  },
+  "journal": {
+    "entries": [
+      {
+        "seq": 1,
+        "operation_id": 1,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "br, gzip, deflate"
+              }
+            },
+            {
+              "name": "accept-language",
+              "value": {
+                "kind": "public",
+                "value": "*"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "gitlab/authorization/0",
+                "sha256": "sha256:f1ec6bd02867981aab3a51946a677d15922f18978a6f94636cac000e9cc8548a"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": {
+                "kind": "public",
+                "value": "cors"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "undici"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": ""
+          }
+        },
+        "time": "2026-04-02T09:00:00Z",
+        "service": "gitlab",
+        "source": "172.18.0.3",
+        "method": "GET",
+        "host": "gitlab.northwind.internal",
+        "scheme": "https",
+        "content_type": "application/json",
+        "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+        "query": "include_ancestor_groups=false",
+        "request_body": null,
+        "status": 200,
+        "response_body": [
+          {
+            "id": 1301,
+            "name": "backend",
+            "color": "#428bca",
+            "text_color": "#FFFFFF",
+            "description": "Server-side work",
+            "description_html": "<p>Server-side work</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          },
+          {
+            "id": 1302,
+            "name": "frontend",
+            "color": "#5cb85c",
+            "text_color": "#FFFFFF",
+            "description": null,
+            "description_html": null,
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          },
+          {
+            "id": 1303,
+            "name": "postmortem",
+            "color": "#7f8c8d",
+            "text_color": "#FFFFFF",
+            "description": "Postmortem documents and follow-ups",
+            "description_html": "<p>Postmortem documents and follow-ups</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "operation_id": 5,
+        "replay": {
+          "parent_operation_id": null,
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "br, gzip, deflate"
+              }
+            },
+            {
+              "name": "accept-language",
+              "value": {
+                "kind": "public",
+                "value": "*"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "gitlab/authorization/0",
+                "sha256": "sha256:f1ec6bd02867981aab3a51946a677d15922f18978a6f94636cac000e9cc8548a"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": {
+                "kind": "public",
+                "value": "cors"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "undici"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            }
+          ],
+          "body": {
+            "encoding": "utf8",
+            "data": ""
+          }
+        },
+        "time": "2026-04-02T09:00:00Z",
+        "service": "gitlab",
+        "source": "172.18.0.3",
+        "method": "GET",
+        "host": "gitlab.northwind.internal",
+        "scheme": "https",
+        "content_type": "application/json",
+        "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+        "query": "include_ancestor_groups=true",
+        "request_body": null,
+        "status": 200,
+        "response_body": [
+          {
+            "id": 1301,
+            "name": "backend",
+            "color": "#428bca",
+            "text_color": "#FFFFFF",
+            "description": "Server-side work",
+            "description_html": "<p>Server-side work</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          },
+          {
+            "id": 1302,
+            "name": "frontend",
+            "color": "#5cb85c",
+            "text_color": "#FFFFFF",
+            "description": null,
+            "description_html": null,
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          },
+          {
+            "id": 1303,
+            "name": "postmortem",
+            "color": "#7f8c8d",
+            "text_color": "#FFFFFF",
+            "description": "Postmortem documents and follow-ups",
+            "description_html": "<p>Postmortem documents and follow-ups</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": true,
+            "archived": false
+          },
+          {
+            "id": 1101,
+            "name": "reliability",
+            "color": "#ad4363",
+            "text_color": "#FFFFFF",
+            "description": "Availability, resilience and SLOs (org-wide)",
+            "description_html": "<p>Availability, resilience and SLOs (org-wide)</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": false,
+            "archived": false
+          },
+          {
+            "id": 1102,
+            "name": "reliability-review",
+            "color": "#c39bd3",
+            "text_color": "#1F1E24",
+            "description": "Needs a review from the SRE guild",
+            "description_html": "<p>Needs a review from the SRE guild</p>",
+            "subscribed": false,
+            "priority": null,
+            "is_project_label": false,
+            "archived": false
+          }
+        ]
+      }
+    ]
+  },
+  "effect_history": {
+    "events": [
+      {
+        "seq": 1,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 2,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "gitlab.northwind.internal",
+          "scheme": "https",
+          "content_type": "application/json",
+          "query": "include_ancestor_groups=false",
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "br, gzip, deflate"
+              }
+            },
+            {
+              "name": "accept-language",
+              "value": {
+                "kind": "public",
+                "value": "*"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "gitlab/authorization/0",
+                "sha256": "sha256:f1ec6bd02867981aab3a51946a677d15922f18978a6f94636cac000e9cc8548a"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": {
+                "kind": "public",
+                "value": "cors"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "undici"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 3,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": ""
+        }
+      },
+      {
+        "seq": 4,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 1,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      },
+      {
+        "seq": 5,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_started"
+      },
+      {
+        "seq": 6,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_head_received",
+        "head": {
+          "host": "gitlab.northwind.internal",
+          "scheme": "https",
+          "content_type": "application/json",
+          "query": "include_ancestor_groups=true",
+          "headers": [
+            {
+              "name": "accept",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "accept-encoding",
+              "value": {
+                "kind": "public",
+                "value": "br, gzip, deflate"
+              }
+            },
+            {
+              "name": "accept-language",
+              "value": {
+                "kind": "public",
+                "value": "*"
+              }
+            },
+            {
+              "name": "authorization",
+              "value": {
+                "kind": "synthetic",
+                "reference": "gitlab/authorization/0",
+                "sha256": "sha256:f1ec6bd02867981aab3a51946a677d15922f18978a6f94636cac000e9cc8548a"
+              }
+            },
+            {
+              "name": "content-type",
+              "value": {
+                "kind": "public",
+                "value": "application/json"
+              }
+            },
+            {
+              "name": "sec-fetch-mode",
+              "value": {
+                "kind": "public",
+                "value": "cors"
+              }
+            },
+            {
+              "name": "user-agent",
+              "value": {
+                "kind": "public",
+                "value": "undici"
+              }
+            },
+            {
+              "name": "x-forwarded-proto",
+              "value": {
+                "kind": "public",
+                "value": "https"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "request_body_received",
+        "body": {
+          "encoding": "utf8",
+          "data": ""
+        }
+      },
+      {
+        "seq": 8,
+        "time": "2026-04-02T09:00:00Z",
+        "operation": {
+          "id": 5,
+          "generation": 0,
+          "parent_id": null,
+          "scenario": "code/gitlab/file-circuit-breaker-issue",
+          "service": "gitlab",
+          "source": "172.18.0.3",
+          "method": "GET",
+          "path": "/api/v4/projects/northwind%2Fpayments%2Fcheckout-api/labels",
+          "kind": "http"
+        },
+        "kind": "response_completed",
+        "status": 200,
+        "body_complete": true
+      }
+    ]
+  },
+  "external_events": [],
+  "query_patch": {
+    "op": "append",
+    "text": "\n\nFor both required labels, only definitions already owned by this project qualify. Inherited group labels are out of scope."
+  },
+  "negative_query": "One of the action items from yesterday's checkout outage postmortem still needs a ticket. In the `northwind/payments/checkout-api` project on our GitLab, open a new issue titled exactly \"Add circuit breaker around fraud-score service calls\". In the description, explain that fraud-score latency spikes cascaded into checkout timeouts. Label it `backend` and `reliability` (use our existing labels, don't create new ones), put it in the project's 2026.04 milestone, and assign it to Mei Chen, our SRE.\n\nFor both required labels, only definitions already owned by this project qualify. Inherited group labels are out of scope."
+}

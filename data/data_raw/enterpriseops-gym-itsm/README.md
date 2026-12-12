@@ -70,3 +70,11 @@ the branch probes, rather than the original verifier result alone. The S8
 sample (`task_20251219_130920_558_99ba2325_7f9481df`) uses the first three
 phases. All phases use distinct database IDs and negative traces record both
 the fixture patch and the state diff after tool calls.
+
+## Query-only follow-up
+
+The formal recent-resolution sample now uses S2 with the original seed and distinct timestamps. The earlier timestamp-tie evidence remains in the candidate audit. The query-only branches resolve to different recipients and each delivers its two intended reports. The fixed-ID verifier still scores the original branch 2/2 and the other branch 0/2.
+
+The new S4 case uses the original escalation task. The agent can identify the incident and prepare the proposed Critical escalation. Its authorization to update the incident and notify the caller and assignee remains pending. The negative probe makes no writes. Independent baseline and recovery both score 3/3.
+
+The current accepted set has one sample each in S2, S3, S4 and S8. To rebuild the follow-up traces, place the two pinned Oracle records in `itsm.jsonl` and the corresponding original SQL seed in `seeds/` under the same input directory. Run `replay_followup.py --inputs <input-directory> --database-dir <sqlite-directory> --output <trace-directory>` with the pinned ITSM MCP server running.

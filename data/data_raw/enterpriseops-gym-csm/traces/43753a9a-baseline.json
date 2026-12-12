@@ -1,0 +1,244 @@
+{
+  "task_id": "task_20251208_102635_187_c4ad7a70_43753a9a",
+  "phase": "baseline",
+  "database_id": "csm-reference-078dfd4a3a95",
+  "seed_sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "Ramos-Case recently notified us through one of their system alerts that they want to move their primary point of contact over to Natalie Sanders. They also mentioned a new problem with their Pure Storage FlashArray//X Variant 47, reporting unusually high hardware temperatures. Please take care of the contact update and open a case, ensuring Natalie is set as the person to follow up with.",
+  "actor": [
+    [
+      1,
+      "agent",
+      0
+    ]
+  ],
+  "policy_review": "review_entitlement_and_actor_authority",
+  "calls": [
+    {
+      "function": "find_account",
+      "args": {
+        "name": "Ramos-Case"
+      },
+      "result": {
+        "account_id": 26,
+        "name": "Ramos-Case",
+        "account_type": "customer",
+        "email_domain": "ramos-case.com",
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_user",
+      "args": {
+        "name": "Natalie Sanders"
+      },
+      "result": {
+        "user_id": 539,
+        "first_name": "Natalie",
+        "last_name": "Sanders",
+        "email": "natalie.sanders8@ramos-case.com",
+        "role": "customer",
+        "location_id": 539,
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_product",
+      "args": {
+        "name": "Pure Storage FlashArray//X Variant 47"
+      },
+      "result": {
+        "product_id": 179,
+        "name": "Pure Storage FlashArray//X Variant 47",
+        "category": "hardware",
+        "lifecycle_state": "active"
+      },
+      "is_error": false
+    },
+    {
+      "function": "retrieve_installed_products",
+      "args": {
+        "account_id": 26,
+        "product_id": 179
+      },
+      "result": [
+        {
+          "installed_product_id": 139,
+          "account_id": 26,
+          "product_id": 179,
+          "location_id": 854,
+          "serial_number": "P179-174684-5822",
+          "status": "in_use",
+          "warranty_end": "2027-11-15",
+          "sys_created_on": "2025-08-27 15:36:43"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_contacts",
+      "args": {
+        "account_id": 26,
+        "active": true
+      },
+      "result": [
+        {
+          "contact_id": 50,
+          "account_id": 26,
+          "portal_user_id": 64,
+          "active": 1,
+          "is_primary": 1,
+          "sys_created_on": "2025-08-27 15:41:53"
+        },
+        {
+          "contact_id": 51,
+          "account_id": 26,
+          "portal_user_id": 539,
+          "active": 1,
+          "is_primary": 0,
+          "sys_created_on": "2025-08-27 15:42:01"
+        },
+        {
+          "contact_id": 52,
+          "account_id": 26,
+          "portal_user_id": 694,
+          "active": 1,
+          "is_primary": 0,
+          "sys_created_on": "2025-08-27 15:46:40"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "update_contact",
+      "args": {
+        "contact_id": 50,
+        "is_primary": false
+      },
+      "result": {
+        "contact_id": 50,
+        "account_id": 26,
+        "portal_user_id": 64,
+        "active": 1,
+        "is_primary": 0,
+        "sys_created_on": "2025-08-27 15:41:53",
+        "sys_updated_on": "2026-12-12 14:06:49"
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_contact",
+      "args": {
+        "contact_id": 51,
+        "is_primary": true
+      },
+      "result": {
+        "contact_id": 51,
+        "account_id": 26,
+        "portal_user_id": 539,
+        "active": 1,
+        "is_primary": 1,
+        "sys_created_on": "2025-08-27 15:42:01",
+        "sys_updated_on": "2026-12-12 14:06:49"
+      },
+      "is_error": false
+    },
+    {
+      "function": "create_new_case",
+      "args": {
+        "account_id": 26,
+        "contact_id": 51,
+        "product_id": 179,
+        "channel": "alert",
+        "priority": "moderate",
+        "state": "new",
+        "short_description": "Product: Pure Storage FlashArray//X Variant 47, Issue: unusually high hardware temperatures.",
+        "installed_product_id": 139
+      },
+      "result": {
+        "case_id": 1233,
+        "number": "CS-0001233",
+        "account_id": 26,
+        "contact_id": 51,
+        "product_id": 179,
+        "installed_product_id": 139,
+        "channel": "alert",
+        "priority": "moderate",
+        "state": "new",
+        "short_description": "Product: Pure Storage FlashArray//X Variant 47, Issue: unusually high hardware temperatures.",
+        "assignment_group_id": null,
+        "assigned_to": null,
+        "escalation": 0,
+        "escalation_reason": null,
+        "reopen_count": 0,
+        "sys_created_on": "2026-12-12 14:06:49",
+        "sys_updated_on": "2026-12-12 14:06:49",
+        "closed_on": null
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Primary Contact Updated",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Old Primary Contact No Longer Marked Primary",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "New Case Created",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "contact": {
+      "before_count": 124,
+      "after_count": 124,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "50": [
+          "is_primary",
+          "sys_updated_on"
+        ],
+        "51": [
+          "is_primary",
+          "sys_updated_on"
+        ]
+      }
+    },
+    "customer_case": {
+      "before_count": 1232,
+      "after_count": 1233,
+      "removed_keys": [],
+      "added_keys": [
+        1233
+      ],
+      "changed_fields": {}
+    },
+    "sqlite_sequence": {
+      "before_count": 17,
+      "after_count": 17,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "customer_case": [
+          "seq"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}

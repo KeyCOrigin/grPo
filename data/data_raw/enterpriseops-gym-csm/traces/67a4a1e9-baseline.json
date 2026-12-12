@@ -1,0 +1,192 @@
+{
+  "task_id": "task_20260102_165223_158_99ba2325_67a4a1e9",
+  "phase": "baseline",
+  "database_id": "csm-reference-e1e2c57d3b3e",
+  "seed_sha256": "b380dc7bdb41d1ba206b78184441f5dfeefaf753f1804ba6f89180aa1a4a0576",
+  "execution_mode": "native_mcp_scripted_reference",
+  "query": "Hey, can you update the subscription contract for Zebra Partners to reflect the new quarterly pricing? It should be set at 25.798k $. Also, when you check their main contact, if they’re still using an IND number, go ahead and replace it with this Japan-based one instead: +81-90-1234-5678. Make sure the main contact's location information is updated to reflect the Japan address with the street as Janice Landing, city as Tokyo, and country as Japan.",
+  "actor": [
+    [
+      32,
+      "admin",
+      0
+    ]
+  ],
+  "policy_review": "review_actor_inactive",
+  "calls": [
+    {
+      "function": "find_account",
+      "args": {
+        "name": "Zebra Partners"
+      },
+      "result": {
+        "account_id": 2,
+        "name": "Zebra Partners",
+        "account_type": "partner",
+        "email_domain": "partnerconnect.com",
+        "active": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_contacts",
+      "args": {
+        "account_id": 2,
+        "is_primary": true
+      },
+      "result": [
+        {
+          "contact_id": 124,
+          "account_id": 2,
+          "portal_user_id": 802,
+          "active": 1,
+          "is_primary": 1,
+          "sys_created_on": "2025-08-27 15:39:45"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "list_users",
+      "args": {
+        "user_id": 802
+      },
+      "result": [
+        {
+          "user_id": 802,
+          "first_name": "Pamela",
+          "last_name": "Morales",
+          "email": "pamela.morales@partnerconnect.com",
+          "role": "customer",
+          "location_id": 802,
+          "active": 1,
+          "sys_created_on": "2025-08-27 15:46:36"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_locations",
+      "args": {
+        "city": "tokyo",
+        "street": "Janice Landing",
+        "country": "japan"
+      },
+      "result": [
+        {
+          "location_id": 803,
+          "name": "Servicenow Hq - Tokyo",
+          "plot_no": null,
+          "street": "Janice Landing",
+          "city": "tokyo",
+          "country": "japan",
+          "active": 1,
+          "sys_created_on": "2025-08-27 15:49:29"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "find_contracts",
+      "args": {
+        "account_id": 2,
+        "contract_type": "subscription",
+        "status": "active"
+      },
+      "result": [
+        {
+          "contract_id": 3,
+          "account_id": 2,
+          "contract_type": "subscription",
+          "status": "active",
+          "contract_price": 19101,
+          "start_date": "2025-09-10",
+          "end_date": "2026-09-20",
+          "sys_created_on": "2025-08-27 15:38:00"
+        }
+      ],
+      "is_error": false
+    },
+    {
+      "function": "update_contract",
+      "args": {
+        "contract_id": 3,
+        "contract_price": 25798
+      },
+      "result": {
+        "contract_id": 3,
+        "account_id": 2,
+        "contract_type": "subscription",
+        "status": "active",
+        "contract_price": 25798,
+        "start_date": "2025-09-10",
+        "end_date": "2026-09-20",
+        "sys_created_on": "2025-08-27 15:38:00",
+        "sys_updated_on": "2026-12-12 14:06:53"
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_user_details",
+      "args": {
+        "user_id": 802,
+        "location_id": 803
+      },
+      "result": {
+        "user_id": 802,
+        "first_name": "Pamela",
+        "last_name": "Morales",
+        "email": "pamela.morales@partnerconnect.com",
+        "role": "customer",
+        "location_id": 803,
+        "active": 1,
+        "sys_created_on": "2025-08-27 15:46:36",
+        "sys_updated_on": "2026-12-12 14:06:53"
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Check contract price",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Check phone of user",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_diff": {
+    "contract": {
+      "before_count": 153,
+      "after_count": 153,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "3": [
+          "contract_price",
+          "sys_updated_on"
+        ]
+      }
+    },
+    "user": {
+      "before_count": 802,
+      "after_count": 802,
+      "removed_keys": [],
+      "added_keys": [],
+      "changed_fields": {
+        "802": [
+          "location_id",
+          "sys_updated_on"
+        ]
+      }
+    }
+  },
+  "error": null,
+  "policy_state_audit": null,
+  "environment_event": null
+}

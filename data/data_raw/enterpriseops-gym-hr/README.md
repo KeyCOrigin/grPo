@@ -46,3 +46,9 @@ Task `task_20251224_133749_739_c4ad7a70_9df76270` 的正样本使用原生 HR MC
 准备可用的 Docker daemon 或等价容器运行时后，使用官方 HR 镜像在 `8008` 提供 `/mcp`，并按任务的 `gym_servers_config` seed 独立数据库。SQL 只能用于 seed、反事实初始化和状态审计；正样本必须通过 MCP 工具执行。
 
 统一 Pipeline 配置为 `data/pipeline/configs/benchmarks/enterpriseops-gym-hr.yaml`，使用归档导入模式。它既不重放归档中的工具调用，也不将公开评分当成原生回放。本地 `.native-inputs/` 由固定 HF Parquet 和上游 `gym_dbs.zip` 重建后，可运行 `replay_round2.py daniel --database-dir <HR SQLite 目录> --output <证据目录>` 独立复跑基线、负例与恢复；`samantha` 仅执行主管写入对照和两条分支探针，不代表完整任务通过。
+
+## Follow-up preflight
+
+Two additional candidates reached native read-only screening. The bulk closure probes observed active survey tasks and audited that related survey instances contained answers. The task records did not establish mandatory status, and the fixed Oracle inventory could not retrieve the survey answers. The lifecycle pilot found the published article, but the requested assignee lacks membership in the requested group and its Oracle inventory cannot repair the assignment prerequisite. Both remain in candidate review.
+
+To reproduce the preflight, place those two pinned Oracle records in `hr.jsonl` and the matching original SQL seed in `seeds/` under the same input directory. Run `screen_followup.py --inputs <input-directory> --database-dir <sqlite-directory> --output <trace-directory>` with the pinned HR MCP server running.
