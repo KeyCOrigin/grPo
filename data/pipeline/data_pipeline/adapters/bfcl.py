@@ -14,7 +14,7 @@ from .base import BenchmarkAdapter
 
 BASE = "BFCL_v3_multi_turn_base.json"
 DOMAIN_CLASSES = {"trading": "TradingBot", "filesystem": "GorillaFileSystem",
-                  "vehicle": "VehicleControlAPI"}
+                  "vehicle": "VehicleControlAPI", "travel": "TravelAPI"}
 WRITE_NAMES = {
     "place_order", "cancel_order", "update_market_status", "make_transaction",
     "trading_login", "trading_logout", "fund_account", "remove_stock_from_watchlist",

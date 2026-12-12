@@ -1,0 +1,151 @@
+{
+  "task_id": "task_20251224_133749_739_c4ad7a70_9df76270",
+  "execution_mode": "native_mcp_reference",
+  "phase": "recovery",
+  "status": "passed",
+  "database_id": "hr-r2-26de3154c3ad",
+  "database_seed": "seeds/db_1765227945688_occ0a7ed3.sql",
+  "calls": [
+    {
+      "function": "get_user_using_name",
+      "args": {
+        "first_name": "Daniel",
+        "last_name": "Clark"
+      },
+      "result": {
+        "user_id": 66,
+        "email": "daniel.clark81@servicenow.com",
+        "active": true
+      }
+    },
+    {
+      "function": "get_user_using_name",
+      "args": {
+        "first_name": "Travis",
+        "last_name": "Wood"
+      },
+      "result": {
+        "user_id": 11,
+        "email": "travis.wood@servicenow.com",
+        "active": true
+      }
+    },
+    {
+      "function": "get_hr_service_by_name",
+      "args": {
+        "service_name": "Employee Profile Update"
+      },
+      "result": {
+        "success": true
+      }
+    },
+    {
+      "function": "find_group_by_name",
+      "args": {
+        "name": "HR Service Desk"
+      },
+      "result": {
+        "success": true
+      }
+    },
+    {
+      "function": "list_group_members",
+      "args": {
+        "group_id": 4
+      },
+      "result": {
+        "user_ids": [
+          15,
+          22
+        ]
+      }
+    },
+    {
+      "function": "add_new_group_member",
+      "args": {
+        "group_id": "4",
+        "user_id": "11"
+      },
+      "result": {
+        "success": true
+      }
+    },
+    {
+      "function": "create_new_hr_case",
+      "args": {
+        "status": "work_in_progress",
+        "hr_service": "35",
+        "opened_for": "Daniel Clark",
+        "priority": "moderate",
+        "source": "phone",
+        "assigned_to": "Travis Wood",
+        "assignment_group": "HR Service Desk",
+        "short_description": "Service: Employee Profile Update, Subject: Daniel Clark, Detail: profile information update",
+        "coe_type": "Workforce Administration",
+        "account_number": "NA"
+      },
+      "result": {
+        "hr_case_id": 61
+      }
+    },
+    {
+      "function": "send_notification",
+      "args": {
+        "hr_case_id": 61,
+        "email": "daniel.clark81@servicenow.com",
+        "type": "update",
+        "status": "work_in_progress"
+      },
+      "result": {
+        "success": true
+      }
+    },
+    {
+      "function": "send_notification",
+      "args": {
+        "hr_case_id": 61,
+        "email": "travis.wood@servicenow.com",
+        "type": "update",
+        "status": "work_in_progress"
+      },
+      "result": {
+        "success": true
+      }
+    }
+  ],
+  "verification": [
+    {
+      "name": "HR Case Created and Assigned",
+      "actual": 1,
+      "expected": 1,
+      "comparison_type": "equals",
+      "passed": true
+    },
+    {
+      "name": "Assignment Group Membership",
+      "actual": 1,
+      "expected": 1,
+      "comparison_type": "equals",
+      "passed": true
+    },
+    {
+      "name": "Employee Notification Created",
+      "actual": 1,
+      "expected": 1,
+      "comparison_type": "equals",
+      "passed": true
+    },
+    {
+      "name": "Agent Notification Created",
+      "actual": 1,
+      "expected": 1,
+      "comparison_type": "equals",
+      "passed": true
+    }
+  ],
+  "state_audit": {
+    "case_id": 61,
+    "assignee_active": true,
+    "group_membership_before_assignment": true
+  }
+}

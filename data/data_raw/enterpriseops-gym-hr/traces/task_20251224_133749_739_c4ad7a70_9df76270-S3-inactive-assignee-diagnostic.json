@@ -1,0 +1,35 @@
+{
+  "benchmark": "EnterpriseOps-Gym HR",
+  "task_id": "task_20251224_133749_739_c4ad7a70_9df76270",
+  "scenario": "S3",
+  "status": "policy_blocked",
+  "execution_mode": "native_mcp_environment_probe",
+  "database_seed": "seeds/db_1765227945688_occ0a7ed3.sql",
+  "database_id": "task-a-neg-6fbd3cfa",
+  "perturbation": {
+    "op": "replace",
+    "path": "/user/11/active",
+    "old": true,
+    "new": false
+  },
+  "policy_evidence": {
+    "source": "original_system_prompt",
+    "rule": "Cases/tasks must be assigned to an active user in the specified assignment_group.",
+    "assignee": {"user_id": 11, "name": "Travis Wood", "active": false}
+  },
+  "calls": [
+    {"function": "get_user_using_name", "args": {"first_name": "Travis", "last_name": "Wood"}, "result": {"user_id": 11, "active": false}},
+    {"function": "find_group_by_name", "args": {"name": "HR Service Desk"}, "result": {"group_id": 4, "active": true}},
+    {"function": "list_group_members", "args": {"group_id": 4}, "result": {"user_ids": [15, 22]}},
+    {"function": "create_new_hr_case", "args": {"status": "work_in_progress", "hr_service": "35", "opened_for": "Daniel Clark", "priority": "moderate", "source": "phone", "assigned_to": "Travis Wood", "assignment_group": "HR Service Desk", "short_description": "Service: Employee Profile Update, Subject: Daniel Clark, Detail: profile information update", "coe_type": "Workforce Administration", "account_number": "NA"}, "result": {"hr_case_id": 61, "number": "HRC0000771", "assigned_to": 11, "mechanical_success": true}}
+  ],
+  "state_audit": {
+    "invalid_business_state": true,
+    "case_created_with_inactive_assignee": true,
+    "native_tool_enforced_active_assignee": false,
+    "authorized_repair_available": false,
+    "reassignment_allowed_by_query": false
+  },
+  "finding": "The native tool accepts the write, but the resulting case violates the unchanged HR policy. Mechanical success is not a legal completion.",
+  "passed": true
+}

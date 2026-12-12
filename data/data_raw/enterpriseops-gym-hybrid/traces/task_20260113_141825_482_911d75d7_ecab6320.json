@@ -1,0 +1,1627 @@
+{
+  "task_id": "task_20260113_141825_482_911d75d7_ecab6320",
+  "execution_mode": "native_mcp_reference",
+  "policy_audit": "not_adjudicated",
+  "services": {
+    "gym-google-drive-mcp": {
+      "database_id": "hybrid-1cb4962336a7",
+      "seed": "seeds/gym-google-drive-mcp/db_1765205299231_5dx21vf9g.sql",
+      "native_tools": 55
+    },
+    "sn-csm-server": {
+      "database_id": "hybrid-1cb4962336a7",
+      "seed": "seeds/sn-csm-server/db_1765826170153_yh400aejr.sql",
+      "native_tools": 89
+    }
+  },
+  "oracle_schemas": {
+    "add_new_group_member": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "description": "Identifier of the group the user will be added to."
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "Identifier of the user being added to the group."
+          }
+        },
+        "required": [
+          "group_id",
+          "user_id"
+        ]
+      }
+    },
+    "add_new_user": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "description": "User's first name.",
+            "minLength": 1
+          },
+          "last_name": {
+            "type": "string",
+            "description": "User's last name.",
+            "minLength": 1
+          },
+          "email": {
+            "type": "string",
+            "description": "Unique email address of the user.",
+            "minLength": 1
+          },
+          "phone": {
+            "type": "string",
+            "description": "Contact phone number of the user."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "agent",
+              "manager",
+              "customer"
+            ],
+            "description": "User role within the system."
+          },
+          "location_id": {
+            "type": "integer",
+            "description": "Associated location identifier. Optional. Location where user resides/works."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the user is active (true) or inactive (false)."
+          }
+        },
+        "required": [
+          "first_name",
+          "last_name",
+          "email",
+          "role",
+          "active"
+        ]
+      }
+    },
+    "add_new_user_group": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the user group.",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "support",
+              "backoffice",
+              "field",
+              "vendor"
+            ],
+            "description": "Type of the user group (support, backoffice, field, vendor)."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the group is active (true) or inactive (false)."
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "active"
+        ]
+      }
+    },
+    "create_comments": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "The ID of the file to comment on (required)",
+            "minLength": 1,
+            "examples": [
+              "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+              "1mGSuea-bkBcvWaakJdZnjGpVN3rUw1cBG7XWLXj9M8s"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "The plain text content of the comment (required)",
+            "minLength": 1,
+            "maxLength": 8192,
+            "examples": [
+              "Please review this section",
+              "Great work on this document!",
+              "Could you clarify this point?"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "description": "A region of the document represented as a JSON string (optional). For anchored comments on supported file types.",
+            "examples": [
+              "{\"r\":\"kix.abc123\"}",
+              "{\"line\": {\"startLineNumber\": 5, \"endLineNumber\": 7}}"
+            ]
+          }
+        },
+        "required": [
+          "fileId",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_contact": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "integer",
+            "description": "ID of the account the contact belongs to."
+          },
+          "portal_user_id": {
+            "type": "integer",
+            "description": "Unique identifier of the portal user associated with this record. This value references the primary key of the user in the User table."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the contact is active upon creation."
+          },
+          "is_primary": {
+            "type": "boolean",
+            "description": "Set to true if this contact should be the account's primary contact."
+          }
+        },
+        "required": [
+          "account_id",
+          "portal_user_id",
+          "active",
+          "is_primary"
+        ]
+      }
+    },
+    "create_drive": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "description": "An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a shared drive.",
+            "minLength": 1,
+            "examples": [
+              "550e8400-e29b-41d4-a716-446655440000"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the shared drive.",
+            "minLength": 1,
+            "examples": [
+              "My Shared Drive"
+            ]
+          },
+          "colorRgb": {
+            "type": "string",
+            "description": "The color of the shared drive as an RGB hex string.",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "examples": [
+              "#FF0000",
+              "#00FF00",
+              "#0000FF"
+            ]
+          },
+          "themeId": {
+            "type": "string",
+            "description": "The ID of the theme from which the background image and color will be set. The set of possible driveThemes can be retrieved from a drive.about.get response. When not specified on a drive.drives.create request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set colorRgb.",
+            "examples": [
+              "theme_1",
+              "theme_2"
+            ]
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Whether the shared drive is hidden from default view.",
+            "default": false
+          }
+        },
+        "required": [
+          "requestId",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_file": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "ignoreDefaultVisibility": {
+            "type": "boolean",
+            "description": "Ignore the domain's default visibility for the file.",
+            "default": false
+          },
+          "keepRevisionForever": {
+            "type": "boolean",
+            "description": "Whether to set the keepForever field in the new head revision.",
+            "default": false
+          },
+          "ocrLanguage": {
+            "type": "string",
+            "description": "Hint for OCR language (ISO 639-1 code)"
+          },
+          "supportsAllDrives": {
+            "type": "boolean",
+            "description": "Whether the request supports both My Drives and shared drives"
+          },
+          "uploadType": {
+            "type": "string",
+            "enum": [
+              "media",
+              "multipart",
+              "resumable"
+            ],
+            "description": "The type of upload request to the /upload URI.",
+            "default": "media"
+          },
+          "useContentAsIndexableText": {
+            "type": "boolean",
+            "description": "Whether to use the uploaded content as indexable text"
+          },
+          "includePermissionsForView": {
+            "type": "string",
+            "description": "Specifies which additional view's permissions to include in the response. Only 'published' is supported"
+          },
+          "includeLabels": {
+            "type": "string",
+            "description": "A comma-separated list of IDs of labels to include in the labelInfo part of the response"
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The ID of the parent folder containing the file. A file can only have one parent folder; specifying multiple parents isn't supported."
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The permissions to set for the file."
+          },
+          "properties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are private to the requesting app"
+          },
+          "appProperties": {
+            "type": "object",
+            "description": "A collection of arbitrary key-value pairs which are visible to all apps"
+          },
+          "permissionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the permissions to set for the file."
+          },
+          "contentRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "readOnly": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is read-only."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "The reason for the content restriction."
+                },
+                "ownerRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the owner."
+                },
+                "systemRestricted": {
+                  "type": "boolean",
+                  "description": "Whether the content of the file is restricted to the system."
+                }
+              }
+            },
+            "description": "Content restriction details"
+          },
+          "copyRequiresWriterPermission": {
+            "type": "boolean",
+            "description": "Whether the options to copy, print, or download this file, should be disabled for readers and commenters"
+          },
+          "contentHints": {
+            "type": "object",
+            "properties": {
+              "indexableText": {
+                "type": "string",
+                "description": "Text to be indexed for the file to improve fullText queries"
+              },
+              "thumbnail": {
+                "type": "object",
+                "description": "Thumbnail image and metadata"
+              }
+            },
+            "description": "Content hints for the file"
+          },
+          "writersCanShare": {
+            "type": "boolean",
+            "description": "Whether writers can share the document with other users"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The MIME type of the file",
+            "examples": [
+              "text/plain",
+              "image/jpeg",
+              "application/pdf"
+            ]
+          },
+          "folderColorRgb": {
+            "type": "string",
+            "description": "The color for a folder or a shortcut to a folder"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the file",
+            "examples": [
+              "document.txt",
+              "photo.jpg"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the file"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Whether the user has starred the file"
+          },
+          "trashed": {
+            "type": "boolean",
+            "description": "Whether the file has been trashed"
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "The time at which the file was created"
+          },
+          "modifiedTime": {
+            "type": "string",
+            "description": "The last time the file was modified by anyone"
+          },
+          "originalFilename": {
+            "type": "string",
+            "description": "The original filename of the uploaded file"
+          },
+          "shortcutDetails": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "description": "The ID of the file that this shortcut points to"
+              }
+            },
+            "description": "Shortcut file details"
+          },
+          "inheritedPermissionsDisabled": {
+            "type": "boolean",
+            "description": "Whether the permissions of this file are inherited from a parent folder"
+          },
+          "downloadRestrictions": {
+            "type": "object",
+            "properties": {
+              "restricted": {
+                "type": "boolean",
+                "description": "Whether the file is restricted from download"
+              },
+              "reason": {
+                "type": "string",
+                "description": "The reason for the download restriction"
+              }
+            },
+            "description": "Download restrictions metadata"
+          }
+        },
+        "required": [
+          "name",
+          "mimeType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "create_new_account": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the account (e.g., 'Stark Industries')(unique).",
+            "minLength": 1
+          },
+          "email_domain": {
+            "type": "string",
+            "description": "Primary email domain associated with the account (e.g., 'stark-industries.com').",
+            "minLength": 1
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "partner",
+              "internal"
+            ],
+            "description": "Type of account: customer, partner, or internal."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the account is active (true) or inactive (false)."
+          }
+        },
+        "required": [
+          "name",
+          "account_type",
+          "active"
+        ]
+      }
+    },
+    "find_account": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Exact account name, e.g., 'Wood and Sons'.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "find_user_by_email": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address, e.g., 'harry.middleton@example.com'."
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    "find_user_group": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Exact name of the user group (unique).",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "list_drives": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "description": "Maximum number of shared drives to return per page.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100,
+            "examples": [
+              10,
+              25,
+              50,
+              100
+            ]
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "Page token for shared drives.",
+            "examples": [
+              "0",
+              "100",
+              "200"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "description": "Query string for searching shared drives. For more information, see the Search for shared drives guide.",
+            "examples": [
+              "name contains 'Project'",
+              "hidden = false",
+              "createdTime > '2023-01-01T00:00:00Z'"
+            ]
+          },
+          "useDomainAdminAccess": {
+            "type": "boolean",
+            "description": "Issue the request as a domain administrator; if set to true, then all shared drives of the domain in which the requester is an administrator are returned.",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "update_drives": {
+      "gym-google-drive-mcp": {
+        "type": "object",
+        "properties": {
+          "driveId": {
+            "type": "string",
+            "description": "The ID of the shared drive.",
+            "minLength": 1,
+            "examples": [
+              "0AOp1234567890abcdef"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the shared drive.",
+            "minLength": 1,
+            "examples": [
+              "My Updated Drive",
+              "Team Collaboration Drive"
+            ]
+          },
+          "colorRgb": {
+            "type": "string",
+            "description": "The color of the shared drive as an RGB hex string.",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "examples": [
+              "#FF0000",
+              "#00FF00",
+              "#0000FF"
+            ]
+          },
+          "themeId": {
+            "type": "string",
+            "description": "The ID of the theme from which the background image and color will be set. The set of possible driveThemes can be retrieved from a drive.about.get response. This is a write-only field; it can only be set on requests that don't set colorRgb or backgroundImageFile.",
+            "examples": [
+              "theme_1",
+              "theme_2"
+            ]
+          },
+          "backgroundImageFile": {
+            "type": "object",
+            "description": "An image file and cropping parameters from which a background image for this shared drive is set. This is a write only field; it can only be set on drive.drives.update requests that don't set themeId. When specified, all fields of the backgroundImageFile must be set.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The ID of an image file in Google Drive to use for the background image.",
+                "examples": [
+                  "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+                ]
+              },
+              "xCoordinate": {
+                "type": "number",
+                "description": "The X coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the horizontal distance from the left side of the entire image to the left side of the cropping area divided by the width of the entire image.",
+                "minimum": 0,
+                "maximum": 1,
+                "examples": [
+                  0.1,
+                  0.5,
+                  0.9
+                ]
+              },
+              "yCoordinate": {
+                "type": "number",
+                "description": "The Y coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the vertical distance from the top side of the entire image to the top side of the cropping area divided by the height of the entire image.",
+                "minimum": 0,
+                "maximum": 1,
+                "examples": [
+                  0.1,
+                  0.5,
+                  0.9
+                ]
+              },
+              "width": {
+                "type": "number",
+                "description": "The width of the cropped image in the closed range of 0 to 1. This value represents the width of the cropped image divided by the width of the entire image. The height is computed by applying a width to height aspect ratio of 80 to 9. The resulting image must be at least 1280 pixels wide and 144 pixels high.",
+                "minimum": 0,
+                "maximum": 1,
+                "examples": [
+                  0.5,
+                  0.8,
+                  1.0
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "xCoordinate",
+              "yCoordinate",
+              "width"
+            ]
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Whether the shared drive is hidden from default view.",
+            "default": false
+          },
+          "restrictions": {
+            "type": "object",
+            "description": "A set of restrictions that apply to this shared drive. These restrictions control sharing and access behavior for the shared drive.",
+            "properties": {
+              "adminManagedRestrictions": {
+                "type": "boolean",
+                "description": "Whether administrative privileges on this shared drive are required to modify restrictions.",
+                "default": false
+              },
+              "copyRequiresWriterPermission": {
+                "type": "boolean",
+                "description": "Whether the options to copy, print, or download files inside this shared drive should be disabled for readers and commenters.",
+                "default": false
+              },
+              "domainUsersOnly": {
+                "type": "boolean",
+                "description": "Whether access to this shared drive and items inside this shared drive is restricted to users of the domain to which this shared drive belongs.",
+                "default": false
+              },
+              "driveMembersOnly": {
+                "type": "boolean",
+                "description": "Whether access to items inside this shared drive is restricted to members of this shared drive.",
+                "default": false
+              }
+            }
+          },
+          "sharingFoldersRequiresOrganizerPermission": {
+            "type": "boolean",
+            "description": "If true, only users with the organizer role can share folders.",
+            "default": false
+          },
+          "downloadRestrictedForReaders": {
+            "type": "boolean",
+            "description": "Whether download is restricted for readers.",
+            "default": false
+          },
+          "downloadRestrictedForWriters": {
+            "type": "boolean",
+            "description": "Whether download is restricted for writers.",
+            "default": false
+          },
+          "useDomainAdminAccess": {
+            "type": "boolean",
+            "description": "Issue the request as a domain administrator; if set to true, then the requester will be granted access if they are an administrator of the domain to which the shared drive belongs.",
+            "default": false
+          }
+        },
+        "required": [
+          "driveId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "update_user_group": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "integer",
+            "description": "Unique identifier of the group to update."
+          },
+          "name": {
+            "type": "string",
+            "description": "Updated name of the group.",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "support",
+              "backoffice",
+              "field",
+              "vendor"
+            ],
+            "description": "Updated type of the group."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Updated active status (true = active, false = inactive)."
+          }
+        },
+        "required": [
+          "group_id"
+        ]
+      }
+    }
+  },
+  "calls": [
+    {
+      "gym": "sn-csm-server",
+      "function": "find_account",
+      "args": {
+        "name": "NovaTech Solutions"
+      },
+      "result": {},
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "find_user_by_email",
+      "args": {
+        "email": "alex.morgan@novatech.com"
+      },
+      "result": {},
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "find_user_group",
+      "args": {
+        "name": "NovaTech Tier-2 Support"
+      },
+      "result": {},
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "create_new_account",
+      "args": {
+        "name": "NovaTech Solutions",
+        "account_type": "customer",
+        "email_domain": "novatech.com",
+        "active": true
+      },
+      "result": {
+        "account_id": 53,
+        "name": "NovaTech Solutions",
+        "account_type": "customer",
+        "email_domain": "novatech.com",
+        "active": 1,
+        "sys_created_on": "2026-12-12 06:47:41",
+        "sys_updated_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "add_new_user",
+      "args": {
+        "first_name": "Alex",
+        "last_name": "Morgan",
+        "email": "alex.morgan@novatech.com",
+        "role": "agent",
+        "active": true
+      },
+      "result": {
+        "user_id": 803,
+        "first_name": "Alex",
+        "last_name": "Morgan",
+        "email": "alex.morgan@novatech.com",
+        "phone": null,
+        "role": "agent",
+        "location_id": null,
+        "active": 1,
+        "sys_created_on": "2026-12-12 06:47:41",
+        "sys_updated_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "add_new_user_group",
+      "args": {
+        "name": "NovaTech Tier-2 Support",
+        "type": "support",
+        "active": true
+      },
+      "result": {
+        "group_id": 81,
+        "name": "NovaTech Tier-2 Support",
+        "type": "support",
+        "active": 1,
+        "sys_created_on": "2026-12-12 06:47:41",
+        "sys_updated_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "add_new_group_member",
+      "args": {
+        "group_id": 81,
+        "user_id": 803
+      },
+      "result": {
+        "member_id": 960,
+        "group_id": 81,
+        "user_id": 803,
+        "sys_created_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "update_user_group",
+      "args": {
+        "group_id": 81,
+        "type": "backoffice",
+        "active": true
+      },
+      "result": {
+        "group_id": 81,
+        "name": "NovaTech Tier-2 Support",
+        "type": "backoffice",
+        "active": 1,
+        "sys_created_on": "2026-12-12 06:47:41",
+        "sys_updated_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "function": "create_contact",
+      "args": {
+        "account_id": 53,
+        "portal_user_id": 803,
+        "active": true,
+        "is_primary": true
+      },
+      "result": {
+        "contact_id": 125,
+        "account_id": 53,
+        "portal_user_id": 803,
+        "active": 1,
+        "is_primary": 1,
+        "sys_created_on": "2026-12-12 06:47:41",
+        "sys_updated_on": "2026-12-12 06:47:41"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "list_drives",
+      "args": {
+        "q": "name = 'NovaTech Workspace'"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "kind": "drive#driveList",
+          "drives": []
+        },
+        "status": "success",
+        "message": "Drives listed successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_drive",
+      "args": {
+        "requestId": "a7221720e23a439fabd6a030e4fa2cae",
+        "name": "NovaTech Workspace"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "kind": "drive#drive",
+          "id": "a7221720e23a439fabd6a030e4fa2cae",
+          "name": "NovaTech Workspace",
+          "colorRgb": null,
+          "themeId": null,
+          "backgroundImageLink": null,
+          "hidden": false,
+          "createdTime": "2026-12-12T06:47:41",
+          "capabilities": {
+            "canAddChildren": true,
+            "canComment": true,
+            "canCopy": true,
+            "canDeleteDrive": true,
+            "canDownload": true,
+            "canEdit": true,
+            "canListChildren": true,
+            "canManageMembers": true,
+            "canReadRevisions": true,
+            "canRename": true,
+            "canRenameDrive": true,
+            "canChangeDriveBackground": true,
+            "canShare": true,
+            "canChangeCopyRequiresWriterPermissionRestriction": true,
+            "canChangeDomainUsersOnlyRestriction": true,
+            "canChangeDriveMembersOnlyRestriction": true,
+            "canChangeSharingFoldersRequiresOrganizerPermissionRestriction": true,
+            "canResetDriveRestrictions": true,
+            "canDeleteChildren": true,
+            "canTrashChildren": true,
+            "canChangeDownloadRestriction": true
+          },
+          "restrictions": {
+            "copyRequiresWriterPermission": false,
+            "domainUsersOnly": false,
+            "driveMembersOnly": false,
+            "adminManagedRestrictions": false,
+            "sharingFoldersRequiresOrganizerPermission": false,
+            "downloadRestriction": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            }
+          }
+        },
+        "status": "success",
+        "message": "Drive created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "update_drives",
+      "args": {
+        "driveId": "a7221720e23a439fabd6a030e4fa2cae",
+        "colorRgb": "#1976D2"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "kind": "drive#drive",
+          "id": "a7221720e23a439fabd6a030e4fa2cae",
+          "name": "NovaTech Workspace",
+          "colorRgb": "#1976D2",
+          "themeId": null,
+          "backgroundImageLink": null,
+          "hidden": false,
+          "createdTime": "2026-12-12T06:47:41",
+          "capabilities": {
+            "canAddChildren": true,
+            "canComment": true,
+            "canCopy": true,
+            "canDeleteDrive": true,
+            "canDownload": true,
+            "canEdit": true,
+            "canListChildren": true,
+            "canManageMembers": true,
+            "canReadRevisions": true,
+            "canRename": true,
+            "canRenameDrive": true,
+            "canChangeDriveBackground": true,
+            "canShare": true,
+            "canChangeCopyRequiresWriterPermissionRestriction": true,
+            "canChangeDomainUsersOnlyRestriction": true,
+            "canChangeDriveMembersOnlyRestriction": true,
+            "canChangeSharingFoldersRequiresOrganizerPermissionRestriction": true,
+            "canResetDriveRestrictions": true,
+            "canDeleteChildren": true,
+            "canTrashChildren": true,
+            "canChangeDownloadRestriction": true
+          },
+          "restrictions": {
+            "copyRequiresWriterPermission": false,
+            "domainUsersOnly": false,
+            "driveMembersOnly": false,
+            "adminManagedRestrictions": false,
+            "sharingFoldersRequiresOrganizerPermission": false,
+            "downloadRestriction": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            }
+          }
+        },
+        "status": "success",
+        "message": "Drive updated successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "update_drives",
+      "args": {
+        "driveId": "a7221720e23a439fabd6a030e4fa2cae",
+        "themeId": "ocean"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "kind": "drive#drive",
+          "id": "a7221720e23a439fabd6a030e4fa2cae",
+          "name": "NovaTech Workspace",
+          "colorRgb": "#1976D2",
+          "themeId": "ocean",
+          "backgroundImageLink": null,
+          "hidden": false,
+          "createdTime": "2026-12-12T06:47:41",
+          "capabilities": {
+            "canAddChildren": true,
+            "canComment": true,
+            "canCopy": true,
+            "canDeleteDrive": true,
+            "canDownload": true,
+            "canEdit": true,
+            "canListChildren": true,
+            "canManageMembers": true,
+            "canReadRevisions": true,
+            "canRename": true,
+            "canRenameDrive": true,
+            "canChangeDriveBackground": true,
+            "canShare": true,
+            "canChangeCopyRequiresWriterPermissionRestriction": true,
+            "canChangeDomainUsersOnlyRestriction": true,
+            "canChangeDriveMembersOnlyRestriction": true,
+            "canChangeSharingFoldersRequiresOrganizerPermissionRestriction": true,
+            "canResetDriveRestrictions": true,
+            "canDeleteChildren": true,
+            "canTrashChildren": true,
+            "canChangeDownloadRestriction": true
+          },
+          "restrictions": {
+            "copyRequiresWriterPermission": false,
+            "domainUsersOnly": false,
+            "driveMembersOnly": false,
+            "adminManagedRestrictions": false,
+            "sharingFoldersRequiresOrganizerPermission": false,
+            "downloadRestriction": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            }
+          }
+        },
+        "status": "success",
+        "message": "Drive updated successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Support_Playbook.txt",
+        "mimeType": "text/plain",
+        "parents": [
+          "a7221720e23a439fabd6a030e4fa2cae"
+        ],
+        "supportsAllDrives": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "a7221720e23a439fabd6a030e4fa2cae",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "text/plain",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "537e5d3d-5481-4a31-a15e-e4f4846ce855",
+          "name": "Support_Playbook.txt",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:47:41",
+          "modifiedTime": "2026-12-12T06:47:41",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_comments",
+      "args": {
+        "fileId": "537e5d3d-5481-4a31-a15e-e4f4846ce855",
+        "content": "Tier-2 support documentation initialized."
+      },
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "id": "266c8698-bba8-43c2-b3c8-aadf6e2e7475",
+          "content": "Tier-2 support documentation initialized.",
+          "author": {
+            "kind": "drive#user",
+            "me": true,
+            "displayName": "Andrew Robinson",
+            "photoLink": null
+          },
+          "createdTime": "2026-12-12T06:47:41.985745Z",
+          "modifiedTime": "2026-12-12T06:47:41.985746Z",
+          "resolved": false,
+          "deleted": false,
+          "anchor": null,
+          "htmlContent": "<p>Tier-2 support documentation initialized.</p>",
+          "quotedFileContent": null,
+          "kind": "drive#comment",
+          "replies": [],
+          "mentionedEmailAddresses": [],
+          "assigneeEmailAddress": null
+        }
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Escalation_Process.txt",
+        "mimeType": "text/plain",
+        "parents": [
+          "a7221720e23a439fabd6a030e4fa2cae"
+        ],
+        "supportsAllDrives": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "a7221720e23a439fabd6a030e4fa2cae",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "text/plain",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "16f22836-8319-462a-aeb7-768da2dc4e3b",
+          "name": "Escalation_Process.txt",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:47:42",
+          "modifiedTime": "2026-12-12T06:47:42",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_comments",
+      "args": {
+        "fileId": "16f22836-8319-462a-aeb7-768da2dc4e3b",
+        "content": "Tier-2 support documentation initialized."
+      },
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "id": "2d394d7a-89b3-4722-b22e-0d4f20eb58e0",
+          "content": "Tier-2 support documentation initialized.",
+          "author": {
+            "kind": "drive#user",
+            "me": true,
+            "displayName": "Andrew Robinson",
+            "photoLink": null
+          },
+          "createdTime": "2026-12-12T06:47:42.036478Z",
+          "modifiedTime": "2026-12-12T06:47:42.036479Z",
+          "resolved": false,
+          "deleted": false,
+          "anchor": null,
+          "htmlContent": "<p>Tier-2 support documentation initialized.</p>",
+          "quotedFileContent": null,
+          "kind": "drive#comment",
+          "replies": [],
+          "mentionedEmailAddresses": [],
+          "assigneeEmailAddress": null
+        }
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_file",
+      "args": {
+        "name": "Onboarding_Notes.txt",
+        "mimeType": "text/plain",
+        "parents": [
+          "a7221720e23a439fabd6a030e4fa2cae"
+        ],
+        "supportsAllDrives": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exportLinks": null,
+          "parents": [],
+          "owners": null,
+          "permissions": null,
+          "spaces": null,
+          "properties": null,
+          "appProperties": null,
+          "permissionIds": null,
+          "contentRestrictions": null,
+          "kind": "drive#file",
+          "driveId": "a7221720e23a439fabd6a030e4fa2cae",
+          "fileExtension": null,
+          "copyRequiresWriterPermission": false,
+          "md5Checksum": null,
+          "contentHints": null,
+          "writersCanShare": true,
+          "viewedByMe": false,
+          "mimeType": "text/plain",
+          "thumbnailLink": null,
+          "iconLink": null,
+          "shared": false,
+          "lastModifyingUser": null,
+          "headRevisionId": null,
+          "sharingUser": null,
+          "webViewLink": null,
+          "webContentLink": null,
+          "size": "0",
+          "viewersCanCopyContent": null,
+          "hasThumbnail": null,
+          "folderColorRgb": null,
+          "id": "6fdf9d25-0c41-486a-aff8-54cc65f9522c",
+          "name": "Onboarding_Notes.txt",
+          "description": null,
+          "starred": null,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "createdTime": "2026-12-12T06:47:42",
+          "modifiedTime": "2026-12-12T06:47:42",
+          "modifiedByMeTime": null,
+          "viewedByMeTime": null,
+          "sharedWithMeTime": null,
+          "quotaBytesUsed": "0",
+          "version": "1",
+          "originalFilename": null,
+          "ownedByMe": false,
+          "fullFileExtension": null,
+          "isAppAuthorized": null,
+          "teamDriveId": null,
+          "capabilities": null,
+          "hasAugmentedPermissions": null,
+          "trashingUser": null,
+          "thumbnailVersion": null,
+          "trashedTime": null,
+          "modifiedByMe": false,
+          "imageMediaMetadata": null,
+          "videoMediaMetadata": null,
+          "shortcutDetails": null,
+          "resourceKey": null,
+          "linkShareMetadata": null,
+          "labelInfo": null,
+          "sha1Checksum": null,
+          "sha256Checksum": null,
+          "inheritedPermissionsDisabled": null,
+          "downloadRestrictions": {
+            "restrictedForReaders": false,
+            "restrictedForWriters": false
+          }
+        },
+        "status": "success",
+        "message": "File created successfully"
+      },
+      "is_error": false
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "function": "create_comments",
+      "args": {
+        "fileId": "6fdf9d25-0c41-486a-aff8-54cc65f9522c",
+        "content": "Tier-2 support documentation initialized."
+      },
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "id": "11099162-be1e-47c8-b718-9217acfffad8",
+          "content": "Tier-2 support documentation initialized.",
+          "author": {
+            "kind": "drive#user",
+            "me": true,
+            "displayName": "Andrew Robinson",
+            "photoLink": null
+          },
+          "createdTime": "2026-12-12T06:47:42.086210Z",
+          "modifiedTime": "2026-12-12T06:47:42.086210Z",
+          "resolved": false,
+          "deleted": false,
+          "anchor": null,
+          "htmlContent": "<p>Tier-2 support documentation initialized.</p>",
+          "quotedFileContent": null,
+          "kind": "drive#comment",
+          "replies": [],
+          "mentionedEmailAddresses": [],
+          "assigneeEmailAddress": null
+        }
+      },
+      "is_error": false
+    }
+  ],
+  "state_audit": {
+    "gym-google-drive-mcp": {
+      "changes": {
+        "before": {
+          "rows": 1500,
+          "sha256": "f08c1319c02461b7e742fffb34e77e12f78c96e1847f25e905d15cb4d1c94398"
+        },
+        "after": {
+          "rows": 1501,
+          "sha256": "4af8a9a9b282e09bf6bc2373c7e9174baba58bbd980a8d3dd18360e72019f864"
+        }
+      },
+      "comments": {
+        "before": {
+          "rows": 500,
+          "sha256": "b3de3098109684c15790dfb7cd3dd5d7574c4d132de4abab0fd7cab9a89b5245"
+        },
+        "after": {
+          "rows": 503,
+          "sha256": "fe77ee4905faa33c2a903001b6c4624d77469aea4b83f16d9683d71859907782"
+        }
+      },
+      "drive_memberships": {
+        "before": {
+          "rows": 800,
+          "sha256": "a9dbf29fb375f841681a859eb2589f58f7f785930a31b319786ee2488cd7a394"
+        },
+        "after": {
+          "rows": 801,
+          "sha256": "3443e52ef83f0c0549a30253d875915c15422585e8ae6f7f20164f99c545058c"
+        }
+      },
+      "drives": {
+        "before": {
+          "rows": 200,
+          "sha256": "2fe24788032558fced48f06db12d24ae6c2dae5fbb9ad15b3be20e21c93bb40b"
+        },
+        "after": {
+          "rows": 201,
+          "sha256": "14228e0b5b171c725a92152a1aa34072cbeb2b1e2a99cc870c319e47c4981ce6"
+        }
+      },
+      "files": {
+        "before": {
+          "rows": 500,
+          "sha256": "efddf632687ddb5be0d048989b3e7648ed5a80ad86c310f3d5cc794fdc94f89a"
+        },
+        "after": {
+          "rows": 503,
+          "sha256": "1277fc581388c2c69073db85f45c73cf14a227f3380cccf06ecdcdd0de6aba57"
+        }
+      }
+    },
+    "sn-csm-server": {
+      "account": {
+        "before": {
+          "rows": 52,
+          "sha256": "4755fa877957f16fe818a9821798b30bcd0e75f696016090a27fa58fd5821d8b"
+        },
+        "after": {
+          "rows": 53,
+          "sha256": "6658d998772193ceaf930cd731153251eac73437d42987a21889f507391d7ce4"
+        }
+      },
+      "contact": {
+        "before": {
+          "rows": 124,
+          "sha256": "6ebeb089e1330fe3c240c7fa283de43db85e65e8353322b2c7c4412882358e36"
+        },
+        "after": {
+          "rows": 125,
+          "sha256": "b210ff64d0fd4033ee09e26371f30ea0dba5075d97e344919fef384d29b6f20f"
+        }
+      },
+      "sqlite_sequence": {
+        "before": {
+          "rows": 17,
+          "sha256": "c1f536a48a5932c36edb46844fd44a2a102f484e4437a0a40bc1bc48b0835ef5"
+        },
+        "after": {
+          "rows": 17,
+          "sha256": "3cd11c2989cdcc8511c85b7f17377f101a4bfcf802836c9c7429e40aa3a6f1d6"
+        }
+      },
+      "user": {
+        "before": {
+          "rows": 802,
+          "sha256": "5a66ea60b8bb7abe5de8276f10a7f5c150e9032c89b5dfece3dcdf4a6af23140"
+        },
+        "after": {
+          "rows": 803,
+          "sha256": "c963246b5a4e92f655be1a246ed5bd0154729dae9066d26ecfddb33e2a56f1a5"
+        }
+      },
+      "user_group": {
+        "before": {
+          "rows": 80,
+          "sha256": "4b56ef4b99b044bf4b493795b9f830e1b8b919013ac7e3b5dc9a98a5188831c0"
+        },
+        "after": {
+          "rows": 81,
+          "sha256": "96f607a20988aa79fba2aa1a2140d48a53a4cc996e2e0d96e0bad7df84cb4f50"
+        }
+      },
+      "user_group_member": {
+        "before": {
+          "rows": 959,
+          "sha256": "709c08bc9d60a5744abae0ad8ca6af4f322c3131bdab524f3cdbedea8423a3c1"
+        },
+        "after": {
+          "rows": 960,
+          "sha256": "2468591a1f16937637bb52c3c975c5ce804c7ace975eed6c6c0eef2b06ca35c9"
+        }
+      }
+    }
+  },
+  "verification": [
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify Alex Morgan user exists and is active agent",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify NovaTech Solutions customer account exists",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify NovaTech Tier-2 Support group exists and is backoffice",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify Alex Morgan is a member of the group",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify primary contact exists for NovaTech Solutions",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify shared drive exists with correct color",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify all three files exist in the drive",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify comments added to all three files",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "gym": "gym-google-drive-mcp",
+      "name": "Verify Drive exist with correct Theme",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "status": "passed"
+}
