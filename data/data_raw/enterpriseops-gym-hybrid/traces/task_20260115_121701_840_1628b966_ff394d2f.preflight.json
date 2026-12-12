@@ -1,0 +1,267 @@
+{
+  "task_id": "task_20260115_121701_840_1628b966_ff394d2f",
+  "execution_mode": "native_preflight",
+  "policy_audit": "not_adjudicated",
+  "services": {
+    "gym-email-mcp": {
+      "database_id": "hybrid-262cc011e9dc",
+      "seed": "seeds/gym-email-mcp/db_1765361971944_6ld5uejbx.sql",
+      "native_tools": 79
+    },
+    "sn-csm-server": {
+      "database_id": "hybrid-262cc011e9dc",
+      "seed": "seeds/sn-csm-server/db_1765911128077_1id62vdcy.sql",
+      "native_tools": 89
+    }
+  },
+  "oracle_schemas": {
+    "create_label": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The display name of the label"
+          },
+          "messageListVisibility": {
+            "type": "string",
+            "enum": [
+              "show",
+              "hide"
+            ],
+            "description": "The visibility of messages with this label in the message list",
+            "default": "show"
+          },
+          "labelListVisibility": {
+            "type": "string",
+            "enum": [
+              "labelShow",
+              "labelShowIfUnread",
+              "labelHide"
+            ],
+            "description": "The visibility of the label in the label list",
+            "default": "labelShow"
+          },
+          "color": {
+            "type": "object",
+            "description": "Color settings for the label (user labels only)",
+            "properties": {
+              "textColor": {
+                "type": "string",
+                "description": "The text color of the label, represented as hex string. This field is required in order to set the color of a label. Only the following predefined set of color values are allowed: #000000, #434343, #666666, #999999, #cccccc, #efefef, #f3f3f3, #ffffff, #fb4c2f, #ffad47, #fad165, #16a766, #43d692, #4a86e8, #a479e2, #f691b3, #f6c5be, #ffe6c7, #fef1d1, #b9e4d0, #c6f3de, #c9daf8, #e4d7f5, #fcdee8, #efa093, #ffd6a2, #fce8b3, #89d3b2, #a0eac9, #a4c2f4, #d0bcf1, #fbc8d9, #e66550, #ffbc6b, #fcda83, #44b984, #68dfa9, #6d9eeb, #b694e8, #f7a7c0, #cc3a21, #eaa041, #f2c960, #149e60, #3dc789, #3c78d8, #8e63ce, #e07798, #ac2b16, #cf8933, #d5ae49, #0b804b, #2a9c68, #285bac, #653e9b, #b65775, #822111, #a46a21, #aa8831, #076239, #1a764d, #1c4587, #41236d, #83334c, #464646, #e7e7e7, #0d3472, #b6cff5, #0d3b44, #98d7e4, #3d188e, #e3d7ff, #711a36, #fbd3e0, #8a1c0a, #f2b2a8, #7a2e0b, #ffc8af, #7a4706, #ffdeb5, #594c05, #fbe983, #684e07, #fdedc1, #0b4f30, #b3efd3, #04502e, #a2dcc1, #c2c2c2, #4986e7, #2da2bb, #b99aff, #994a64, #f691b2, #ff7537, #ffad46, #662e37, #ebdbde, #cca6ac, #094228, #42d692, #16a765"
+              },
+              "backgroundColor": {
+                "type": "string",
+                "description": "The background color represented as hex string #RRGGBB (ex #000000). This field is required in order to set the color of a label. Only the following predefined set of color values are allowed: #000000, #434343, #666666, #999999, #cccccc, #efefef, #f3f3f3, #ffffff, #fb4c2f, #ffad47, #fad165, #16a766, #43d692, #4a86e8, #a479e2, #f691b3, #f6c5be, #ffe6c7, #fef1d1, #b9e4d0, #c6f3de, #c9daf8, #e4d7f5, #fcdee8, #efa093, #ffd6a2, #fce8b3, #89d3b2, #a0eac9, #a4c2f4, #d0bcf1, #fbc8d9, #e66550, #ffbc6b, #fcda83, #44b984, #68dfa9, #6d9eeb, #b694e8, #f7a7c0, #cc3a21, #eaa041, #f2c960, #149e60, #3dc789, #3c78d8, #8e63ce, #e07798, #ac2b16, #cf8933, #d5ae49, #0b804b, #2a9c68, #285bac, #653e9b, #b65775, #822111, #a46a21, #aa8831, #076239, #1a764d, #1c4587, #41236d, #83334c, #464646, #e7e7e7, #0d3472, #b6cff5, #0d3b44, #98d7e4, #3d188e, #e3d7ff, #711a36, #fbd3e0, #8a1c0a, #f2b2a8, #7a2e0b, #ffc8af, #7a4706, #ffdeb5, #594c05, #fbe983, #684e07, #fdedc1, #0b4f30, #b3efd3, #04502e, #a2dcc1, #c2c2c2, #4986e7, #2da2bb, #b99aff, #994a64, #f691b2, #ff7537, #ffad46, #662e37, #ebdbde, #cca6ac, #094228, #42d692, #16a765"
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "userId"
+        ]
+      }
+    },
+    "create_new_case": {
+      "sn-csm-server": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "integer",
+            "description": "Account ID associated with the case."
+          },
+          "contact_id": {
+            "type": "integer",
+            "description": "Contact ID who raised the case."
+          },
+          "product_id": {
+            "type": "integer",
+            "description": "Product ID related to the case."
+          },
+          "installed_product_id": {
+            "type": "integer",
+            "description": "Installed product ID associated with the case."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "web",
+              "email",
+              "phone",
+              "chat",
+              "social",
+              "alert",
+              "community"
+            ],
+            "description": "Channel through which the case was raised."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "moderate",
+              "low"
+            ],
+            "description": "Priority level of the case."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "new",
+              "in_progress",
+              "pending",
+              "resolved",
+              "closed",
+              "canceled"
+            ],
+            "description": "Initial state of the case."
+          },
+          "short_description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Short description summarizing the case issue."
+          },
+          "escalation": {
+            "type": "boolean",
+            "description": "Whether the case is escalated."
+          },
+          "escalation_reason": {
+            "type": "string",
+            "enum": [
+              "urgency",
+              "vip",
+              "impact",
+              "breach_risk",
+              "customer_request"
+            ],
+            "description": "Reason for escalation if applicable.",
+            "minLength": 1
+          },
+          "reopen_count": {
+            "type": "integer",
+            "description": "Initial reopen count for the case."
+          },
+          "closed_on": {
+            "type": "string",
+            "description": "Closed date if state is closed (YYYY-MM-DD HH:MM:SS)."
+          },
+          "assignment_group_id": {
+            "type": "integer",
+            "description": "Assignment group ID responsible for the case."
+          },
+          "assigned_to": {
+            "type": "integer",
+            "description": "User ID assigned to the case."
+          }
+        },
+        "required": [
+          "account_id",
+          "contact_id",
+          "channel",
+          "priority",
+          "state",
+          "short_description"
+        ]
+      }
+    },
+    "delete_draft": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the draft to delete"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "list_drafts": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "maxResults": {
+            "type": "integer",
+            "description": "Maximum number of drafts to return (default: 100, max: 500)",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          },
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          },
+          "pageToken": {
+            "type": "string",
+            "description": "Page token to retrieve a specific page of results"
+          },
+          "q": {
+            "type": "string",
+            "description": "Only return draft messages matching the specified query"
+          },
+          "includeSpamTrash": {
+            "type": "boolean",
+            "description": "Include drafts from SPAM and TRASH in the results",
+            "default": false
+          }
+        },
+        "required": []
+      }
+    },
+    "list_labels": {
+      "gym-email-mcp": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Specifies the userId by email address or uses me to refer to the currently authenticated user.",
+            "pattern": "^(?:me|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})$"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    }
+  },
+  "verification": [
+    {
+      "gym": "gym-email-mcp",
+      "name": "Verify draft deletion",
+      "expected": 0,
+      "actual": 1,
+      "passed": false
+    },
+    {
+      "gym": "gym-email-mcp",
+      "name": "Verify label creation",
+      "expected": 1,
+      "actual": 0,
+      "passed": false
+    },
+    {
+      "gym": "sn-csm-server",
+      "name": "Verify task creation",
+      "expected": 1,
+      "actual": 0,
+      "passed": false
+    }
+  ],
+  "status": "preflight_only"
+}

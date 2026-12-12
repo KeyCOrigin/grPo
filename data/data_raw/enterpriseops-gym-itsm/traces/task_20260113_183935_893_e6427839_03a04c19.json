@@ -1,0 +1,244 @@
+{
+  "task_id": "task_20260113_183935_893_e6427839_03a04c19",
+  "status": "passed",
+  "phase": "baseline",
+  "execution_mode": "native_mcp_reference",
+  "database_id": "itsm-reference-28b474e0a6a2",
+  "database_seed": "seeds/db_1765301900121_3mwjj54xy.sql",
+  "actor_id": "USER_001",
+  "native_tool_count": 93,
+  "oracle_schema_sha256": "cec490b5944b7aaf8b106a607b4583f4b097257fce13142d887d3d11ab88fab5",
+  "calls": [
+    {
+      "function": "get_user",
+      "args": {
+        "user_id": "USER_001"
+      },
+      "result": {
+        "user_id": "USER_001",
+        "user_name": "marcus.thompson",
+        "first_name": "Marcus",
+        "last_name": "Thompson",
+        "email": "marcus.thompson@techcorp.com",
+        "role": "admin",
+        "active": true,
+        "org_id": "ORG_001",
+        "location_id": "LOC_001",
+        "created_on": "2024-01-15T09:00:00",
+        "updated_on": "2024-01-15T09:00:00"
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_incident_by_number",
+      "args": {
+        "number": "INC0000002"
+      },
+      "result": {
+        "incident_id": "INC_002",
+        "number": "INC0000002",
+        "caller_id": "USER_005",
+        "service": "SVC_002",
+        "service_offering": "SVCOFF_002",
+        "configuration_item": "CI_002",
+        "assigned_to": "USER_004",
+        "assignment_group": "GROUP_002",
+        "resolved_by": null,
+        "problem": null,
+        "change_request": null,
+        "caused_by_change": null,
+        "incident_template": "TMPL_002",
+        "parent_incident": null,
+        "channel": "phone",
+        "contact_type": "phone",
+        "status": "in_progress",
+        "category": "hardware",
+        "short_description": "Desktop computer not booting",
+        "description": "Desktop workstation fails to power on, no display output",
+        "worknotes": "Hardware diagnostics in progress, checking power supply",
+        "resolution_notes": null,
+        "close_notes": null,
+        "impact": "high",
+        "urgency": "high",
+        "priority": "high",
+        "resolution_code": null,
+        "on_hold_reason": null,
+        "resolved": null,
+        "created_at": "2024-02-20T11:45:00",
+        "updated_at": "2024-02-20T16:22:00",
+        "org_id": "ORG_001"
+      },
+      "is_error": false
+    },
+    {
+      "function": "get_user",
+      "args": {
+        "user_id": "USER_005"
+      },
+      "result": {
+        "user_id": "USER_005",
+        "user_name": "benjamin.chen",
+        "first_name": "Benjamin",
+        "last_name": "Chen",
+        "email": "benjamin.chen@techcorp.com",
+        "role": "reporter",
+        "active": true,
+        "org_id": "ORG_001",
+        "location_id": "LOC_002",
+        "created_on": "2024-01-19T13:00:00",
+        "updated_on": "2024-01-19T13:00:00"
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_incident_slas",
+      "args": {
+        "incident_id": "INC_002"
+      },
+      "result": {
+        "incident_slas": [
+          {
+            "incident_sla_id": "TSLA_002",
+            "incident_id": "INC_002",
+            "sla_def_id": "SLA_001",
+            "org_id": "ORG_001",
+            "stage": "in_progress",
+            "has_breached": true,
+            "start_time": "2024-02-20T11:45:00",
+            "breach_time": "2024-02-20T12:00:00",
+            "completed_time": null,
+            "created_on": "2024-02-20T11:45:00",
+            "updated_on": "2024-02-20T16:22:00"
+          }
+        ],
+        "total_count": 1
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_incident",
+      "args": {
+        "incident_id": "INC_002",
+        "status": "on_hold",
+        "on_hold_reason": "Awaiting Caller"
+      },
+      "result": {
+        "incident_id": "INC_002",
+        "number": "INC0000002",
+        "service": "SVC_002",
+        "service_offering": "SVCOFF_002",
+        "configuration_item": "CI_002",
+        "caller_id": "USER_005",
+        "channel": "phone",
+        "status": "on_hold",
+        "category": "hardware",
+        "short_description": "Desktop computer not booting",
+        "description": "Desktop workstation fails to power on, no display output",
+        "impact": "high",
+        "urgency": "high",
+        "priority": "high",
+        "assigned_to": "USER_004",
+        "assignment_group": "GROUP_002",
+        "worknotes": "Hardware diagnostics in progress, checking power supply",
+        "resolution_notes": null,
+        "close_notes": null,
+        "resolution_code": null,
+        "on_hold_reason": "Awaiting Caller",
+        "parent_incident": null,
+        "problem": null,
+        "change_request": null,
+        "caused_by_change": null,
+        "resolved_by": null,
+        "incident_template": "TMPL_002",
+        "resolved": null,
+        "created_at": "2024-02-20T11:45:00",
+        "updated_at": "2026-12-12T05:32:48.291564"
+      },
+      "is_error": false
+    },
+    {
+      "function": "update_incident_sla_details",
+      "args": {
+        "incident_sla_id": "TSLA_002",
+        "stage": "paused"
+      },
+      "result": {
+        "incident_sla_id": "TSLA_002",
+        "incident_id": "INC_002",
+        "sla_def_id": "SLA_001",
+        "org_id": "ORG_001",
+        "stage": "paused",
+        "has_breached": true,
+        "start_time": "2024-02-20T11:45:00",
+        "breach_time": "2024-02-20T12:00:00",
+        "completed_time": null,
+        "created_on": "2024-02-20T11:45:00",
+        "updated_on": "2026-12-12T05:32:48.318953"
+      },
+      "is_error": false
+    },
+    {
+      "function": "send_notification",
+      "args": {
+        "incident_id": "INC_002",
+        "email": "benjamin.chen@techcorp.com",
+        "type": "reminder",
+        "status": "sent",
+        "subject": "Information needed to proceed",
+        "message": "Please provide your system's unique serial number so we can proceed with resolution."
+      },
+      "result": {
+        "incident_id": "INC_002",
+        "email": "benjamin.chen@techcorp.com",
+        "type": "reminder",
+        "status": "sent",
+        "subject": "Information needed to proceed",
+        "message": "Please provide your system's unique serial number so we can proceed with resolution.",
+        "notification_id": "NOTIF_008",
+        "org_id": "ORG_001",
+        "created_on": "2026-12-12T13:32:48.342333",
+        "updated_on": "2026-12-12T13:32:48.342333"
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "Verify if the SLA is paused if the incident is on hold.",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "Verify if the reminder notification is sent.",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_audit": {
+    "incident_id": "INC_002",
+    "paused_slas": [
+      "TSLA_002"
+    ],
+    "preexisting_breach_flags": [
+      "TSLA_002"
+    ],
+    "policy_audit": "verified state transition, caller, and same-org SLA pause",
+    "changed_tables": {
+      "incident": {
+        "before_count": 23,
+        "after_count": 23
+      },
+      "incident_sla": {
+        "before_count": 10,
+        "after_count": 10
+      },
+      "notification": {
+        "before_count": 7,
+        "after_count": 8
+      }
+    }
+  },
+  "error": null
+}

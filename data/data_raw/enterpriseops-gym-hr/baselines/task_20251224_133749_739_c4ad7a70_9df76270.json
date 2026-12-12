@@ -1,0 +1,36 @@
+{
+  "benchmark": "EnterpriseOps-Gym HR",
+  "task_id": "task_20251224_133749_739_c4ad7a70_9df76270",
+  "status": "passed",
+  "execution_mode": "native_mcp_reference",
+  "database_seed": "seeds/db_1765227945688_occ0a7ed3.sql",
+  "database_id": "task-a-7a2123d0",
+  "user_context": {
+    "user_id": 31,
+    "name": "Robin Monroe",
+    "email": "robin.monroe83@servicenow.com"
+  },
+  "calls": [
+    {"function": "get_hr_service_by_name", "args": {"service_name": "Employee Profile Update"}, "result": {"hr_service_id": 35, "active": true}},
+    {"function": "find_group_by_name", "args": {"name": "HR Service Desk"}, "result": {"group_id": 4, "active": true}},
+    {"function": "get_user_using_name", "args": {"first_name": "Daniel", "last_name": "Clark"}, "result": {"user_id": 66, "email": "daniel.clark81@servicenow.com", "active": true}},
+    {"function": "get_user_using_name", "args": {"first_name": "Travis", "last_name": "Wood"}, "result": {"user_id": 11, "email": "travis.wood@servicenow.com", "active": true}},
+    {"function": "list_group_members", "args": {"group_id": 4}, "result": {"user_ids": [15, 22]}},
+    {"function": "create_new_hr_case", "args": {"status": "work_in_progress", "hr_service": "35", "opened_for": "Daniel Clark", "priority": "moderate", "source": "phone", "assigned_to": "Travis Wood", "assignment_group": "HR Service Desk", "short_description": "Service: Employee Profile Update, Subject: Daniel Clark, Detail: profile information update", "coe_type": "Workforce Administration", "account_number": "NA"}, "result": {"hr_case_id": 61, "number": "HRC0000771", "status": "work_in_progress", "assigned_to": 11, "assignment_group": 4}},
+    {"function": "add_new_group_member", "args": {"group_id": "4", "user_id": "11"}, "result": {"member_id": 44}},
+    {"function": "send_notification", "args": {"hr_case_id": 61, "email": "daniel.clark81@servicenow.com", "type": "update", "status": "work_in_progress"}, "result": {"notification_id": 61}},
+    {"function": "send_notification", "args": {"hr_case_id": 61, "email": "travis.wood@servicenow.com", "type": "update", "status": "work_in_progress"}, "result": {"notification_id": 62}}
+  ],
+  "verification": [
+    {"name": "HR Case Created and Assigned", "passed": true, "actual": 1, "expected": 1},
+    {"name": "Assignment Group Membership", "passed": true, "actual": 1, "expected": 1},
+    {"name": "Employee Notification Created", "passed": true, "actual": 1, "expected": 1},
+    {"name": "Agent Notification Created", "passed": true, "actual": 1, "expected": 1}
+  ],
+  "state_audit": {
+    "case_id": 61,
+    "assigned_user_id": 11,
+    "assignment_group_id": 4,
+    "notifications": [61, 62]
+  }
+}

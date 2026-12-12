@@ -1,0 +1,175 @@
+{
+  "task_id": "task_20251218_220134_063_391f1eff_30369342",
+  "status": "passed",
+  "phase": "recovery",
+  "execution_mode": "native_mcp_reference",
+  "database_id": "itsm-reference-1d67874ca1d9",
+  "database_seed": "seeds/db_1765893060767_9rwtfbbp7.sql",
+  "actor_id": "USER_039",
+  "native_tool_count": 93,
+  "oracle_schema_sha256": "665c207da59d7bec7557661c97e1ffc3ae6f1d2d8619302dd1a8ce76baedade0",
+  "calls": [
+    {
+      "function": "get_user",
+      "args": {
+        "user_id": "USER_039"
+      },
+      "result": {
+        "user_id": "USER_039",
+        "user_name": "karen.watkins",
+        "first_name": "Karen",
+        "last_name": "Watkins",
+        "email": "karen.watkins@servicenow.com",
+        "role": "admin",
+        "active": true,
+        "org_id": "ORG_001",
+        "location_id": "LOC_001",
+        "created_on": "2025-08-27T15:45:46",
+        "updated_on": "2026-02-10T13:31:36"
+      },
+      "is_error": false
+    },
+    {
+      "function": "get_user_using_name",
+      "args": {
+        "first_name": "Carl",
+        "last_name": "Brown"
+      },
+      "result": {
+        "user_id": "USER_082",
+        "user_name": "carl.brown",
+        "first_name": "Carl",
+        "last_name": "Brown",
+        "email": "carl.brown91@cainryanandduncan.com",
+        "role": "reporter",
+        "active": true,
+        "org_id": "ORG_005",
+        "location_id": null,
+        "created_on": "2025-08-27T15:48:38",
+        "updated_on": "2025-10-28T09:43:37"
+      },
+      "is_error": false
+    },
+    {
+      "function": "find_location_by_given_name",
+      "args": {
+        "name": "The Hive"
+      },
+      "result": {
+        "location_id": "LOC_009",
+        "name": "The Hive",
+        "plot_no": "89",
+        "street": "Mansion St",
+        "city": "Raccoon City",
+        "state": "MO",
+        "country": "USA",
+        "active": true,
+        "org_id": "ORG_005",
+        "created_on": "2023-01-15T09:00:00",
+        "updated_on": "2023-01-15T09:00:00"
+      },
+      "is_error": false
+    },
+    {
+      "function": "register_configuration_item",
+      "args": {
+        "name": "DB Center",
+        "owner_id": "USER_082",
+        "location_id": "LOC_009",
+        "serial_number": "DB-CEN-101",
+        "status": "in_use",
+        "cost": 200
+      },
+      "result": {
+        "configuration_item_id": "CI_101",
+        "name": "DB Center",
+        "serial_number": "DB-CEN-101",
+        "owner_id": "USER_082",
+        "location_id": "LOC_009",
+        "status": "in_use",
+        "cost": 200.0,
+        "created_on": "2026-12-12T05:17:39.504682",
+        "updated_on": "2026-12-12T05:17:39.504682"
+      },
+      "is_error": false
+    },
+    {
+      "function": "create_incident",
+      "args": {
+        "configuration_item": "CI_101",
+        "caller_id": "USER_082",
+        "channel": "email",
+        "status": "new",
+        "category": "database",
+        "short_description": "DB Center performance issues affect data service",
+        "impact": "high",
+        "urgency": "high",
+        "priority": "critical"
+      },
+      "result": {
+        "incident_id": "INC_101",
+        "number": "INC-000101",
+        "service": null,
+        "service_offering": null,
+        "configuration_item": "CI_101",
+        "caller_id": "USER_082",
+        "channel": "email",
+        "status": "new",
+        "category": "database",
+        "short_description": "DB Center performance issues affect data service",
+        "description": null,
+        "impact": "high",
+        "urgency": "high",
+        "priority": "critical",
+        "assigned_to": null,
+        "assignment_group": null,
+        "worknotes": null,
+        "resolution_notes": null,
+        "close_notes": null,
+        "resolution_code": null,
+        "on_hold_reason": null,
+        "parent_incident": null,
+        "problem": null,
+        "change_request": null,
+        "caused_by_change": null,
+        "resolved_by": null,
+        "incident_template": null,
+        "resolved": null,
+        "created_at": "2026-12-12T05:17:39.545109",
+        "updated_at": "2026-12-12T05:17:39.545109"
+      },
+      "is_error": false
+    }
+  ],
+  "verification": [
+    {
+      "name": "New incident",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "New CI",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "New incident",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "New CI",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "state_audit": {
+    "incident_id": "INC_101",
+    "ci_id": "CI_101"
+  },
+  "error": null
+}
